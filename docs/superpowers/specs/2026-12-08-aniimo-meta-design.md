@@ -32,9 +32,9 @@ Mapa interativo, montador de times, simulador de Terra Natal, contas de usuário
 ## Decisões
 
 - Stack: Astro (estático) + Three.js só no hero; CSS próprio, sem framework de UI.
-- Repositório `marlonred/aniimo-meta` (público), GitHub Pages via Actions, base `/aniimo-meta/`.
+- Repositório `marlonred/prismana-br` (público), GitHub Pages via Actions, base `/prismana-br/`. Nome do site: Prismana BR (escolhido em 2026-12-08; sem "Aniimo" por regra oficial).
 - Dados em `src/data/*.json`, gerados por `tools/` (Node). Commits "Atualização diária AAAA-MM-DD".
-- Fontes: aniidex.com (dados de jogo, nomes oficiais em PT-BR; link de volta em cada criatura), aniimotools.dev (calendário de eventos), aniimo.com (oficial), canais do YouTube (a definir) para tier list, builds e dicas. Builds cruzadas entre fontes; vale a mais recente; sem confirmação recente recebe aviso "pode estar desatualizada".
+- Fontes (revisado no mesmo dia, "caminho C"): os termos do aniidex.com e do aniimotools.dev proíbem coleta e reprodução sem permissão, então eles não são coletados; os pedidos de permissão estão em `docs/fontes.md`. Fontes usadas: anúncios oficiais na Steam, aniimo.com, Aniimo Wiki (Fandom, CC BY-SA), prints do jogo e canais do YouTube (a definir) para tier list, builds e dicas. Builds cruzadas entre fontes; vale a mais recente; sem confirmação recente recebe aviso "pode estar desatualizada".
 - Imagens © Pawprint Studio / FunPlus, com crédito no rodapé.
 
 ## Direção visual

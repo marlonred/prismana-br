@@ -1,4 +1,4 @@
-# Idília BR (aniimo-meta)
+# Prismana BR (repositório prismana-br; pasta local aniimo-meta)
 
 Site de fã brasileiro de Aniimo em Astro (estático), publicado no GitHub Pages. Responda ao usuário em português do Brasil.
 
@@ -29,4 +29,4 @@ Site de fã brasileiro de Aniimo em Astro (estático), publicado no GitHub Pages
 - `src/lib/`: lógica pura (testada em `tests/`). `src/lib/data.ts` é o único ponto que lê os JSON.
 - `src/components/`: Hero (ilha 3D, `src/scripts/island.ts`), CreatureCard (carta com inclinação 3D e holográfico Sparkling), EventTimeline, PixelIcon.
 - `src/pages/`: início, anidex, eventos, tier-list, builds, guias.
-- Base do site: `/aniimo-meta/` (`astro.config.mjs`). Links internos sempre com `url()` de `src/config.ts`.
+- Base do site: `/prismana-br/` (`astro.config.mjs`). Links internos sempre com `url()` de `src/config.ts`.

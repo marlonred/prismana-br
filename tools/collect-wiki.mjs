@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { parseInfobox, creatureFromInfobox, parseImageName, formLabel } from './lib/wiki.mjs';
 
 const API = 'https://aniimo.fandom.com/api.php';
-const UA = 'aniimo-meta-fansite/0.1 (fan site sem fins comerciais)';
+const UA = 'prismana-br-fansite/0.1 (fan site sem fins comerciais)';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'src', 'data', 'wiki-creatures.json');
 const PAUSE_MS = 300;

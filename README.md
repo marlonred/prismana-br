@@ -1,14 +1,14 @@
-# Idília BR
+# Prismana BR
 
 Site de fã brasileiro de **Aniimo**, sem fins comerciais: eventos com horário de Brasília, Anidex, builds, tier list e guias, atualizado todo dia.
 
-Nome de trabalho. As regras oficiais não permitem "Aniimo" no nome do site sem permissão escrita (ver `docs/fontes.md`).
+O nome não leva "Aniimo" porque as regras oficiais não permitem "Aniimo" no nome do site sem permissão escrita (ver `docs/fontes.md`).
 
 ## Rodar
 
 ```
 npm install
-npm run dev        # http://localhost:4321/aniimo-meta/
+npm run dev        # http://localhost:4321/prismana-br/
 npm test           # lógica (Node 23+)
 npm run build      # gera dist/
 ```

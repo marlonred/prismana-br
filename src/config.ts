@@ -1,6 +1,6 @@
-// Nome de trabalho. As diretrizes oficiais da Pawprint não permitem "Aniimo" no nome de
+// Nome escolhido pelo dono do site. As diretrizes oficiais da Pawprint não permitem "Aniimo" no nome de
 // site/app sem permissão escrita, por isso o nome do site não leva a palavra.
-export const SITE_NAME = 'Idília BR';
+export const SITE_NAME = 'Prismana BR';
 export const SITE_TAGLINE = 'Guia brasileiro de Aniimo: eventos, Anidex, builds e tier list.';
 
 // Aviso exigido pelas Aniimo Derivative Works Guidelines.

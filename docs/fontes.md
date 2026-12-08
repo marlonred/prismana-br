@@ -7,7 +7,7 @@ Revisado em 2026-12-08. Vale para o site, para os coletores em `tools/` e para a
 As [Aniimo Derivative Works Guidelines](https://www.aniimo.com/aniimo-derivative-works-guidelines) permitem sites de fã, bancos de dados e guias, com estas condições:
 
 - Aviso visível: `©Pawprint Interactive Entertainment Pte. Ltd.,fan-made, not official` (está no rodapé).
-- **Sem "Aniimo" no nome do site, domínio, app ou perfil** sem permissão escrita. Por isso o nome de trabalho é "Idília BR".
+- **Sem "Aniimo" no nome do site, domínio, app ou perfil** sem permissão escrita. Por isso o site se chama "Prismana BR".
 - Pode: prints e gravações do jogo; mostrar ícones e imagens do jogo de forma razoável; registrar o que aparece no jogo (atributos, drops).
 - Não pode: datamining, arquivos vazados, oferecer artes para download, scraping não autorizado, treinar IA ou montar dataset, anúncios no site (só anúncio de plataforma de vídeo e doação em live são liberados).
 - Contato para permissões: support@aniimo.com (vale só resposta escrita de representante autorizado).
