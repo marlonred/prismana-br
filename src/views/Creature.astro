@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import TypeBadge from '../components/TypeBadge.astro';
-import { tierEntries, tierSources, teamsWith, tips, buildSources, findCreature, heldItemsFor, regionName } from '../lib/data';
+import { tierEntries, tierSources, teamsWith, tips, buildSources, findCreature, heldItemsFor, itemImgSource, prismanaObtain, prismanaWays, regionName } from '../lib/data';
 import { type Creature, type Ability, serial, elementColor, formPt, evolutionStages, STAT_LABELS, mainArt } from '../lib/creatures';
 import { url } from '../config';
 import { href, langOf, stageName, roleName, elementName, STAT_LABEL, formatDay, tr } from '../i18n';
@@ -30,6 +30,13 @@ const T = {
     skills: 'Habilidades', power: 'Poder', cost: 'Custo', ep: 'PE', free: 'grátis', trait: 'Traço e ataque básico', mobility: 'Mobilidade',
     evo: 'Evolução', where: 'Onde encontrar', dataFrom: 'Dados, nomes e artes:', page: `página de ${c.name} na Wiki oficial`,
     others: 'Outros Aniimo', prev: 'Anterior:', next: 'Próximo:',
+    obtain: 'Como obter a forma Prismana', pact: 'Escolha grátis do Pacto Prismana', season1: 'Exclusiva da Temporada 1',
+    kinds: { map: 'Mapa · Fluxo Prismana', event: 'Evento', pass: 'Passe da temporada', achievement: 'Conquista da Temporada', collab: 'Colaboração', legendary: 'Lendária', home: 'Casa (Homeland)', seasonal: 'Sazonal', unknown: 'A confirmar' },
+    mapText: (where: string) => `Aparece solta em ${where} durante o Fluxo Prismana. Chame o Fluxo nutrindo a Bloom da área ou mudando o clima na Branch.`,
+    seasonalText: 'A Wiki oficial põe esta forma entre as exclusivas da Temporada 1; ainda não achamos fonte confiável com o caminho exato.',
+    unknownText: 'A Wiki oficial não mostra área para esta forma e ainda não achamos fonte confiável com o caminho para obtê-la.',
+    pactText: 'Também é uma das 14 escolhas grátis do evento Pacto Prismana, liberado com o título Junior Wayfarer.',
+    ways: 'Outros caminhos para qualquer Prismana', in: 'em',
   },
   en: {
     meta: (els: string, roles: string) => `${c.name} in Aniimo: ${els} · ${roles}. Stats, skills, forms, evolution and where to find it.`,
@@ -41,6 +48,13 @@ const T = {
     skills: 'Skills', power: 'Power', cost: 'Cost', ep: 'EP', free: 'free', trait: 'Trait and basic attack', mobility: 'Mobility',
     evo: 'Evolution', where: 'Where to find', dataFrom: 'Data, names and art:', page: `${c.name} page on the official Wiki`,
     others: 'Other Aniimo', prev: 'Previous:', next: 'Next:',
+    obtain: 'How to get the Prismana form', pact: 'Free Prismana Pact pick', season1: 'Season 1 exclusive',
+    kinds: { map: 'Map · Prismana Flow', event: 'Event', pass: 'Season pass', achievement: 'Season Achievement', collab: 'Collaboration', legendary: 'Legendary', home: 'Home (Homeland)', seasonal: 'Seasonal', unknown: 'Unconfirmed' },
+    mapText: (where: string) => `Spawns in ${where} during Prismana Flow. Trigger the Flow by nurturing the area's Bloom or by changing the weather at the Branch.`,
+    seasonalText: 'The official Wiki lists this form among the Season 1 exclusives; we have not found a reliable source for the exact route yet.',
+    unknownText: 'The official Wiki shows no area for this form and we have not found a reliable source on how to get it yet.',
+    pactText: 'It is also one of the 14 free picks in the Prismana Pact event, unlocked with the Junior Wayfarer title.',
+    ways: 'Other routes for any Prismana', in: 'in',
   },
 }[lang];
 const description = T.meta(c.elements.map((e) => elementName(e, lang)).join('/'), c.roles.map((r) => roleName(r, lang)).join(', '));
@@ -48,6 +62,9 @@ const skillTitle = (s: Ability) => s.name;
 const skillDesc = (s: Ability & { descEn?: string | null }) => (en && s.descEn ? s.descEn : s.desc);
 const formName = (key: string, label: string) => (en ? label.replace(/\s*Form$/i, '') : formPt(key, label));
 const held = heldItemsFor(c.slug);
+const obtain = c.forms.some((f) => f.key === 'prismana') ? prismanaObtain(c.slug) : null;
+const obtainText = obtain && ((en ? obtain.textEn : obtain.text) ?? (obtain.kind === 'map' ? T.mapText(obtain.where.join(', ')) : obtain.kind === 'seasonal' ? T.seasonalText : T.unknownText));
+const pactSource = 'https://critpick.me/blog/aniimo-free-prismana/';
 const fmtDate = (d: string) => formatDay(d, lang);
 const link = (p: string) => href(lang, p);
 const wikiUrl = en ? c.wikiUrl.replace('wiki.aniimo.com/pt/', 'wiki.aniimo.com/') : c.wikiUrl;
@@ -73,6 +90,32 @@ const num = (n: number) => n.toLocaleString(en ? 'en-US' : 'pt-BR');
                 </button>
               ))}
             </div>
+          )}
+          {obtain && (
+            <aside class="obtain" aria-labelledby="obter">
+              <h2 id="obter">{T.obtain}</h2>
+              <div class="obtain-chips">
+                <span class="chip kind" data-kind={obtain.kind}>{T.kinds[obtain.kind]}</span>
+                {obtain.pact && <span class="chip pact">{T.pact}</span>}
+                {obtain.seasonal && <span class="chip season">{T.season1}</span>}
+              </div>
+              {obtain.where.length > 0 && (
+                <p class="obtain-where">
+                  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z" fill="currentColor"/></svg>
+                  <span>{obtain.where.join(' · ')}{obtain.kind === 'map' && c.dex.region !== 1000 && <span class="muted"> · {regionName(c.dex.region, lang)}</span>}</span>
+                </p>
+              )}
+              <p class="obtain-text">{obtainText}</p>
+              {obtain.pact && <p class="obtain-text small">{T.pactText} <a href={pactSource} target="_blank" rel="noopener">Crit Pick</a></p>}
+              {obtain.seasonal && <p class="obtain-note small">{en ? obtain.seasonalNote.en : obtain.seasonalNote.pt}</p>}
+              <details class="obtain-ways">
+                <summary>{T.ways}</summary>
+                <ul>
+                  {prismanaWays.map((w) => <li><strong>{tr(w, 'title', lang)}:</strong> {tr(w, 'text', lang)} <a class="muted" href={w.source.url} target="_blank" rel="noopener">{tr(w.source, 'name', lang).split(':')[0]}</a></li>)}
+                </ul>
+              </details>
+              <p class="src small">{T.source} <a href={obtain.source.url} target="_blank" rel="noopener">{tr(obtain.source, 'name', lang)}</a>, {fmtDate(obtain.source.updated)}</p>
+            </aside>
           )}
         </div>
 
@@ -139,8 +182,13 @@ const num = (n: number) => n.toLocaleString(en ? 'en-US' : 'pt-BR');
             {held.main.items.map((it, i) => (
               <div class:list={['item panel', { first: i === 0 }]}>
                 <span class="item-tag">{i === 0 ? T.byGame : T.gameOpt}</span>
-                <h3>{en ? it.name : it.namePt} <span class="muted small">· {en ? it.namePt : it.name}</span></h3>
-                <p class="item-base small">{T.base} {tr(it, 'base', lang)}</p>
+                <div class="item-row">
+                  {it.img && <span class="item-pic"><img src={url(it.img)} alt="" width="68" height="68" loading="lazy" /></span>}
+                  <div>
+                    <h3>{en ? it.name : it.namePt} <span class="muted small">· {en ? it.namePt : it.name}</span></h3>
+                    <p class="item-base small">{T.base} {tr(it, 'base', lang)}</p>
+                  </div>
+                </div>
                 <p>{tr(it, 'effect', lang)}</p>
               </div>
             ))}
@@ -150,14 +198,14 @@ const num = (n: number) => n.toLocaleString(en ? 'en-US' : 'pt-BR');
             <ul class="alts">
               {held.alternatives.map((a) => (
                 <li>
-                  <strong>{T.alt}</strong> {a.items.map((it) => (en ? it.name : it.namePt)).join(T.or)}
+                  <strong>{T.alt}</strong> {a.items.map((it, j) => <>{j > 0 && T.or}<span class="alt-item">{it.img && <img class="alt-pic" src={url(it.img)} alt="" width="26" height="26" loading="lazy" />}{en ? it.name : it.namePt}</span></>)}
                   {a.note && <> ({tr(a, 'note', lang).replace(/\.$/, '')})</>}
                   <span class="muted small"> · <a href={a.source.url}>{tr(a.source, 'name', lang).split(':')[0]}</a>, {fmtDate(a.source.updated)}</span>
                 </li>
               ))}
             </ul>
           )}
-          <p class="src small">{T.source} <a href={held.main.source.url}>{tr(held.main.source, 'name', lang)}</a>, {fmtDate(held.main.source.updated)}. {T.itemFoot}</p>
+          <p class="src small">{T.source} <a href={held.main.source.url}>{tr(held.main.source, 'name', lang)}</a>, {fmtDate(held.main.source.updated)}. {T.itemFoot} <a href={itemImgSource.url}>{tr(itemImgSource, 'name', lang)}</a>.</p>
         </section>
       )}
 
@@ -264,6 +312,29 @@ const num = (n: number) => n.toLocaleString(en ? 'en-US' : 'pt-BR');
   .form-tabs button { font: inherit; font-size: var(--t-sm); cursor: pointer; padding: 0.4rem 0.9rem; border-radius: 999px; color: var(--foam-dim); background: rgb(18 21 58 / 0.6); border: 1px solid var(--line); }
   .form-tabs button[aria-selected='true'] { color: var(--sky-deep); background: var(--foam); border-color: var(--foam); }
   .form-tabs button.prismana[aria-selected='true'] { background: linear-gradient(90deg, #ffd36e, #ffb3e6, #9ce8ff); border-color: transparent; }
+  /* Janela "como obter": moldura holográfica fina, no tom das cartas Prismana. */
+  .obtain {
+    position: relative; margin-top: 1.1rem; padding: 1rem 1.1rem 0.9rem; border-radius: 18px;
+    background: rgb(18 21 58 / 0.72); backdrop-filter: blur(8px);
+    border: 1px solid transparent;
+    background-image: linear-gradient(rgb(22 26 66 / 0.92), rgb(22 26 66 / 0.92)), linear-gradient(120deg, #ffd36e, #ffb3e6, #9ce8ff, #b49cff);
+    background-origin: border-box; background-clip: padding-box, border-box;
+  }
+  .obtain h2 { font-size: var(--t-md); margin: 0 0 0.6rem; }
+  .obtain-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+  .chip { font-size: var(--t-xs); padding: 0.15rem 0.6rem; border-radius: 999px; border: 1px solid var(--line); background: rgb(243 238 255 / 0.07); }
+  .chip.kind { color: var(--sky-deep); border-color: transparent; background: linear-gradient(90deg, #ffd36e, #ffb3e6, #9ce8ff); font-weight: 600; }
+  .chip.kind[data-kind='unknown'], .chip.kind[data-kind='seasonal'] { color: var(--foam); background: rgb(243 238 255 / 0.12); }
+  .chip.pact { color: var(--breeze); border-color: color-mix(in srgb, var(--breeze) 50%, transparent); }
+  .chip.season { color: var(--sparkle); border-color: color-mix(in srgb, var(--sparkle) 50%, transparent); }
+  .obtain-where { display: flex; align-items: flex-start; gap: 0.4rem; margin: 0 0 0.5rem; font-weight: 600; font-size: var(--t-sm); }
+  .obtain-where svg { flex: none; margin-top: 0.15rem; color: #ffb3e6; }
+  .obtain-text { margin: 0 0 0.5rem; color: var(--foam-dim); font-size: var(--t-sm); }
+  .obtain-note { margin: 0 0 0.5rem; color: var(--sparkle); }
+  .obtain-ways { margin: 0.3rem 0 0.5rem; font-size: var(--t-sm); }
+  .obtain-ways summary { cursor: pointer; color: var(--foam); }
+  .obtain-ways ul { margin: 0.5rem 0 0; padding-left: 1.1rem; display: grid; gap: 0.45rem; color: var(--foam-dim); }
+  .obtain .src { margin: 0; }
 
   .crumbs { font-size: var(--t-sm); color: var(--foam-dim); margin-bottom: 0.8rem; }
   .num { color: var(--foam-dim); margin: 0; }
@@ -306,6 +377,17 @@ const num = (n: number) => n.toLocaleString(en ? 'en-US' : 'pt-BR');
   .item h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--t-md); margin: 0.4rem 0 0.2rem; }
   .item p { margin: 0 0 0.3rem; color: var(--foam-dim); font-size: var(--t-sm); }
   .item-base { color: var(--sparkle) !important; }
+  .item-row { display: flex; align-items: center; gap: 0.9rem; margin: 0.5rem 0 0.4rem; }
+  .item-row h3 { margin: 0 0 0.2rem; }
+  .item-pic {
+    flex: none; width: 64px; height: 64px; display: grid; place-items: center; border-radius: 16px;
+    background: radial-gradient(circle at 50% 40%, rgb(243 238 255 / 0.16), rgb(243 238 255 / 0.03) 70%);
+    border: 1px solid var(--line);
+  }
+  .item.first .item-pic { border-color: color-mix(in srgb, var(--sparkle) 55%, transparent); background: radial-gradient(circle at 50% 40%, rgb(255 211 110 / 0.22), rgb(255 211 110 / 0.03) 70%); }
+  .item-pic img { width: 56px; height: 56px; object-fit: contain; filter: drop-shadow(0 4px 8px rgb(0 0 0 / 0.35)); }
+  .alt-item { display: inline-flex; align-items: center; gap: 0.3rem; vertical-align: middle; color: var(--foam); }
+  .alt-pic { display: inline-block; width: 26px; height: 26px; object-fit: contain; }
   .item-tag { font-size: var(--t-xs); padding: 0.1rem 0.55rem; border-radius: 999px; background: rgb(243 238 255 / 0.08); }
   .item.first .item-tag { background: var(--sparkle); color: #3b2a00; }
   .item-note { margin: 0.9rem 0 0.4rem; }

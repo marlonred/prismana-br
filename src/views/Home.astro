@@ -59,7 +59,7 @@ const T = {
         <div>
           <h2 id="devs">{T.devs}</h2>
           <p class="muted">{T.newsNote(tr(latestNews, 'title', lang), formatDay(latestNews.date, lang))}</p>
-          <a href={latestNews.source.url}>{T.original}</a>
+          <a href={latestNews.source.url} target="_blank" rel="noopener">{T.original}</a>
         </div>
         <ul class="points">
           {trList(latestNews, 'points', lang).map((p) => <li>{p}</li>)}

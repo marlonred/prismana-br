@@ -18,6 +18,7 @@ Site de fã brasileiro de Aniimo em Astro (estático), publicado no GitHub Pages
 - **Tier list:** `src/data/tierlist.json` guarda a posição de cada fonte na escala dela; `src/lib/tierlist.ts` calcula o consenso. Ao atualizar uma fonte, mude os nomes nos tiers, o `updated` dela e o `updated` geral. Fonte nova precisa de `scale` com nota para cada rótulo.
 - **Builds:** `src/data/builds.json` (times e dicas em PT-BR, com fonte). `novo: true` = time com Aniimo das atualizações recentes (aparece numa seção própria no topo).
 - **Itens:** `src/data/items.json`: item transportado indicado para cada Aniimo Nova (build do jogo) e alternativas da comunidade; aparece na ficha da Anidex.
+- **Prismana:** `src/data/prismana.json`: como obter a forma Prismana de cada Aniimo (janela na ficha). Teste em `tests/prismana.test.mjs` exige registro para toda Prismana da Anidex: Aniimo novo com Prismana precisa de entrada aqui. Exclusivas de temporada levam `seasonal: true`.
 - **Eventos:** `src/data/events.json`, a partir de `npm run collect:steam` (anúncios oficiais na Steam).
 - **Guias:** use a skill `guia-aniimo` (`.claude/skills/guia-aniimo/SKILL.md`). Legendas do YouTube com `python -m yt_dlp` (instalado).
 

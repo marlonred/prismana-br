@@ -5,9 +5,11 @@ import eventsData from '../data/events.json';
 import tierData from '../data/tierlist.json';
 import buildsData from '../data/builds.json';
 import itemsData from '../data/items.json';
+import prismanaData from '../data/prismana.json';
 import { type Creature, applyManual, hasContent } from './creatures';
 import type { GameEvent } from './events';
 import { type TierSource, consensus } from './tierlist';
+import { type Obtain, type PrismanaFile, obtainFor } from './prismana';
 
 // Os iniciais (Helion e Lunara) não têm região na wiki oficial: agrupados como "Iniciais".
 const STARTER_REGION = '0';
@@ -56,11 +58,12 @@ export const teamsWith = (name: string) => teams.filter((t) => t.members.some((m
 export const buildTime = new Date();
 
 // Itens transportados (Held Items) indicados para os Aniimo Nova: build do jogo + alternativas da comunidade.
-export interface HeldItem { key: string; name: string; namePt: string; base: string; effect: string }
+export interface HeldItem { key: string; name: string; namePt: string; base: string; effect: string; img?: string }
 export interface ItemSource { name: string; url: string; updated: string }
 export interface ItemPick { items: (HeldItem & { baseEn?: string; effectEn?: string })[]; note?: string; noteEn?: string; source: ItemSource & { nameEn?: string } }
 type ItemsFile = {
   updated: string;
+  imgSource: ItemSource & { nameEn?: string };
   sources: Record<string, ItemSource>;
   catalog: Record<string, Omit<HeldItem, 'key'>>;
   nova: Record<string, { items: string[]; note: string; noteEn?: string; source: string }>;
@@ -68,6 +71,8 @@ type ItemsFile = {
 };
 const itemsFile = itemsData as unknown as ItemsFile;
 export const itemsUpdated = itemsFile.updated;
+/** De onde vieram os ícones dos itens (crédito na ficha). */
+export const itemImgSource = itemsFile.imgSource;
 const pick = (slug: string, p: { items: string[]; note?: string; noteEn?: string; source: string }): ItemPick => {
   const src = itemsFile.sources[p.source];
   return {
@@ -83,3 +88,10 @@ export function heldItemsFor(slug: string): { main: ItemPick; alternatives: Item
   if (!main) return null;
   return { main: pick(slug, main), alternatives: (itemsFile.alternatives[slug] ?? []).map((a) => pick(slug, a)) };
 }
+
+// "Como obter" a forma Prismana (janela na ficha da Anidex).
+const prismanaFile = prismanaData as unknown as PrismanaFile;
+/** Como obter a forma Prismana de um Aniimo; null se não houver registro. */
+export const prismanaObtain = (slug: string): Obtain | null => obtainFor(slug, prismanaFile);
+/** Caminhos que valem para qualquer Prismana (Fluxo, clima, Orbe), com a fonte resolvida. */
+export const prismanaWays = prismanaFile.general.map((g) => ({ ...g, source: prismanaFile.sources[g.source] }));

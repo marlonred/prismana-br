@@ -25,6 +25,8 @@ As [Aniimo Derivative Works Guidelines](https://www.aniimo.com/aniimo-derivative
 | AniimoVerse (aniimoverse.com) | times dos guias de cada Aniimo, com crédito e link para o guia | `src/data/builds.json`. Os Termos (seção 4) liberam ler poucas páginas e citar dados com crédito e link; proíbem coleta em massa e republicar guia inteiro. Leia guia por guia, à mão, só o necessário |
 | Build recomendada do jogo, conferida no Aniimo Guide (aniimoguide.com) | item transportado indicado para cada Aniimo Nova | `src/data/items.json`. Os Termos proíbem copiar o site em massa: registre só o item (fato do jogo), com link para a página do Aniimo. Na dúvida, confira no jogo |
 | Iamabunny (YouTube), AllThingsHow, GameWith | alternativas de item da comunidade | `src/data/items.json` |
+| AniimoData (aniimodata.com) | ícones dos itens transportados (arte do jogo, ©Pawprint) | `public/img/items/`, com crédito na ficha. Os Termos só proíbem republicar os textos e tabelas deles e coleta pesada; baixe só os ícones que a ficha usa, com pausa. A GameWith também tem os ícones, mas os Termos dela proíbem copiar conteúdo |
+| Wiki oficial, aviso de fim da Temporada 1 na Steam, GAMES.GG, GameWith, AniimoVerse, Crit Pick | como obter cada forma Prismana | `src/data/prismana.json` (habitat e "Season 1 Keepsakes" vêm da Wiki; o resto, com fonte e data) |
 | Vídeos do YouTube | guias, tier list, builds, dicas | skill `guia-aniimo` (título, descrição, capítulos e legenda via yt-dlp), com crédito e data |
 | Prints do jogo enviados por você | Sparkling e o que a wiki não mostra | `src/data/creatures.manual.json` |
 

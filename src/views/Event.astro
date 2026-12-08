@@ -31,7 +31,7 @@ const start = e.start ? formatDate(e.start, lang, !e.timeNote) : T.already;
     {e.details.length > 0 && (
       <ul class="details">{trList(e, 'details', lang).map((d) => <li>{d}</li>)}</ul>
     )}
-    <p class="muted small">{T.foot} <a href={e.source.url}>{tr(e.source, 'name', lang)}</a>. {T.ours}</p>
+    <p class="muted small">{T.foot} <a href={e.source.url} target="_blank" rel="noopener">{tr(e.source, 'name', lang)}</a>. {T.ours}</p>
   </article>
 </Base>
 

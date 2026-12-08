@@ -34,7 +34,9 @@ const ogImage = image ? new URL(url(image), Astro.site).href : undefined;
     {!is404 && <link rel="alternate" hreflang="pt-BR" href={alt.pt} />}
     {!is404 && <link rel="alternate" hreflang="en" href={alt.en} />}
     {!is404 && <link rel="alternate" hreflang="x-default" href={alt.pt} />}
-    <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+    <link rel="icon" href={url('favicon-32.png')} type="image/png" sizes="32x32" />
+    <link rel="icon" href={url('favicon-64.png')} type="image/png" sizes="64x64" />
+    <link rel="apple-touch-icon" href={url('apple-touch-icon.png')} />
     <meta name="theme-color" content="#1b1f4b" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content={L.ogLocale} />
@@ -52,6 +54,7 @@ const ogImage = image ? new URL(url(image), Astro.site).href : undefined;
         <a class="brand" href={href(lang)} aria-label={`${SITE_NAME}, ${L.home}`}>
           <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M16 2 29 9.5v13L16 30 3 22.5v-13Z" fill="#b49cff"/><path d="M16 8.5 23 12.5v7L16 23.5 9 19.5v-7Z" fill="#1b1f4b"/><circle cx="16" cy="16" r="3" fill="#ffd36e"/></svg>
           <span>{SITE_NAME}</span>
+          <span class="sig" aria-hidden="true"><img src={url('img/brand/stellarys-mark.webp')} alt="" width="26" height="26" /></span>
         </a>
         <nav class="mainnav" aria-label={L.sections}>
           {L.nav.map(([h, label]) => <a href={href(lang, h)} aria-current={isActive(h) ? 'page' : undefined}>{label}</a>)}
@@ -91,6 +94,12 @@ const ogImage = image ? new URL(url(image), Astro.site).href : undefined;
       // A troca de idioma leva junto os filtros (?...) e a forma aberta (#prismana).
       const sw = document.querySelector<HTMLAnchorElement>('[data-lang-switch]');
       if (sw && (location.search || location.hash)) sw.href = sw.pathname + location.search + location.hash;
+      // Links para fora do site (Steam, fontes, vídeos) abrem em outra aba e o Prismana BR fica aberto.
+      document.querySelectorAll<HTMLAnchorElement>('a[href^="http"]').forEach((a) => {
+        if (a.host === location.host) return;
+        a.target = '_blank';
+        a.rel = 'noopener';
+      });
     </script>
   </body>
 </html>
@@ -100,6 +109,26 @@ const ogImage = image ? new URL(url(image), Astro.site).href : undefined;
   .topbar { position: sticky; top: 0; z-index: 40; height: var(--nav-h); background: rgb(18 21 58 / 0.7); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
   .topbar-in { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
   .brand { display: inline-flex; align-items: center; gap: 0.55rem; color: var(--foam); text-decoration: none; font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; letter-spacing: -0.02em; }
+  /* Assinatura: Stellarys Prismana num selo holográfico, com reflexo que gira devagar. */
+  .sig {
+    position: relative; display: inline-grid; place-items: center; width: 30px; height: 30px; margin-left: 0.1rem;
+    border-radius: 50%; padding: 2px; isolation: isolate;
+    background: conic-gradient(from var(--holo-a, 0deg), #ffd36e, #ffb3e6, #9ce8ff, #b49cff, #ffd36e);
+    box-shadow: 0 0 12px rgb(180 156 255 / 0.45);
+    animation: holo-spin 6s linear infinite;
+  }
+  .sig img { width: 26px; height: 26px; border-radius: 50%; display: block; }
+  .sig::after {
+    content: ''; position: absolute; inset: 2px; border-radius: 50%; pointer-events: none;
+    background: linear-gradient(115deg, transparent 30%, rgb(255 255 255 / 0.55) 45%, rgb(156 232 255 / 0.35) 52%, transparent 65%);
+    background-size: 250% 100%; mix-blend-mode: overlay;
+    animation: holo-sheen 3.2s ease-in-out infinite;
+  }
+  .brand:hover .sig { box-shadow: 0 0 18px rgb(255 179 230 / 0.6); }
+  @property --holo-a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+  @keyframes holo-spin { to { --holo-a: 360deg; } }
+  @keyframes holo-sheen { 0%, 100% { background-position: 120% 0; } 50% { background-position: -20% 0; } }
+  @media (prefers-reduced-motion: reduce) { .sig, .sig::after { animation: none; } }
   .mainnav { display: flex; gap: 0.25rem; margin-left: auto; }
   .lang {
     display: inline-flex; align-items: center; gap: 0.45rem; flex: none;
