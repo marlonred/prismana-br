@@ -17,7 +17,7 @@ Catching a good Aniimo is only the beginning. Between potential, resonance, pers
 
 ## 1. Decide the evolution before looking at the numbers
 
-When an evolution line branches, each branch can want a different stat. [Flameruff](/prismana-br/en/anidex/flameruff/) becomes either [Scorchhowl](/prismana-br/en/anidex/scorchhowl/), a DPS that lives on ATK, or [Inferlupa](/prismana-br/en/anidex/inferlupa/), a Breaker that wants BREAK. The same raw creature can be great for one branch and weak for the other. Pick the final form first and only then judge the stats.
+When an evolution line branches, each branch can want a different stat. [Flameruff](/en/anidex/flameruff/) becomes either [Scorchhowl](/en/anidex/scorchhowl/), a DPS that lives on ATK, or [Inferlupa](/en/anidex/inferlupa/), a Breaker that wants BREAK. The same raw creature can be great for one branch and weak for the other. Pick the final form first and only then judge the stats.
 
 ## 2. Check whether there's an Alpha version you like
 
@@ -27,7 +27,7 @@ Alphas found in the world already come with their enhanced core skill unlocked, 
 
 Innate potential is the stat base an Aniimo has when it's caught or hatched, and it never changes afterwards. The rating goes from Common to Good, Elite and Perfect, but two Perfects can have very different spreads. What matters are the numbers in the role's two main stats, which the game itself points out:
 
-- DPS: the damage stat (for [Stellarys](/prismana-br/en/anidex/stellarys/), ATK).
+- DPS: the damage stat (for [Stellarys](/en/anidex/stellarys/), ATK).
 - Breaker: BREAK.
 - Support and Healer: usually REGEN and HP.
 
@@ -56,7 +56,7 @@ Each Aniimo equips one held item. As a starting point, ZakkuVerse suggests these
 | Support and Regen | Spirited Feather | more REGEN: faster cooldowns and energy |
 | Healer | Miraculous Fleece | excess healing goes to the most injured ally |
 
-These are generic picks. Some Aniimo have an item that fits their rotation better, like [Stellarys](/prismana-br/en/anidex/stellarys/) with Fission Needles, which double basic attacks. Read the item's main effect before settling; each Nova Aniimo's page in the Anidex shows its recommended item. The held-item contract, which unlocks the enhanced core skill, is endgame material. Leave it for last, and remember that an Alpha already comes with it.
+These are generic picks. Some Aniimo have an item that fits their rotation better, like [Stellarys](/en/anidex/stellarys/) with Fission Needles, which double basic attacks. Read the item's main effect before settling; each Nova Aniimo's page in the Anidex shows its recommended item. The held-item contract, which unlocks the enhanced core skill, is endgame material. Leave it for last, and remember that an Alpha already comes with it.
 
 ## 8. Found a better one? Inherit, don't start over
 
@@ -72,4 +72,4 @@ How to do it:
 
 Right evolution, Alpha if there is one, high numbers in the role's stats, acquired potential in those stats, levels and resonance only for the main team, personality, held item by role, and Inherit when a better one shows up.
 
-To see who's worth the investment, check the [tier list](/prismana-br/en/tier-list/) and the [ready-made teams](/prismana-br/en/builds/).
+To see who's worth the investment, check the [tier list](/en/tier-list/) and the [ready-made teams](/en/builds/).

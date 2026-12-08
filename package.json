@@ -16,6 +16,7 @@
     "collect:news": "node tools/collect-news.mjs"
   },
   "dependencies": {
+    "@astrojs/markdown-satteri": "^0.4.10",
     "@fontsource-variable/space-grotesk": "^5.3.1",
     "astro": "^7.4.14",
     "three": "^0.187.0"

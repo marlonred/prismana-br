@@ -19,7 +19,7 @@ For anyone starting out or coming back in Season 2: a good team in Aniimo isn't 
 
 ## The five roles
 
-Every Aniimo has a role, shown on its page in the [Anidex](/prismana-br/en/anidex/):
+Every Aniimo has a role, shown on its page in the [Anidex](/en/anidex/):
 
 - **Breaker:** fills the enemy's break gauge. When it bursts, the enemy becomes vulnerable and the damage window opens.
 - **DPS:** the one that deals the damage, and gets the most out of that window.
@@ -35,7 +35,7 @@ A team has four slots. The safest recipe is one DPS, one Breaker and two slots s
 2. Switch to the DPS and spend the strong skills while the enemy is broken.
 3. Between cycles, use Support, Healer and Regen to recover HP and EP and set up the buffs for the next window.
 
-Buffs are short, so save your Support and Regen ones for right before the break. Crit Pick gives an example: holding [Somniwing](/prismana-br/en/anidex/somniwing/)'s skill until [Pomawk](/prismana-br/en/anidex/pomawk/) breaks the enemy brings energy back right when [Thornblade](/prismana-br/en/anidex/thornblade/) is about to spend it.
+Buffs are short, so save your Support and Regen ones for right before the break. Crit Pick gives an example: holding [Somniwing](/en/anidex/somniwing/)'s skill until [Pomawk](/en/anidex/pomawk/) breaks the enemy brings energy back right when [Thornblade](/en/anidex/thornblade/) is about to spend it.
 
 ## Use element advantage
 
@@ -46,17 +46,17 @@ According to StatWise, who built the teams from the game files:
 - On dual-element Aniimo the multipliers stack multiplicatively. Water against a Fire and Rock target reaches 2.56 times the damage; on defense, the combination also protects more.
 - Dark is the only element that doesn't resist itself, and Dark and Light each have the advantage over the other.
 
-In practice, build a single-element team when you can. Many buffs only apply to one element: [Leafy](/prismana-br/en/anidex/leafy/), for example, restores energy only for Grass allies. In a single-element team, every buff hits everyone.
+In practice, build a single-element team when you can. Many buffs only apply to one element: [Leafy](/en/anidex/leafy/), for example, restores energy only for Grass allies. In a single-element team, every buff hits everyone.
 
 ## A core that handles almost everything
 
 The Kairos channel argues that five Aniimo can handle about 95% of the content, without wasting resources:
 
-- **[Helion](/prismana-br/en/anidex/helion/) or [Lunara](/prismana-br/en/anidex/lunara/)** (the starter you picked): its trait increases final damage when the hit has no element advantage. That's why they work against almost anything.
-- **[Stellarys](/prismana-br/en/anidex/stellarys/)**, Dark: the DPS for facing Electric and Light, where the starter performs worse.
-- **[Turbo](/prismana-br/en/anidex/turbo/)** (Support): everyone gets one in the tutorial; Nimbi Burst increases the team's damage and break.
-- **[Glacy](/prismana-br/en/anidex/glacy/)** in its Prismana form (Healer): Glimmer Shot gives the team 15% damage and doesn't depend on element.
-- **[Somniwing](/prismana-br/en/anidex/somniwing/)** (Regen): keeps the group's energy up.
+- **[Helion](/en/anidex/helion/) or [Lunara](/en/anidex/lunara/)** (the starter you picked): its trait increases final damage when the hit has no element advantage. That's why they work against almost anything.
+- **[Stellarys](/en/anidex/stellarys/)**, Dark: the DPS for facing Electric and Light, where the starter performs worse.
+- **[Turbo](/en/anidex/turbo/)** (Support): everyone gets one in the tutorial; Nimbi Burst increases the team's damage and break.
+- **[Glacy](/en/anidex/glacy/)** in its Prismana form (Healer): Glimmer Shot gives the team 15% damage and doesn't depend on element.
+- **[Somniwing](/en/anidex/somniwing/)** (Regen): keeps the group's energy up.
 
 You alternate between Helion/Lunara and Stellarys as DPS and keep the other three fixed.
 
@@ -64,9 +64,9 @@ You alternate between Helion/Lunara and Stellarys as DPS and keep the other thre
 
 For bosses of a specific element, build a counter team:
 
-- **Against Rock** (the most common element among field bosses, according to StatWise): a Grass team with Thornblade (DPS), Pomawk (Breaker), [Melloblum](/prismana-br/en/anidex/melloblum/) (Support) and Somniwing or Leafy.
-- **Ready-made teams by element:** see the [builds and teams](/prismana-br/en/builds/) page.
+- **Against Rock** (the most common element among field bosses, according to StatWise): a Grass team with Thornblade (DPS), Pomawk (Breaker), [Melloblum](/en/anidex/melloblum/) (Support) and Somniwing or Leafy.
+- **Ready-made teams by element:** see the [builds and teams](/en/builds/) page.
 
 ## Next step
 
-Check the [tier list](/prismana-br/en/tier-list/) for who's at the top of your role, and open each one's page in the Anidex to see skills, stats and where to catch them.
+Check the [tier list](/en/tier-list/) for who's at the top of your role, and open each one's page in the Anidex to see skills, stats and where to catch them.

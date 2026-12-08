@@ -26,4 +26,15 @@ Fontes permitidas e proibidas: `docs/fontes.md`. Design: `docs/superpowers/specs
 
 `tools/publish.ps1` roda os testes, gera o site, faz commit e push. O GitHub Actions publica no GitHub Pages.
 
+### Cloudflare Pages (`prismana-br.pages.dev`)
+
+O mesmo push também publica no Cloudflare Pages, depois de ligar o projeto uma vez:
+
+1. Em dash.cloudflare.com (conta grátis), abra **Workers & Pages → Create → Pages → Connect to Git** e escolha `marlonred/prismana-br`.
+2. Nome do projeto: `prismana-br`. Framework preset: **Astro**. Build command: `npm run build`. Output directory: `dist`.
+3. Em **Environment variables (Production)**: `SITE_URL` = `https://prismana-br.pages.dev` e `SITE_BASE` = `/`.
+4. **Save and Deploy**. A versão do Node vem de `.node-version`.
+
+Sem as duas variáveis, o build sai com o base do GitHub Pages (`/prismana-br/`). Nos guias em Markdown, escreva links internos sem o base (`/anidex/leafy/`): `src/lib/base-links.ts` acrescenta o certo.
+
 ©Pawprint Interactive Entertainment Pte. Ltd.,fan-made, not official

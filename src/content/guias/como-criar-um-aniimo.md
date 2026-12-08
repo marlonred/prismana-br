@@ -17,7 +17,7 @@ Pegar um Aniimo bom é só o começo. Entre potencial, ressonância, personalida
 
 ## 1. Decida a evolução antes de olhar os números
 
-Quando a linha se divide, cada ramo pode querer um atributo diferente. O [Flameruff](/prismana-br/anidex/flameruff/) vira [Scorchhowl](/prismana-br/anidex/scorchhowl/), um DPS que vive de ATQ, ou [Inferlupa](/prismana-br/anidex/inferlupa/), de Quebra, que quer QUEBRA. O mesmo bicho bruto pode ser ótimo para um ramo e fraco para o outro. Escolha a forma final primeiro e só depois avalie os atributos.
+Quando a linha se divide, cada ramo pode querer um atributo diferente. O [Flameruff](/anidex/flameruff/) vira [Scorchhowl](/anidex/scorchhowl/), um DPS que vive de ATQ, ou [Inferlupa](/anidex/inferlupa/), de Quebra, que quer QUEBRA. O mesmo bicho bruto pode ser ótimo para um ramo e fraco para o outro. Escolha a forma final primeiro e só depois avalie os atributos.
 
 ## 2. Veja se existe uma versão Alfa que você goste
 
@@ -27,7 +27,7 @@ Os Alfa que aparecem no mundo já vêm com a habilidade central aprimorada liber
 
 O potencial inato é a base de atributos que o Aniimo traz quando é pego ou chocado, e não muda depois. A avaliação vai de Comum a Bom, Elite e Perfeito, mas dois Perfeitos podem ter distribuições bem diferentes. O que importa são os números nos dois atributos principais da função, que o próprio jogo indica:
 
-- DPS: o atributo de dano (para [Stellarys](/prismana-br/anidex/stellarys/), ATQ).
+- DPS: o atributo de dano (para [Stellarys](/anidex/stellarys/), ATQ).
 - Quebra: QUEBRA.
 - Suporte e Cura: em geral REGEN e PV.
 
@@ -56,7 +56,7 @@ Cada Aniimo equipa um item transportado. Como ponto de partida, o ZakkuVerse sug
 | Suporte e Regen | Pena Espirituosa ("Spirited Feather") | mais REGEN: recarga e energia mais rápidas |
 | Cura | Velo Milagroso ("Miraculous Fleece") | a cura que sobra vai para o aliado mais ferido |
 
-São escolhas genéricas. Alguns Aniimo têm um item que combina melhor com a rotação deles, como o [Stellarys](/prismana-br/anidex/stellarys/) com as Agulhas de Fissão, que dobram ataques básicos. Leia o efeito principal do item antes de fechar; a ficha de cada Aniimo Nova na Anidex mostra o item indicado. O contrato com o item, que libera a habilidade central aprimorada, é coisa de fim de jogo. Deixe para o final, e lembre que o Alfa já vem com ela.
+São escolhas genéricas. Alguns Aniimo têm um item que combina melhor com a rotação deles, como o [Stellarys](/anidex/stellarys/) com as Agulhas de Fissão, que dobram ataques básicos. Leia o efeito principal do item antes de fechar; a ficha de cada Aniimo Nova na Anidex mostra o item indicado. O contrato com o item, que libera a habilidade central aprimorada, é coisa de fim de jogo. Deixe para o final, e lembre que o Alfa já vem com ela.
 
 ## 8. Achou um melhor? Herde, não recomece
 
@@ -72,4 +72,4 @@ Como fazer:
 
 Evolução certa, Alfa se houver, números altos nos atributos da função, potencial adquirido nesses atributos, nível e ressonância só do time principal, personalidade, item pela função e herança quando aparecer um melhor.
 
-Para saber quem vale o investimento, veja a [tier list](/prismana-br/tier-list/) e os [times prontos](/prismana-br/builds/).
+Para saber quem vale o investimento, veja a [tier list](/tier-list/) e os [times prontos](/builds/).

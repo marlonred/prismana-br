@@ -19,7 +19,7 @@ Para quem está começando ou voltando na Temporada 2: um time bom em Aniimo nã
 
 ## As cinco funções
 
-Todo Aniimo tem uma função, que aparece na ficha da [Anidex](/prismana-br/anidex/):
+Todo Aniimo tem uma função, que aparece na ficha da [Anidex](/anidex/):
 
 - **Quebra:** enche a barra de quebra do inimigo. Quando ela estoura, o inimigo fica vulnerável e abre a janela de dano.
 - **DPS:** é quem causa o dano, e rende mais dentro dessa janela.
@@ -35,7 +35,7 @@ O time tem quatro vagas. A receita mais segura é um DPS, um de Quebra e duas va
 2. Troque para o DPS e gaste as habilidades fortes enquanto o inimigo está quebrado.
 3. Entre os ciclos, use Suporte, Cura e Regen para recuperar PV e PE e preparar os bônus da próxima janela.
 
-Bônus têm duração curta, então guarde os de Suporte e Regen para logo antes da quebra. O Crit Pick dá um exemplo: segurar a habilidade do [Somniwing](/prismana-br/anidex/somniwing/) até o [Pomawk](/prismana-br/anidex/pomawk/) quebrar faz a energia voltar na hora em que o [Thornblade](/prismana-br/anidex/thornblade/) vai gastar.
+Bônus têm duração curta, então guarde os de Suporte e Regen para logo antes da quebra. O Crit Pick dá um exemplo: segurar a habilidade do [Somniwing](/anidex/somniwing/) até o [Pomawk](/anidex/pomawk/) quebrar faz a energia voltar na hora em que o [Thornblade](/anidex/thornblade/) vai gastar.
 
 ## Use a vantagem de elemento
 
@@ -46,17 +46,17 @@ Segundo o StatWise, que montou os times a partir dos arquivos do jogo:
 - Em Aniimo de dois elementos os multiplicadores se multiplicam. Água contra um alvo de Fogo e Rocha chega a 2,56 vezes o dano; na defesa, a combinação também protege mais.
 - Trevas é o único elemento que não resiste a si mesmo, e Trevas e Luz têm vantagem um contra o outro.
 
-Na prática, monte um time de um elemento só quando der. Muitos bônus valem só para um elemento: o [Leafy](/prismana-br/anidex/leafy/), por exemplo, repõe energia só de aliados de Grama. Num time de um elemento, todo bônus pega em todo mundo.
+Na prática, monte um time de um elemento só quando der. Muitos bônus valem só para um elemento: o [Leafy](/anidex/leafy/), por exemplo, repõe energia só de aliados de Grama. Num time de um elemento, todo bônus pega em todo mundo.
 
 ## Um núcleo que leva quase tudo
 
 O canal Kairos defende que cinco Aniimo dão conta de cerca de 95% do conteúdo, sem gastar recursos à toa:
 
-- **[Helion](/prismana-br/anidex/helion/) ou [Lunara](/prismana-br/anidex/lunara/)** (o inicial que você escolheu): o traço aumenta o dano final quando o golpe não tem vantagem de elemento. Por isso eles funcionam contra quase tudo.
-- **[Stellarys](/prismana-br/anidex/stellarys/)**, de Trevas: o DPS para enfrentar Elétrico e Luz, onde o inicial rende menos.
-- **[Turbo](/prismana-br/anidex/turbo/)** (Suporte): todo mundo pega um no tutorial; o Nimbi Burst aumenta dano e quebra do time.
-- **[Glacy](/prismana-br/anidex/glacy/)** na forma Prismana (Cura): o Glimmer Shot dá 15% de dano ao time e não depende de elemento.
-- **[Somniwing](/prismana-br/anidex/somniwing/)** (Regen): mantém a energia do grupo.
+- **[Helion](/anidex/helion/) ou [Lunara](/anidex/lunara/)** (o inicial que você escolheu): o traço aumenta o dano final quando o golpe não tem vantagem de elemento. Por isso eles funcionam contra quase tudo.
+- **[Stellarys](/anidex/stellarys/)**, de Trevas: o DPS para enfrentar Elétrico e Luz, onde o inicial rende menos.
+- **[Turbo](/anidex/turbo/)** (Suporte): todo mundo pega um no tutorial; o Nimbi Burst aumenta dano e quebra do time.
+- **[Glacy](/anidex/glacy/)** na forma Prismana (Cura): o Glimmer Shot dá 15% de dano ao time e não depende de elemento.
+- **[Somniwing](/anidex/somniwing/)** (Regen): mantém a energia do grupo.
 
 Você alterna entre Helion/Lunara e Stellarys como DPS e deixa os outros três fixos.
 
@@ -64,9 +64,9 @@ Você alterna entre Helion/Lunara e Stellarys como DPS e deixa os outros três f
 
 Para chefes de um elemento específico, monte um time de contra-ataque:
 
-- **Contra Rocha** (o elemento mais comum em chefes de campo, segundo o StatWise): time de Grama com Thornblade (DPS), Pomawk (Quebra), [Melloblum](/prismana-br/anidex/melloblum/) (Suporte) e Somniwing ou Leafy.
-- **Times prontos por elemento:** veja a página de [builds e times](/prismana-br/builds/).
+- **Contra Rocha** (o elemento mais comum em chefes de campo, segundo o StatWise): time de Grama com Thornblade (DPS), Pomawk (Quebra), [Melloblum](/anidex/melloblum/) (Suporte) e Somniwing ou Leafy.
+- **Times prontos por elemento:** veja a página de [builds e times](/builds/).
 
 ## Próximo passo
 
-Confira na [tier list](/prismana-br/tier-list/) quem está no topo da sua função e abra a ficha de cada um na Anidex para ver habilidades, atributos e onde capturar.
+Confira na [tier list](/tier-list/) quem está no topo da sua função e abra a ficha de cada um na Anidex para ver habilidades, atributos e onde capturar.
