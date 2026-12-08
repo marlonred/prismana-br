@@ -34,7 +34,17 @@ const byName = new Map(creatures.map((c) => [c.name.toLowerCase(), c]));
 export const findCreature = (name: string): Creature | undefined => byName.get(name.split('@')[0].toLowerCase());
 
 export const events: GameEvent[] = eventsData.items as GameEvent[];
-export const news = eventsData.news;
+export const news = eventsData.news as (typeof eventsData.news[number] & { officialUrl?: string; officialUrlEn?: string })[];
+
+/** Últimas notas de patch (aviso de atualização do site oficial), resumidas pela tarefa diária. */
+export interface PatchNotes {
+  id: string; date: string; applies?: string;
+  title: string; titleEn?: string; url: string; urlEn?: string;
+  points: string[]; pointsEn?: string[];
+}
+export const patch: PatchNotes | null = (eventsData as { patch?: PatchNotes }).patch ?? null;
+/** Central de notícias do site oficial, por idioma. */
+export const OFFICIAL_NEWS = { pt: 'https://www.aniimo.com/pt/newslist', en: 'https://www.aniimo.com/newslist' } as const;
 export const season = eventsData.season;
 export const dataUpdated = eventsData.updated;
 

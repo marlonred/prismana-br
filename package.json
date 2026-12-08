@@ -12,7 +12,8 @@
     "astro": "astro",
     "test": "node --test tests/*.test.mjs",
     "collect:steam": "node tools/collect-steam.mjs",
-    "collect:official": "node tools/collect-official.mjs"
+    "collect:official": "node tools/collect-official.mjs",
+    "collect:news": "node tools/collect-news.mjs"
   },
   "dependencies": {
     "@fontsource-variable/space-grotesk": "^5.3.1",

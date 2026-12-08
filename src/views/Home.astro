@@ -4,7 +4,7 @@ import Hero from '../components/Hero.astro';
 import EventTimeline from '../components/EventTimeline.astro';
 import CreatureCard from '../components/CreatureCard.astro';
 import ServerClock from '../components/ServerClock.astro';
-import { creatures, events, news, buildTime, dataUpdated, tierEntries } from '../lib/data';
+import { creatures, events, news, patch, OFFICIAL_NEWS, buildTime, dataUpdated, tierEntries } from '../lib/data';
 import { sortForDisplay, statusOf } from '../lib/events';
 import { href, langOf, formatDay, periodText, STATUS_TEXT, tr, trList } from '../i18n';
 
@@ -14,16 +14,22 @@ const topSlugs = tierEntries.filter((e) => !e.prismana && e.creature).slice(0, 6
 const dexPreview = topSlugs.map((s) => creatures.find((c) => c.slug === s)!).filter(Boolean);
 const latestNews = news[0];
 const lang = langOf(Astro.url.pathname);
+// Link oficial da notícia dos devs: o artigo no aniimo.com, se existir; senão a central de notícias oficial.
+const newsOfficial = latestNews && ((lang === 'en' ? latestNews.officialUrlEn : undefined) ?? latestNews.officialUrl);
 const T = {
   pt: {
     today: 'Hoje no jogo', updated: 'Atualizado em', devs: 'O que os devs prometeram',
-    newsNote: (title: string, d: string) => `${title}. Resumo nosso do anúncio de ${d}.`, original: 'Ler o original na Steam',
+    newsNote: (title: string, d: string) => `${title}. Resumo nosso do anúncio de ${d}.`, officialRead: 'Ler no site oficial', officialCenter: 'Ver as notícias no site oficial',
+    patch: 'Últimas notas de patch', published: 'Publicado em', applies: 'vale a partir de', patchFull: 'Ler as notas completas no site oficial',
+    patchNote: 'Resumo nosso do aviso de atualização oficial.',
     strongest: 'Os mais fortes agora', top: 'Topo da', tier: 'tier list de consenso',
     dexText: 'na Anidex, com as artes e os dados da Wiki oficial: formas, Prismana, atributos, habilidades e evolução.', dex: 'Abrir a Anidex',
   },
   en: {
     today: 'Today in the game', updated: 'Updated on', devs: 'What the devs promised',
-    newsNote: (title: string, d: string) => `${title}. Our summary of the announcement from ${d}.`, original: 'Read the original on Steam',
+    newsNote: (title: string, d: string) => `${title}. Our summary of the announcement from ${d}.`, officialRead: 'Read it on the official site', officialCenter: 'See the news on the official site',
+    patch: 'Latest patch notes', published: 'Published on', applies: 'takes effect on', patchFull: 'Read the full notes on the official site',
+    patchNote: 'Our summary of the official update notice.',
     strongest: 'Strongest right now', top: 'Top of the', tier: 'consensus tier list',
     dexText: 'in the Anidex, with official art and data from the official Wiki: forms, Prismana, stats, skills and evolution.', dex: 'Open the Anidex',
   },
@@ -59,12 +65,29 @@ const T = {
         <div>
           <h2 id="devs">{T.devs}</h2>
           <p class="muted">{T.newsNote(tr(latestNews, 'title', lang), formatDay(latestNews.date, lang))}</p>
-          <a href={latestNews.source.url} target="_blank" rel="noopener">{T.original}</a>
+          <a href={newsOfficial ?? OFFICIAL_NEWS[lang]} target="_blank" rel="noopener">{newsOfficial ? T.officialRead : T.officialCenter}</a>
         </div>
         <ul class="points">
           {trList(latestNews, 'points', lang).map((p) => <li>{p}</li>)}
         </ul>
       </div>
+    </section>
+  )}
+
+  {patch && (
+    <section class="section wrap" aria-labelledby="patch">
+      <article class="patch panel">
+        <header class="patch-head">
+          <span class="patch-tag">Patch</span>
+          <h2 id="patch">{T.patch}</h2>
+          <p class="muted small tnum">{T.published} {formatDay(patch.date, lang)}{patch.applies && <> · {T.applies} {formatDay(patch.applies, lang)}</>}</p>
+        </header>
+        <h3 class="patch-title">{tr(patch, 'title', lang)}</h3>
+        <ul class="points patch-points">
+          {trList(patch, 'points', lang).map((p) => <li>{p}</li>)}
+        </ul>
+        <p class="patch-foot small"><span class="muted">{T.patchNote}</span> <a href={lang === 'en' ? patch.urlEn ?? patch.url : patch.url} target="_blank" rel="noopener">{T.patchFull}</a></p>
+      </article>
     </section>
   )}
 
@@ -94,6 +117,19 @@ const T = {
   .news-in { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 2.5rem; align-items: start; }
   .points { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.75rem; }
   .points li { padding: 0.9rem 1.1rem 0.9rem 2.6rem; position: relative; background: rgb(38 43 99 / 0.55); border-radius: 14px; }
+  .patch { position: relative; overflow: hidden; padding: clamp(1.2rem, 3vw, 2rem); }
+  .patch::before {
+    content: ''; position: absolute; inset: 0 0 auto 0; height: 3px;
+    background: linear-gradient(90deg, #ffd36e, #ffb3e6, #9ce8ff, #b49cff);
+  }
+  .patch-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 0.9rem; margin-bottom: 0.4rem; }
+  .patch-head h2 { margin: 0; }
+  .patch-head p { margin: 0; }
+  .patch-tag { align-self: center; font-size: var(--t-xs); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.15rem 0.6rem; border-radius: 999px; color: var(--sky-deep); background: var(--breeze); }
+  .patch-title { font-family: var(--font-body); font-weight: 600; font-size: var(--t-md); color: var(--foam-dim); margin: 0 0 1.1rem; }
+  .patch-points { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .patch-foot { margin: 1.1rem 0 0; }
+  @media (max-width: 760px) { .patch-points { grid-template-columns: 1fr; } }
   .points li::before { content: ''; position: absolute; left: 1.05rem; top: 1.35rem; width: 8px; height: 8px; background: var(--sparkle); transform: rotate(45deg); }
 
   .dex-strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem; }

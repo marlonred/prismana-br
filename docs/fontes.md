@@ -18,7 +18,7 @@ As [Aniimo Derivative Works Guidelines](https://www.aniimo.com/aniimo-derivative
 |---|---|---|
 | [Wiki oficial de Aniimo](https://wiki.aniimo.com/pt) (Pawprint) | Anidex inteira: artes, formas, Prismana, atributos, habilidades, traços, evolução, habitats, ícones de elemento e função | `npm run collect:official` (robots.txt da wiki libera; pausa de 0,4 s entre pedidos) |
 | Anúncios oficiais na Steam (appid 4126040) | eventos, datas, patch notes, respostas dos devs | `npm run collect:steam` (API pública de notícias) |
-| aniimo.com | anúncios e calendário oficial | leitura manual |
+| aniimo.com | anúncios, notas de patch e calendário oficial | `npm run collect:news`: lê o sitemap (o robots.txt libera tudo) e abre só as 6 notícias mais novas por idioma, com pausa. A home mostra o último aviso de atualização, resumido com nossas palavras e com link para o original |
 | Tier lists públicas: GAMES.GG, MetaBot, GameWith, aniimoguide.com | posição de cada Aniimo, com data | lidas e registradas em `src/data/tierlist.json` |
 | Guias de times: Crit Pick, Aniimo List, TheGamer | times e dicas, resumidos com nossas palavras | `src/data/builds.json` |
 | MetaBot (times "Game-recommended") | os times por elemento que o próprio jogo recomenda | `src/data/builds.json` |

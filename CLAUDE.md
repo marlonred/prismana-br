@@ -32,10 +32,11 @@ Site de fã brasileiro de Aniimo em Astro (estático), publicado no GitHub Pages
 ## Atualização diária
 
 1. `npm run collect:steam`, leia `tools/cache/steam-news.json` e atualize `src/data/events.json` (com os campos `...En`).
-2. `npm run collect:official` (se falhar, registre e siga com o JSON antigo).
-3. Procure tier lists e guias de times novos (WebSearch, sem os sites proibidos; fontes atuais em `tierlist.json` e `builds.json`) e atualize se uma fonte mudou ou surgiu uma melhor.
-4. Se houver novidade relevante, rode a skill `guia-aniimo` para escrever ou atualizar um guia.
-5. `powershell -ExecutionPolicy Bypass -File tools\publish.ps1`.
+2. `npm run collect:news` (site oficial, aniimo.com) e leia `latestPatch` em `tools/cache/official-news.json`. Se o `id` mudou em relação ao `patch` de `src/data/events.json`, reescreva o `patch` inteiro (título, datas, links PT/EN e 6 a 8 pontos resumidos com nossas palavras, com `pointsEn`). A home mostra sempre esse último patch. A nota dos devs na home leva `officialUrl`/`officialUrlEn` quando o artigo existe no aniimo.com; sem isso, o link vai para a central de notícias oficial.
+3. `npm run collect:official` (se falhar, registre e siga com o JSON antigo).
+4. Procure tier lists e guias de times novos (WebSearch, sem os sites proibidos; fontes atuais em `tierlist.json` e `builds.json`) e atualize se uma fonte mudou ou surgiu uma melhor.
+5. Se houver novidade relevante, rode a skill `guia-aniimo` para escrever ou atualizar um guia.
+6. `powershell -ExecutionPolicy Bypass -File tools\publish.ps1`.
 
 ## Estrutura
 

@@ -85,6 +85,36 @@
       "source": { "name": "Anúncio oficial na Steam (03/12)", "nameEn": "Official announcement on Steam (Dec 3)", "url": "https://store.steampowered.com/news/app/4126040" }
     }
   ],
+  "patch": {
+    "id": "100390",
+    "idEn": "100386",
+    "date": "2026-12-08",
+    "applies": "2026-12-10",
+    "title": "Temporada 2: Ecos do Mar que Canta, Parte I – Aviso de atualização de 10 de dezembro",
+    "titleEn": "Season 2: Echoes of the Singing Sea, Part I – December 10 Update Notice",
+    "url": "https://www.aniimo.com/pt/newslist/detail/100390",
+    "urlEn": "https://www.aniimo.com/newslist/detail/100386",
+    "points": [
+      "Manutenção de 09/12 às 20:00 até 10/12 às 04:00 (Brasília, servidor das Américas). Quem se registrar antes da Temporada 3 ganha 500 de Cintilância.",
+      "Tempestra, nova Aniimo Lendária, a partir de 18/12: junte Ecos do Mar (com limite semanal) para fabricar a Aniicápsula Lendária dela. Depois, uma segunda Aniicápsula garante uma captura Cintilante com Potencial Inato Perfeito.",
+      "69 Aniimo novos e quatro áreas novas nas Ilhas Sussurrantes (Sunset Shoals, Tidehaze Isle, Icewind Coast e Frostbound Reaches), com três capítulos novos da história principal.",
+      "Prismanas novas: Scrubbit, Stashix, Stromp e Jartillary são sazonais e aparecem uma por semana no evento Abundância Arterial, de 14/12 a 18/01. Eklue, Squashel, Streap e Wavwal ganham forma Prismana fixa nas Ilhas Sussurrantes.",
+      "Manual do companheiro (passe) com Frostwingel, DPS de Gelo; a edição Avançada dá Frostwingel Prismana com Potencial Perfeito. A Conquista da Temporada passa a dar Malevsera Prismana, Quebra de Gelo.",
+      "Item novo, a Marca de Prismana: 4 marcas sobem em 1 ponto o Potencial Inato dos dois atributos recomendados de um Aniimo, até 9. Vem do Registro Anii e de capturas repetidas de Prismana.",
+      "Operação: Roubo dos Ovos reinicia o ranque e traz equipamentos com atributo principal (DPS, Quebra ou Cura), chipes simplificados em Habilidade, DPS e Sobrevivência e um santuário novo com maré que baixa.",
+      "No Lar, temporada de festas Estrelagélida até 20/01 e motorhome até o nível 25. O evento Desejos Estrelagélidos, de 18/12 a 20/01, traz Aniimo com traje festivo para capturar."
+    ],
+    "pointsEn": [
+      "Maintenance from Dec 9, 20:00 to Dec 10, 04:00 (Brasília time (UTC-3), Americas server). Players who register before Season 3 get 500 Glimmer.",
+      "Tempestra, a new Legendary Aniimo, arrives on Dec 18: collect Echoes of the Sea (weekly cap) to craft its Legendary Aniipod. After that, a second Aniipod guarantees a Sparkling catch with Perfect Innate Potential.",
+      "69 new Aniimo and four new areas in the Whisperwake Isles (Sunset Shoals, Tidehaze Isle, Icewind Coast and Frostbound Reaches), with three new main story chapters.",
+      "New Prismana: Scrubbit, Stashix, Stromp and Jartillary are seasonal and show up one per week in the Vein Abundance event, Dec 14 to Jan 18. Eklue, Squashel, Streap and Wavwal get a permanent Prismana form in the Whisperwake Isles.",
+      "Companion Handbook (season pass) featuring Frostwingel, an Ice DPS; the Advanced Edition gives Prismana Frostwingel with Perfect Potential. Season Achievement now rewards Prismana Malevsera, an Ice Breaker.",
+      "New item, the Prismana Mark: 4 marks raise the Innate Potential of an Aniimo's two recommended stats by 1 point, up to 9. It comes from the Aniilog and from catching Prismana repeatedly.",
+      "Operation: Egg Heist resets ranks and brings gear with a core attribute (DPS, BREAK or Heal), Chips simplified into Skill, DPS and Survival, and a new Sanctum with a receding tide.",
+      "At Home, the Starfrost holiday season runs until Jan 20 and the RV goes up to level 25. The Starfrost Wishes event, Dec 18 to Jan 20, brings festive Aniimo to catch."
+    ]
+  },
   "news": [
     {
       "date": "2026-12-04",
