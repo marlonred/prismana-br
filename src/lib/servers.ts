@@ -5,12 +5,12 @@
 
 export type ServerId = 'na' | 'eu' | 'asia';
 
-export interface Server { id: ServerId; name: string; game: string; utcOffset: number }
+export interface Server { id: ServerId; name: string; nameEn: string; game: string; utcOffset: number }
 
 export const SERVERS: Server[] = [
-  { id: 'na', name: 'Américas', game: 'Aniimo-Americas', utcOffset: -4 },
-  { id: 'eu', name: 'Europa', game: 'Aniimo-Europe', utcOffset: 0 },
-  { id: 'asia', name: 'Ásia-Pacífico', game: 'Aniimo-Apac', utcOffset: 8 },
+  { id: 'na', name: 'Américas', nameEn: 'Americas', game: 'Aniimo-Americas', utcOffset: -4 },
+  { id: 'eu', name: 'Europa', nameEn: 'Europe', game: 'Aniimo-Europe', utcOffset: 0 },
+  { id: 'asia', name: 'Ásia-Pacífico', nameEn: 'Asia-Pacific', game: 'Aniimo-Apac', utcOffset: 8 },
 ];
 export const DEFAULT_SERVER: ServerId = 'na';
 export const RESET_HOUR = 4;

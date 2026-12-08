@@ -1,0 +1,138 @@
+---
+import Base from '../layouts/Base.astro';
+import TypeBadge from '../components/TypeBadge.astro';
+import { teams, tips, buildSources, buildsUpdated, findCreature } from '../lib/data';
+import { elementColor, mainArt, prismanaArt, headOf } from '../lib/creatures';
+import { href, langOf, roleName, formatDay, tr } from '../i18n';
+import { url } from '../config';
+
+const LEVELS = ['iniciante', 'intermediário', 'avançado', 'fim de jogo', 'evento', 'qualquer'];
+const lang = langOf(Astro.url.pathname);
+const T = {
+  pt: {
+    title: 'Builds e times', desc: 'Times de Aniimo prontos para copiar e dicas de build por Aniimo, em português, com fonte e data.',
+    lede: 'Times montados a partir de guias públicos, com o motivo de cada escolha. A ordem padrão de um time é quebrar, causar dano e manter o grupo vivo com cura ou energia.',
+    revised: 'Revisado em', note: 'Os guias são de setembro a novembro de 2026; confira as mudanças da Temporada 2.',
+    newTitle: 'Times com Aniimo das atualizações recentes', newNote: 'Ilhas Sussurrantes e Lembranças da Temporada 1, de guias de novembro de 2026.',
+    oldTitle: 'Times da primeira temporada', oldNote: 'Ainda funcionam, com Aniimo de Idília disponíveis desde o lançamento.',
+    source: 'Fonte:', tips: 'Dicas de build por Aniimo', partners: 'Combina com:', pr: 'Prismana',
+    levels: {} as Record<string, string>,
+  },
+  en: {
+    title: 'Builds and teams', desc: 'Ready-to-copy Aniimo teams and per-Aniimo build tips, with source and date.',
+    lede: 'Teams built from public guides, with the reason for each pick. The usual order is: break the enemy, deal damage, and keep the team going with healing or energy.',
+    revised: 'Reviewed on', note: 'Guides date from September to November 2026; check Season 2 changes.',
+    newTitle: 'Teams with Aniimo from recent updates', newNote: 'Whisperwake Isles and Season 1 Keepsakes, from November 2026 guides.',
+    oldTitle: 'First-season teams', oldNote: 'Still solid, using Aniimo available since launch.',
+    source: 'Source:', tips: 'Build tips per Aniimo', partners: 'Pairs well with:', pr: 'Prismana',
+    levels: { iniciante: 'beginner', 'intermediário': 'intermediate', 'avançado': 'advanced', 'fim de jogo': 'endgame', evento: 'event', qualquer: 'any' } as Record<string, string>,
+  },
+}[lang];
+const levelName = (l: string) => T.levels[l] ?? l;
+const link = (p: string) => href(lang, p);
+const byLevel = (a: { level: string }, b: { level: string }) => LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level);
+// Times com Aniimo das atualizações recentes vêm primeiro, numa seção própria.
+const groups = [
+  { id: 'novos', title: T.newTitle, note: T.newNote, list: teams.filter((t) => 'novo' in t && t.novo).sort(byLevel) },
+  { id: 'classicos', title: T.oldTitle, note: T.oldNote, list: teams.filter((t) => !('novo' in t && t.novo)).sort(byLevel) },
+];
+const tipList = Object.entries(tips).map(([name, list]) => ({ name, list, creature: findCreature(name) })).sort((a, b) => a.name.localeCompare(b.name));
+const src = (id: string) => buildSources[id as keyof typeof buildSources];
+---
+<Base title={T.title} description={T.desc}>
+  <section class="section wrap">
+    <header class="intro">
+      <h1>{T.title}</h1>
+      <p class="lede">{T.lede}</p>
+      <p class="muted small">{T.revised} <span class="tnum">{formatDay(buildsUpdated, lang)}</span>. {T.note}</p>
+    </header>
+
+    {groups.map((g) => (
+    <section class="group" aria-labelledby={g.id}>
+    <h2 id={g.id} class="h-group">{g.title}</h2>
+    <p class="muted small">{g.note}</p>
+    <div class="teams">
+      {g.list.map((t) => (
+        <article class="team panel" id={t.slug} style={`--el:${t.element === 'mixed' ? '#b49cff' : elementColor(t.element)}`}>
+          <header>
+            <h2>{tr(t, 'name', lang)}</h2>
+            <span class="level">{levelName(t.level)}</span>
+          </header>
+          <ul class="members">
+            {t.members.map((m) => {
+              const img = m.creature ? (m.prismana ? prismanaArt(m.creature) ?? mainArt(m.creature) : mainArt(m.creature)) : null;
+              const body = (
+                <>
+                  <span class:list={['art', { pr: m.prismana }]}>{img && <img src={url(img)} alt="" width="120" height="168" loading="lazy" />}</span>
+                  <span class="mname">{m.name}{m.prismana && <small>{T.pr}</small>}</span>
+                  <span class="mrole"><TypeBadge kind="role" value={m.role} size={18} />{roleName(m.role, lang)}</span>
+                </>
+              );
+              return <li>{m.creature ? <a href={link(`anidex/${m.creature.slug}/`)}>{body}</a> : <span>{body}</span>}</li>;
+            })}
+          </ul>
+          <p class="why">{tr(t, 'why', lang)}</p>
+          <p class="src small">{T.source} <a href={src(t.source).url}>{tr(src(t.source), 'name', lang)}</a>{src(t.source).updated && `, ${formatDay(src(t.source).updated!, lang)}`}</p>
+        </article>
+      ))}
+    </div>
+    </section>
+    ))}
+
+    <section aria-labelledby="dicas">
+      <h2 id="dicas" class="h-dicas">{T.tips}</h2>
+      <ul class="tips">
+        {tipList.map(({ name, list, creature }) => (
+          <li class="tip panel">
+            <div class="tip-head">
+              {creature && headOf(creature) && <img src={url(headOf(creature)!)} alt="" width="48" height="48" loading="lazy" />}
+              <h3>{creature ? <a href={link(`anidex/${creature.slug}/`)}>{name}</a> : name}</h3>
+              {creature?.elements.map((e) => <TypeBadge kind="element" value={e} size={20} />)}
+            </div>
+            {list.map((tp) => (
+              <>
+                <p>{tr(tp, 'text', lang)}</p>
+                {tp.partners.length > 0 && <p class="muted small">{T.partners} {tp.partners.map((p) => p.replace('@prismana', ' (Prismana)')).join(', ')}</p>}
+                <p class="src small">{T.source} <a href={src(tp.source).url}>{tr(src(tp.source), 'name', lang)}</a></p>
+              </>
+            ))}
+          </li>
+        ))}
+      </ul>
+    </section>
+  </section>
+</Base>
+
+<style>
+  .intro { margin-bottom: 2rem; }
+  .lede { color: var(--foam-dim); font-size: var(--t-lg); }
+  .small { font-size: var(--t-sm); }
+  .h-group { font-size: var(--t-2xl); margin: 2.5rem 0 0.3rem; }
+  .group + .group .h-group { margin-top: 3.5rem; }
+  .group > .muted { margin-bottom: 1.2rem; }
+  .teams { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr)); gap: 1.1rem; }
+  .team { border-top: 4px solid var(--el); scroll-margin-top: calc(var(--nav-h) + 1rem); }
+  .team header { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+  .team h2 { font-size: var(--t-xl); margin: 0 0 1rem; }
+  .level { font-size: var(--t-xs); padding: 0.15rem 0.6rem; border-radius: 999px; background: rgb(243 238 255 / 0.08); white-space: nowrap; }
+  .members { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; }
+  .members a, .members li > span { display: grid; justify-items: center; gap: 0.25rem; color: var(--foam); text-decoration: none; text-align: center; }
+  .art { width: 100%; aspect-ratio: 5 / 6; border-radius: 14px; display: grid; place-items: end center; overflow: hidden;
+    background: radial-gradient(70% 60% at 50% 55%, color-mix(in srgb, var(--el) 40%, transparent), transparent 75%), rgb(18 21 58 / 0.6); transition: transform 0.2s; }
+  .art.pr { box-shadow: inset 0 0 0 2px var(--sparkle); }
+  .art img { width: 92%; height: 92%; object-fit: contain; object-position: bottom; }
+  .members a:hover .art { transform: translateY(-3px); }
+  .mname { font-size: var(--t-sm); font-weight: 500; line-height: 1.15; }
+  .mname small { display: block; font-size: 0.65rem; color: var(--sparkle); }
+  .mrole { display: inline-flex; align-items: center; gap: 0.3rem; font-size: var(--t-xs); color: var(--foam-dim); }
+  .why { color: var(--foam-dim); }
+  .src { margin: 0; color: var(--foam-dim); }
+  .h-dicas { font-size: var(--t-2xl); margin: 3.5rem 0 1.2rem; }
+  .tips { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 0.9rem; }
+  .tip-head { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.6rem; }
+  .tip-head img { border-radius: 50%; background: rgb(243 238 255 / 0.06); }
+  .tip-head h3 { margin: 0; flex: 1; }
+  .tip-head h3 a { color: var(--foam); text-decoration: none; }
+  .tip p { margin-bottom: 0.45rem; }
+  @media (max-width: 480px) { .members { grid-template-columns: repeat(2, 1fr); } }
+</style>

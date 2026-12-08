@@ -1,129 +1,993 @@
 {
-  "_sobre": "Times e dicas resumidos em PT-BR (texto nosso) a partir de guias públicos, com fonte e data. Nomes de Aniimo em inglês. '@prismana' = forma Prismana.",
+  "_sobre": "Times e dicas resumidos em PT-BR (texto nosso) a partir de guias públicos, com fonte e data. Nomes de Aniimo em inglês. '@prismana' = forma Prismana. 'novo': time com Aniimo das atualizações recentes (Ilhas Sussurrantes e Lembranças da Temporada 1).",
   "updated": "2026-12-08",
   "sources": {
-    "critpick": { "name": "Crit Pick", "url": "https://critpick.me/blog/aniimo-best-teams/", "updated": "2026-11-12" },
-    "aniimolist": { "name": "Aniimo List", "url": "https://aniimolist.com/combat/aniimo-best-team", "updated": null },
-    "thegamer": { "name": "TheGamer", "url": "https://www.thegamer.com/aniimo-best-team-comps-guide/", "updated": "2026-09-26" }
+    "critpick": {
+      "name": "Crit Pick",
+      "url": "https://critpick.me/blog/aniimo-best-teams/",
+      "updated": "2026-11-12"
+    },
+    "aniimolist": {
+      "name": "Aniimo List",
+      "url": "https://aniimolist.com/combat/aniimo-best-team",
+      "updated": null
+    },
+    "thegamer": {
+      "name": "TheGamer",
+      "url": "https://www.thegamer.com/aniimo-best-team-comps-guide/",
+      "updated": "2026-09-26"
+    },
+    "menaceft-ekrim": {
+      "name": "menaceFT no YouTube",
+      "nameEn": "menaceFT on YouTube",
+      "url": "https://www.youtube.com/watch?v=GO8_BfbSMBo",
+      "updated": "2026-11-20"
+    },
+    "menaceft-gelo": {
+      "name": "menaceFT no YouTube",
+      "nameEn": "menaceFT on YouTube",
+      "url": "https://www.youtube.com/watch?v=iPH_N5HRl_I",
+      "updated": "2026-11-10"
+    },
+    "menaceft-jaguaraun": {
+      "name": "menaceFT no YouTube",
+      "nameEn": "menaceFT on YouTube",
+      "url": "https://www.youtube.com/watch?v=2EgbbyEPVwc",
+      "updated": "2026-11-26"
+    },
+    "metabot-times": {
+      "name": "MetaBot (times recomendados pelo jogo)",
+      "nameEn": "MetaBot (teams recommended by the game)",
+      "url": "https://metabot.gg/en/aniimo/teams",
+      "updated": "2026-11-05"
+    },
+    "aniimoverse-coraliz": {
+      "name": "AniimoVerse",
+      "url": "https://www.aniimoverse.com/guides/builds/coraliz",
+      "updated": "2026-09-19"
+    },
+    "aniimoverse-glameep": {
+      "name": "AniimoVerse",
+      "url": "https://www.aniimoverse.com/guides/builds/glameep",
+      "updated": "2026-09-19"
+    },
+    "aniimoverse-gachapus": {
+      "name": "AniimoVerse",
+      "url": "https://www.aniimoverse.com/guides/builds/gachapus",
+      "updated": "2026-10-01"
+    }
   },
   "teams": [
     {
+      "slug": "ekrim-quebra-e-dano",
+      "name": "Ekrim, quebra e dano",
+      "nameEn": "Ekrim, break and damage",
+      "level": "fim de jogo",
+      "element": "dark",
+      "members": [
+        [
+          "Ekrim",
+          "break"
+        ],
+        [
+          "Turbo",
+          "support"
+        ],
+        [
+          "Dreaple",
+          "support"
+        ],
+        [
+          "Pouchwisp",
+          "regen"
+        ]
+      ],
+      "why": "Ekrim fica em campo como quebrador que também causa dano, e o chefe passa mais tempo quebrado. Dreaple e Turbo empilham bônus de dano de Trevas, e Pouchwisp rende mais energia a cada Aniimo de Trevas no time.",
+      "whyEn": "Ekrim stays on the field as a Breaker who also deals damage, so the boss spends more time broken. Dreaple and Turbo stack Dark damage bonuses, and Pouchwisp generates more energy for each Dark Aniimo on the team.",
+      "source": "menaceft-ekrim",
+      "novo": true
+    },
+    {
+      "slug": "ekrim-interlink",
+      "name": "Ekrim para a Interlink",
+      "nameEn": "Ekrim for Interlink",
+      "level": "fim de jogo",
+      "element": "dark",
+      "members": [
+        [
+          "Ekrim",
+          "break"
+        ],
+        [
+          "Turbo",
+          "support"
+        ],
+        [
+          "Fragrancier",
+          "support"
+        ],
+        [
+          "Pouchwisp",
+          "regen"
+        ]
+      ],
+      "why": "Versão para lutas longas e chefes que se movem muito: a habilidade principal do Fragrancier não gasta energia, e ele não depende de a ovelha do Dreaple acertar o alvo duas vezes.",
+      "whyEn": "A version for long fights and bosses that move a lot: Fragrancier's main skill costs no energy, and he doesn't depend on Dreaple's sheep hitting the target twice.",
+      "source": "menaceft-ekrim",
+      "novo": true
+    },
+    {
+      "slug": "gelo-glynsera",
+      "name": "Gelo da Glynsera",
+      "nameEn": "Glynsera Ice",
+      "level": "fim de jogo",
+      "element": "ice",
+      "members": [
+        [
+          "Glynsera",
+          "dps"
+        ],
+        [
+          "Jabster",
+          "break"
+        ],
+        [
+          "Sugartini",
+          "support"
+        ],
+        [
+          "Sugarslime",
+          "regen"
+        ]
+      ],
+      "why": "Todo o time aplica acúmulos de Gelo no alvo, e a Glynsera os gasta para causar dano extra. Sugartini soma bônus grandes de dano de Gelo, Sugarslime repõe energia enquanto aplica mais acúmulos e Jabster quebra causando bom dano. É também o time de Gelo que o próprio jogo recomenda.",
+      "whyEn": "The whole team applies Ice stacks to the target, and Glynsera spends them for extra damage. Sugartini adds big Ice damage bonuses, Sugarslime restores energy while applying more stacks, and Jabster breaks while dealing good damage. It is also the Ice team the game itself recommends.",
+      "source": "menaceft-gelo",
+      "novo": true
+    },
+    {
+      "slug": "gelo-interlink",
+      "name": "Gelo para a Interlink",
+      "nameEn": "Ice for Interlink",
+      "level": "fim de jogo",
+      "element": "ice",
+      "members": [
+        [
+          "Glynsera",
+          "dps"
+        ],
+        [
+          "Sugartini",
+          "support"
+        ],
+        [
+          "Sugarslime",
+          "regen"
+        ],
+        [
+          "Besauce",
+          "regen"
+        ]
+      ],
+      "why": "Na Interlink o quebrador quase não fica em campo, então Besauce entra no lugar do Jabster e dá uma recarga grande de energia na hora que você escolher, sustentando a Glynsera repetindo a habilidade principal.",
+      "whyEn": "In Interlink the Breaker barely stays on the field, so Besauce takes Jabster's place and gives a big energy refill whenever you choose, letting Glynsera keep repeating her main skill.",
+      "source": "menaceft-gelo",
+      "novo": true
+    },
+    {
+      "slug": "jaguaraun-relampago",
+      "name": "Relâmpago do Jaguaraun",
+      "nameEn": "Jaguaraun Lightning",
+      "level": "evento",
+      "element": "electric",
+      "members": [
+        [
+          "Jaguaraun",
+          "break"
+        ],
+        [
+          "Luminelle",
+          "support"
+        ],
+        [
+          "Dazmand",
+          "support"
+        ],
+        [
+          "Tromber",
+          "support"
+        ]
+      ],
+      "why": "Jaguaraun vive de ataques básicos rápidos: Luminelle aumenta o dano de ataque básico e a quebra, Dazmand dá chance de crítico e Tromber dá dano crítico. O time dispensa um Aniimo de Regen porque a energia volta enquanto ele ataca.",
+      "whyEn": "Jaguaraun lives on fast basic attacks: Luminelle boosts basic attack damage and break, Dazmand adds crit chance and Tromber adds crit damage. The team skips a Regen Aniimo because energy comes back while he attacks.",
+      "source": "menaceft-jaguaraun",
+      "novo": true
+    },
+    {
+      "slug": "agua-oficial-gachapus",
+      "name": "Água recomendada pelo jogo",
+      "nameEn": "Water recommended by the game",
+      "level": "avançado",
+      "element": "water",
+      "members": [
+        [
+          "Gachapus",
+          "dps"
+        ],
+        [
+          "Jeburst",
+          "break"
+        ],
+        [
+          "Piopiota",
+          "support"
+        ],
+        [
+          "Erlath",
+          "regen"
+        ]
+      ],
+      "why": "Lista do próprio jogo para times de Água: Gachapus causa o dano, Jeburst quebra, Piopiota reforça e Erlath repõe energia. É forte em quebra e suporte, mas o time inteiro sofre contra Grama, Elétrico e Gelo.",
+      "whyEn": "The game's own pick for Water teams: Gachapus deals the damage, Jeburst breaks, Piopiota buffs and Erlath restores energy. It is strong at break and support, but the whole team struggles against Grass, Electric and Ice.",
+      "source": "metabot-times",
+      "novo": true
+    },
+    {
+      "slug": "vento-oficial-mesmerowl",
+      "name": "Vento recomendado pelo jogo",
+      "nameEn": "Wind recommended by the game",
+      "level": "avançado",
+      "element": "wind",
+      "members": [
+        [
+          "Hypnyto",
+          "dps"
+        ],
+        [
+          "Helgon",
+          "break"
+        ],
+        [
+          "Tromber",
+          "support"
+        ],
+        [
+          "Mesmerowl",
+          "regen"
+        ]
+      ],
+      "why": "Lista do próprio jogo para times de Vento, com um Aniimo por função e Mesmerowl como fonte de energia. Forte em quebra, suporte e energia; cuidado com inimigos de Elétrico e Luz.",
+      "whyEn": "The game's own pick for Wind teams, with one Aniimo per role and Mesmerowl as the energy source. Strong at break, support and energy; watch out for Electric and Light enemies.",
+      "source": "metabot-times",
+      "novo": true
+    },
+    {
+      "slug": "trevas-oficial-ekrim",
+      "name": "Trevas recomendado pelo jogo",
+      "nameEn": "Dark recommended by the game",
+      "level": "avançado",
+      "element": "dark",
+      "members": [
+        [
+          "Stellarys",
+          "dps"
+        ],
+        [
+          "Ekrim",
+          "break"
+        ],
+        [
+          "Dreaple",
+          "support"
+        ],
+        [
+          "Pouchwisp",
+          "regen"
+        ]
+      ],
+      "why": "Lista do próprio jogo para times de Trevas: Stellarys causa o dano e Ekrim quebra, com Dreaple no suporte e Pouchwisp na energia. Os quatro são de Trevas, o que aproveita o traço do Pouchwisp; o ponto fraco são inimigos de Vento e Luz.",
+      "whyEn": "The game's own pick for Dark teams: Stellarys deals the damage and Ekrim breaks, with Dreaple on support and Pouchwisp on energy. All four are Dark, which makes the most of Pouchwisp's trait; the weak spot is Wind and Light enemies.",
+      "source": "metabot-times",
+      "novo": true
+    },
+    {
+      "slug": "rocha-coraliz",
+      "name": "Rocha com bateria de Coraliz",
+      "nameEn": "Rock with a Coraliz battery",
+      "level": "intermediário",
+      "element": "rock",
+      "members": [
+        [
+          "Grizbo",
+          "dps"
+        ],
+        [
+          "Bouldus",
+          "support"
+        ],
+        [
+          "Waleetle",
+          "dps"
+        ],
+        [
+          "Coraliz",
+          "regen"
+        ]
+      ],
+      "why": "Coraliz devolve energia ao entrar em campo para cada Aniimo de Rocha do time, então quatro Aniimo de Rocha rendem o máximo. Ele prende o alvo e passa a vez para o Grizbo gastar a janela.",
+      "whyEn": "Coraliz gives back energy when he enters the field for each Rock Aniimo on the team, so four Rock Aniimo get the most out of it. He pins the target and hands over to Grizbo to use the window.",
+      "source": "aniimoverse-coraliz",
+      "novo": true
+    },
+    {
+      "slug": "glameep-protege-thornblade",
+      "name": "Glameep protegendo o Thornblade",
+      "nameEn": "Glameep protecting Thornblade",
+      "level": "intermediário",
+      "element": "mixed",
+      "members": [
+        [
+          "Thornblade",
+          "dps"
+        ],
+        [
+          "Helmut",
+          "break"
+        ],
+        [
+          "Somniwing",
+          "regen"
+        ],
+        [
+          "Glameep",
+          "heal"
+        ]
+      ],
+      "why": "O escudo e a cura da Glameep dão ao Thornblade tempo para gastar os acúmulos de Sword Dance sem precisar desviar. Helmut segura a pressão e quebra, e Somniwing paga a energia de todos.",
+      "whyEn": "Glameep's shield and healing give Thornblade time to spend his Sword Dance stacks without having to dodge. Helmut soaks up pressure and breaks, and Somniwing pays for everyone's energy.",
+      "source": "aniimoverse-glameep",
+      "novo": true
+    },
+    {
+      "slug": "gachapus-pocas",
+      "name": "Gachapus com poças",
+      "nameEn": "Gachapus with puddles",
+      "level": "intermediário",
+      "element": "water",
+      "members": [
+        [
+          "Gachapus",
+          "dps"
+        ],
+        [
+          "Piopiota",
+          "support"
+        ],
+        [
+          "Sherro",
+          "dps"
+        ],
+        [
+          "Glacy",
+          "heal"
+        ]
+      ],
+      "why": "Opção para quem não tem Jeburst: Piopiota aumenta o dano de Água, Sherro cria poças e soma pressão de Água, e Glacy protege o Gachapus enquanto ele mantém a sequência de bolhas.",
+      "whyEn": "An option if you don't have Jeburst: Piopiota boosts Water damage, Sherro creates puddles and adds Water pressure, and Glacy protects Gachapus while he keeps his bubble sequence going.",
+      "source": "aniimoverse-gachapus",
+      "novo": true
+    },
+    {
       "slug": "relampago-explosivo",
       "name": "Relâmpago explosivo",
+      "nameEn": "Explosive Lightning",
       "level": "fim de jogo",
       "element": "electric",
-      "members": [["Fulmintis", "dps"], ["Blazen", "break"], ["Luminelle", "support"], ["Dazmand", "support"]],
+      "members": [
+        [
+          "Fulmintis",
+          "dps"
+        ],
+        [
+          "Blazen",
+          "break"
+        ],
+        [
+          "Luminelle",
+          "support"
+        ],
+        [
+          "Dazmand",
+          "support"
+        ]
+      ],
       "why": "Blazen quebra a postura do inimigo e ainda reduz o custo de energia das habilidades; Luminelle e Dazmand somam bônus para o Fulmintis descarregar o dano dentro da janela de quebra.",
+      "whyEn": "Blazen breaks the enemy's stance and also lowers the energy cost of skills; Luminelle and Dazmand add buffs so Fulmintis can unload his damage inside the break window.",
       "source": "critpick"
     },
     {
       "slug": "relampago-facil",
       "name": "Relâmpago fácil de jogar",
+      "nameEn": "Easy-to-play Lightning",
       "level": "avançado",
       "element": "electric",
-      "members": [["Fenmane", "dps"], ["Blazen", "break"], ["Luminelle", "support"], ["Besauce", "regen"]],
+      "members": [
+        [
+          "Fenmane",
+          "dps"
+        ],
+        [
+          "Blazen",
+          "break"
+        ],
+        [
+          "Luminelle",
+          "support"
+        ],
+        [
+          "Besauce",
+          "regen"
+        ]
+      ],
       "why": "Time de um elemento só, com dano, quebra, bônus e energia. Besauce mantém a energia do grupo, então dá para usar habilidades sem parar.",
+      "whyEn": "A single-element team with damage, break, buffs and energy. Besauce keeps the team's energy up, so you can use skills nonstop.",
       "source": "critpick"
     },
     {
       "slug": "grama-dano-alto",
       "name": "Grama de dano alto",
+      "nameEn": "High-damage Grass",
       "level": "avançado",
       "element": "grass",
-      "members": [["Thornblade", "dps"], ["Pomawk", "break"], ["Melloblum", "support"], ["Somniwing", "regen"]],
+      "members": [
+        [
+          "Thornblade",
+          "dps"
+        ],
+        [
+          "Pomawk",
+          "break"
+        ],
+        [
+          "Melloblum",
+          "support"
+        ],
+        [
+          "Somniwing",
+          "regen"
+        ]
+      ],
       "why": "Segure a habilidade do Somniwing para a hora da quebra: Pomawk quebra, Melloblum dá o bônus e o dano do Thornblade cai inteiro na janela.",
+      "whyEn": "Hold Somniwing's skill for the break: Pomawk breaks, Melloblum gives the buff and all of Thornblade's damage lands in the window.",
       "source": "critpick"
     },
     {
       "slug": "janela-de-quebra",
       "name": "Janela de quebra",
+      "nameEn": "Break window",
       "level": "intermediário",
       "element": "mixed",
-      "members": [["Thornblade", "dps"], ["Blazen", "break"], ["Glacy", "heal"], ["Luminelle", "support"]],
+      "members": [
+        [
+          "Thornblade",
+          "dps"
+        ],
+        [
+          "Blazen",
+          "break"
+        ],
+        [
+          "Glacy",
+          "heal"
+        ],
+        [
+          "Luminelle",
+          "support"
+        ]
+      ],
       "why": "Quebre o alvo para ele ficar parado durante os 15 segundos de Sword Dance do Thornblade. Pomawk ou Inferlupa servem como quebradores alternativos.",
+      "whyEn": "Break the target so it stays still for Thornblade's 15 seconds of Sword Dance. Pomawk or Inferlupa work as alternative Breakers.",
       "source": "aniimolist"
     },
     {
       "slug": "agua-equilibrada",
       "name": "Água equilibrada",
+      "nameEn": "Balanced Water",
       "level": "fim de jogo",
       "element": "water",
-      "members": [["Sherro", "dps"], ["Panpanta", "break"], ["Piopiota", "support"], ["Glacy@prismana", "heal"]],
+      "members": [
+        [
+          "Sherro",
+          "dps"
+        ],
+        [
+          "Panpanta",
+          "break"
+        ],
+        [
+          "Piopiota",
+          "support"
+        ],
+        [
+          "Glacy@prismana",
+          "heal"
+        ]
+      ],
       "why": "Todo o time cria ou aproveita poças de água, e o dano do Sherro depende delas. Panpanta ficou mais forte no update de 29/10.",
+      "whyEn": "The whole team creates or uses water puddles, and Sherro's damage depends on them. Panpanta got stronger in the Oct 29 update.",
       "source": "critpick"
     },
     {
       "slug": "irisalis-com-quebra",
       "name": "Irisalis com quebra",
+      "nameEn": "Irisalis with break",
       "level": "evento",
       "element": "grass",
-      "members": [["Irisalis", "dps"], ["Pomawk", "break"], ["Leafy", "regen"], ["Glacy", "heal"]],
+      "members": [
+        [
+          "Irisalis",
+          "dps"
+        ],
+        [
+          "Pomawk",
+          "break"
+        ],
+        [
+          "Leafy",
+          "regen"
+        ],
+        [
+          "Glacy",
+          "heal"
+        ]
+      ],
       "why": "Irisalis fica com o dano de Grama, Leafy repõe energia e cria grama no chão, e o time mantém quebra e cura em vez de abrir mão delas.",
+      "whyEn": "Irisalis handles the Grass damage, Leafy restores energy and creates grass on the ground, and the team keeps break and healing instead of giving them up.",
       "source": "aniimolist"
     },
     {
       "slug": "clones-de-irisalis",
       "name": "Clones de Irisalis",
+      "nameEn": "Irisalis clones",
       "level": "evento",
       "element": "grass",
-      "members": [["Irisalis", "dps"], ["Leafy", "regen"], ["Turbo", "support"], ["Somniwing", "regen"]],
+      "members": [
+        [
+          "Irisalis",
+          "dps"
+        ],
+        [
+          "Leafy",
+          "regen"
+        ],
+        [
+          "Turbo",
+          "support"
+        ],
+        [
+          "Somniwing",
+          "regen"
+        ]
+      ],
       "why": "Duas fontes de energia mantêm a rotação de clones da Irisalis girando; em troca, o time fica sem um quebrador dedicado.",
+      "whyEn": "Two energy sources keep Irisalis's clone rotation going; in exchange, the team has no dedicated Breaker.",
       "source": "critpick"
     },
     {
       "slug": "luz-equilibrada",
       "name": "Luz equilibrada",
+      "nameEn": "Balanced Light",
       "level": "iniciante",
       "element": "mixed",
-      "members": [["Lunara", "dps"], ["Rookey", "break"], ["Somniwing", "regen"], ["Glacy", "heal"]],
+      "members": [
+        [
+          "Lunara",
+          "dps"
+        ],
+        [
+          "Rookey",
+          "break"
+        ],
+        [
+          "Somniwing",
+          "regen"
+        ],
+        [
+          "Glacy",
+          "heal"
+        ]
+      ],
       "why": "Um Aniimo para cada função. Lunara causa o dano e Rookey transforma a pressão de quebra em dano extra; nenhum dos quatro depende de elemento.",
+      "whyEn": "One Aniimo for each role. Lunara deals the damage and Rookey turns break pressure into extra damage; none of the four depends on element.",
       "source": "thegamer"
     },
     {
       "slug": "trevas-dano-alto",
       "name": "Trevas de dano alto",
+      "nameEn": "High-damage Dark",
       "level": "iniciante",
       "element": "dark",
-      "members": [["Stellarys", "dps"], ["Fragrancier", "support"], ["Hexxin", "regen"], ["Rookey", "break"]],
+      "members": [
+        [
+          "Stellarys",
+          "dps"
+        ],
+        [
+          "Fragrancier",
+          "support"
+        ],
+        [
+          "Hexxin",
+          "regen"
+        ],
+        [
+          "Rookey",
+          "break"
+        ]
+      ],
       "why": "Trio de Trevas fácil de montar no começo, com dano, suporte e energia; o guia deixa a quarta vaga para um quebrador de Trevas, como o Rookey.",
+      "whyEn": "A Dark trio that is easy to put together early on, with damage, support and energy; the guide leaves the fourth slot for a Dark Breaker such as Rookey.",
       "source": "critpick"
     },
     {
       "slug": "primeira-semana",
       "name": "Primeira semana",
+      "nameEn": "First week",
       "level": "iniciante",
       "element": "mixed",
-      "members": [["Lunara", "dps"], ["Tubster", "break"], ["Glacy", "heal"], ["Turbo", "support"]],
+      "members": [
+        [
+          "Lunara",
+          "dps"
+        ],
+        [
+          "Tubster",
+          "break"
+        ],
+        [
+          "Glacy",
+          "heal"
+        ],
+        [
+          "Turbo",
+          "support"
+        ]
+      ],
       "why": "Quatro ataques básicos do Turbo preparam o Nimbi Burst; o escudo do Tubster aumenta a quebra e o bônus da Glacy reforça o dano.",
+      "whyEn": "Four of Turbo's basic attacks set up Nimbi Burst; Tubster's shield increases break and Glacy's buff boosts damage.",
       "source": "aniimolist"
     },
     {
       "slug": "exploracao",
       "name": "Para explorar o mapa",
+      "nameEn": "For exploring the map",
       "level": "qualquer",
       "element": "mixed",
-      "members": [["Pawney", "dps"], ["Magmarex", "break"], ["Turbo", "support"], ["Erlath", "regen"]],
+      "members": [
+        [
+          "Pawney",
+          "dps"
+        ],
+        [
+          "Magmarex",
+          "break"
+        ],
+        [
+          "Turbo",
+          "support"
+        ],
+        [
+          "Erlath",
+          "regen"
+        ]
+      ],
       "why": "Escolhido pelas habilidades de deslocamento (gancho, corrida e andar nas nuvens), não pela força em combate.",
+      "whyEn": "Picked for its movement skills (grappling hook, dash and cloud walking), not for combat strength.",
       "source": "critpick"
     }
   ],
   "tips": {
-    "Thornblade": [{ "text": "Use Thorny Blessing antes de o Pomawk terminar a barra de quebra, para o dano cair dentro da janela. O Sword Dance acumula com habilidades e gasta nos ataques básicos (180% de dano extra por 15 s).", "partners": ["Pomawk", "Melloblum", "Luminelle"], "source": "critpick" }],
-    "Sherro": [{ "text": "Mantenha uma poça de água ativa (Hydro Roll ou os suportes de Água): o traço Tidal Heart dá 25% de dano de Água em terreno com água.", "partners": ["Panpanta", "Piopiota", "Glacy@prismana"], "source": "critpick" }],
-    "Blazen": [{ "text": "O traço Power Sustain reduz o custo de energia das habilidades enquanto está ativo, então ele também ajuda na energia do time.", "partners": ["Fulmintis", "Luminelle"], "source": "critpick" }],
-    "Somniwing": [{ "text": "Guarde o Ethereal Light Wave para a janela de quebra, para a energia voltar na hora certa.", "partners": ["Pomawk", "Thornblade"], "source": "critpick" }],
-    "Leafy": [{ "text": "Vitality Blooms devolve energia aos aliados de Grama, e o traço cria grama no chão depois de três habilidades do time.", "partners": ["Irisalis", "Somniwing"], "source": "critpick" }],
-    "Irisalis": [{ "text": "Combine com duas fontes de energia e um suporte; Melloblum aumenta ainda mais o dano de Grama.", "partners": ["Leafy", "Somniwing", "Turbo"], "source": "critpick" }],
-    "Fragrancier": [{ "text": "Desde o update de 29/10, a marca Secret Fragrance afeta só os atributos que ela indica.", "partners": ["Stellarys", "Hexxin"], "source": "critpick" }],
-    "Panpanta": [{ "text": "O Splash Shield subiu de 8% para 11% no update de 29/10, o que fortaleceu os times de Água.", "partners": ["Sherro", "Piopiota"], "source": "critpick" }],
-    "Gachapus": [{ "text": "Bubble Barrage conta como dano de ataque básico: combine com bônus de ataque básico.", "partners": [], "source": "critpick" }],
-    "Tubster": [{ "text": "Gale Guard dá escudo, e enquanto o escudo existe a eficiência de quebra sobe 40%.", "partners": ["Tromber", "Melloblum", "Turbo"], "source": "aniimolist" }],
-    "Turbo": [{ "text": "Quatro ataques básicos preparam o Shrouded in Mist; depois o Nimbi Burst aumenta o dano e a quebra do time.", "partners": ["Tubster", "Glacy"], "source": "aniimolist" }],
-    "Glacy": [{ "text": "Healing Water cura o time em 8% do PV máximo da Glacy, e Glimmer Shot dá 15% de dano ao time por 20 s.", "partners": ["Lunara", "Sherro"], "source": "aniimolist" }],
-    "Lunara": [{ "text": "Lunar Power soma 30% de dano final quando ela não ataca com vantagem de elemento, então funciona em qualquer time.", "partners": ["Rookey"], "source": "aniimolist" }],
-    "Scorchhowl": [{ "text": "O traço Scorching Flames dá 25% de dano contra alvos com desvantagem de elemento; ele também quebra bem.", "partners": ["Sherro"], "source": "aniimolist" }],
-    "Pomawk": [{ "text": "A quebra depende do tempo dos golpes, e os acúmulos de Volume aumentam a chance de crítico.", "partners": ["Thornblade"], "source": "aniimolist" }],
-    "Luminelle": [{ "text": "Os bônus dela acumulam com o multiplicador do Sword Dance do Thornblade.", "partners": ["Thornblade", "Fulmintis"], "source": "aniimolist" }],
-    "Sugartini": [{ "text": "Cream Heal cura o grupo em 8% do PV máximo e ainda aumenta o dano de Gelo.", "partners": [], "source": "critpick" }]
+    "Thornblade": [
+      {
+        "text": "Use Thorny Blessing antes de o Pomawk terminar a barra de quebra, para o dano cair dentro da janela. O Sword Dance acumula com habilidades e gasta nos ataques básicos (180% de dano extra por 15 s).",
+        "textEn": "Use Thorny Blessing before Pomawk finishes the break bar so the damage lands inside the window. Sword Dance builds stacks from skills and spends them on basic attacks (180% extra damage for 15 s).",
+        "partners": [
+          "Pomawk",
+          "Melloblum",
+          "Luminelle"
+        ],
+        "source": "critpick"
+      }
+    ],
+    "Sherro": [
+      {
+        "text": "Mantenha uma poça de água ativa (Hydro Roll ou os suportes de Água): o traço Tidal Heart dá 25% de dano de Água em terreno com água.",
+        "textEn": "Keep a water puddle active (Hydro Roll or the Water supports): the Tidal Heart trait grants 25% Water damage on terrain with water.",
+        "partners": [
+          "Panpanta",
+          "Piopiota",
+          "Glacy@prismana"
+        ],
+        "source": "critpick"
+      }
+    ],
+    "Blazen": [
+      {
+        "text": "O traço Power Sustain reduz o custo de energia das habilidades enquanto está ativo, então ele também ajuda na energia do time.",
+        "textEn": "The Power Sustain trait lowers the energy cost of skills while it is active, so he also helps the team's energy.",
+        "partners": [
+          "Fulmintis",
+          "Luminelle"
+        ],
+        "source": "critpick"
+      }
+    ],
+    "Somniwing": [
+      {
+        "text": "Guarde o Ethereal Light Wave para a janela de quebra, para a energia voltar na hora certa.",
+        "textEn": "Save Ethereal Light Wave for the break window so the energy comes back at the right moment.",
+        "partners": [
+          "Pomawk",
+          "Thornblade"
+        ],
+        "source": "critpick"
+      }
+    ],
+    "Leafy": [
+      {
+        "text": "Vitality Blooms devolve energia aos aliados de Grama, e o traço cria grama no chão depois de três habilidades do time.",
+        "textEn": "Vitality Blooms gives energy back to Grass allies, and the trait creates grass on the ground after three team skills.",
+        "partners": [
+          "Irisalis",
+          "Somniwing"
+        ],
+        "source": "critpick"
+      }
+    ],
+    "Irisalis": [
+      {
+        "text": "Combine com duas fontes de energia e um suporte; Melloblum aumenta ainda mais o dano de Grama.",
+        "textEn": "Pair her with two energy sources and a support; Melloblum boosts Grass damage even further.",
+        "partners": [
+          "Leafy",
+          "Somniwing",
+          "Turbo"
+        ],
+        "source": "critpick"
+      }
+    ],
+    "Fragrancier": [
+      {
+        "text": "Desde o update de 29/10, a marca Secret Fragrance afeta só os atributos que ela indica.",
+        "textEn": "Since the Oct 29 update, the Secret Fragrance mark only affects the stats it indicates.",
+        "partners": [
+          "Stellarys",
+          "Hexxin"
+        ],
+        "source": "critpick"
+      }
+    ],
+    "Panpanta": [
+      {
+        "text": "O Splash Shield subiu de 8% para 11% no update de 29/10, o que fortaleceu os times de Água.",
+        "textEn": "Splash Shield went up from 8% to 11% in the Oct 29 update, which made Water teams stronger.",
+        "partners": [
+          "Sherro",
+          "Piopiota"
+        ],
+        "source": "critpick"
+      }
+    ],
+    "Gachapus": [
+      {
+        "text": "Bubble Barrage conta como dano de ataque básico: combine com bônus de ataque básico.",
+        "textEn": "Bubble Barrage counts as basic attack damage: pair it with basic attack bonuses.",
+        "partners": [],
+        "source": "critpick"
+      }
+    ],
+    "Tubster": [
+      {
+        "text": "Gale Guard dá escudo, e enquanto o escudo existe a eficiência de quebra sobe 40%.",
+        "textEn": "Gale Guard grants a shield, and while the shield is up, break efficiency rises by 40%.",
+        "partners": [
+          "Tromber",
+          "Melloblum",
+          "Turbo"
+        ],
+        "source": "aniimolist"
+      }
+    ],
+    "Turbo": [
+      {
+        "text": "Quatro ataques básicos preparam o Shrouded in Mist; depois o Nimbi Burst aumenta o dano e a quebra do time.",
+        "textEn": "Four basic attacks set up Shrouded in Mist; then Nimbi Burst raises the team's damage and break.",
+        "partners": [
+          "Tubster",
+          "Glacy"
+        ],
+        "source": "aniimolist"
+      },
+      {
+        "text": "Com a forma Prismana registrada, o Turbo libera o Nebula Burst, que soma bônus de dano de Trevas e acumula com o Nimbi Burst. Não troque para ele no instante em que fica disponível: espere 2 a 3 segundos para o bônus vir cheio.",
+        "textEn": "With the Prismana form registered, Turbo unlocks Nebula Burst, which adds a Dark damage bonus and stacks with Nimbi Burst. Don't swap to him the instant it becomes available: wait 2 to 3 seconds for the full bonus.",
+        "partners": [
+          "Ekrim"
+        ],
+        "source": "menaceft-ekrim"
+      }
+    ],
+    "Glacy": [
+      {
+        "text": "Healing Water cura o time em 8% do PV máximo da Glacy, e Glimmer Shot dá 15% de dano ao time por 20 s.",
+        "textEn": "Healing Water heals the team for 8% of Glacy's max HP, and Glimmer Shot gives the team 15% damage for 20 s.",
+        "partners": [
+          "Lunara",
+          "Sherro"
+        ],
+        "source": "aniimolist"
+      }
+    ],
+    "Lunara": [
+      {
+        "text": "Lunar Power soma 30% de dano final quando ela não ataca com vantagem de elemento, então funciona em qualquer time.",
+        "textEn": "Lunar Power adds 30% final damage when she isn't attacking with an element advantage, so she works on any team.",
+        "partners": [
+          "Rookey"
+        ],
+        "source": "aniimolist"
+      }
+    ],
+    "Scorchhowl": [
+      {
+        "text": "O traço Scorching Flames dá 25% de dano contra alvos com desvantagem de elemento; ele também quebra bem.",
+        "textEn": "The Scorching Flames trait grants 25% damage against targets at an element disadvantage; he also breaks well.",
+        "partners": [
+          "Sherro"
+        ],
+        "source": "aniimolist"
+      }
+    ],
+    "Pomawk": [
+      {
+        "text": "A quebra depende do tempo dos golpes, e os acúmulos de Volume aumentam a chance de crítico.",
+        "textEn": "His break depends on the timing of his hits, and Volume stacks raise crit chance.",
+        "partners": [
+          "Thornblade"
+        ],
+        "source": "aniimolist"
+      }
+    ],
+    "Luminelle": [
+      {
+        "text": "Os bônus dela acumulam com o multiplicador do Sword Dance do Thornblade.",
+        "textEn": "Her buffs stack with the multiplier from Thornblade's Sword Dance.",
+        "partners": [
+          "Thornblade",
+          "Fulmintis"
+        ],
+        "source": "aniimolist"
+      }
+    ],
+    "Sugartini": [
+      {
+        "text": "Cream Heal cura o grupo em 8% do PV máximo e ainda aumenta o dano de Gelo.",
+        "textEn": "Cream Heal heals the party for 8% of max HP and also increases Ice damage.",
+        "partners": [],
+        "source": "critpick"
+      },
+      {
+        "text": "A habilidade principal invoca um peixinho que ataca junto com as habilidades do time e aplica Gelo mesmo com ela fora de campo; o dano dele já ativa o traço de dano de Gelo. Use-a logo antes de o atacante começar a sequência.",
+        "textEn": "Her main skill summons a little fish that attacks along with the team's skills and applies Ice even while she is off the field; its damage already triggers the Ice damage trait. Use it right before your damage dealer starts their combo.",
+        "partners": [
+          "Glynsera",
+          "Sugarslime"
+        ],
+        "source": "menaceft-gelo"
+      }
+    ],
+    "Ekrim": [
+      {
+        "text": "Use Shadow Wing Slash antes de tudo (mais chance de crítico). Na segunda parte da habilidade principal, deixe o alvo na borda do círculo vermelho: quanto mais longe, maior o bônus de crítico, e um crítico ali enche os 8 acúmulos que fortalecem o próximo ataque básico. O item indicado é Riftbreaker Goggles.",
+        "textEn": "Open with Shadow Wing Slash (higher crit chance). In the second part of the main skill, keep the target at the edge of the red circle: the farther away, the bigger the crit bonus, and a crit there fills the 8 stacks that empower the next basic attack. The recommended item is Riftbreaker Goggles.",
+        "partners": [
+          "Turbo",
+          "Dreaple",
+          "Pouchwisp"
+        ],
+        "source": "menaceft-ekrim"
+      }
+    ],
+    "Dreaple": [
+      {
+        "text": "Use a habilidade principal perto e de frente para o alvo: a ovelha vai e volta, e com o traço o inimigo chega a 3 acúmulos de sonolência e perde muita resistência a Trevas. Solte a ultimate logo em seguida. Contra chefes que se movem muito, prefira o Fragrancier.",
+        "textEn": "Use the main skill close to and facing the target: the sheep goes out and comes back, and with the trait the enemy reaches 3 drowsiness stacks and loses a lot of Dark resistance. Fire the ultimate right after. Against bosses that move a lot, go with Fragrancier instead.",
+        "partners": [
+          "Ekrim",
+          "Stellarys"
+        ],
+        "source": "menaceft-ekrim"
+      }
+    ],
+    "Pouchwisp": [
+      {
+        "text": "Cada Aniimo de Trevas no time aumenta a recuperação de energia em 5%. Marque o alvo antes da quebra: quando ele é quebrado com a marca ativa, o time recupera até 24 de energia. Precisa de pouco investimento.",
+        "textEn": "Each Dark Aniimo on the team raises energy recovery by 5%. Mark the target before the break: when it is broken with the mark active, the team recovers up to 24 energy. Needs little investment.",
+        "partners": [
+          "Ekrim",
+          "Dreaple"
+        ],
+        "source": "menaceft-ekrim"
+      }
+    ],
+    "Glynsera": [
+      {
+        "text": "Boomerang Blade aplica mais acúmulos de Gelo por energia gasta; Ice Strikes é mais fácil contra chefes que se movem. Na quebra, repita a habilidade principal em vez da ultimate, que causa menos dano. O item indicado é Omenbone Flute.",
+        "textEn": "Boomerang Blade applies more Ice stacks per energy spent; Ice Strikes is easier against bosses that move around. During the break, repeat the main skill instead of the ultimate, which deals less damage. The recommended item is Omenbone Flute.",
+        "partners": [
+          "Sugartini",
+          "Sugarslime",
+          "Jabster"
+        ],
+        "source": "menaceft-gelo"
+      }
+    ],
+    "Sugarslime": [
+      {
+        "text": "O avanço aplica 5 acúmulos de Gelo e deixa sorvetes que devolvem energia; espere cerca de 1 segundo antes de pegar para render mais. Quase não precisa de investimento.",
+        "textEn": "The dash applies 5 Ice stacks and leaves ice creams that give back energy; wait about 1 second before picking them up to get more out of them. Needs almost no investment.",
+        "partners": [
+          "Glynsera",
+          "Sugartini"
+        ],
+        "source": "menaceft-gelo"
+      }
+    ],
+    "Jabster": [
+      {
+        "text": "Carregue o Spring Fist (3 golpes) para encher a barra azul, que deixa usar a habilidade principal duas vezes sem carregar. A ultimate também enche a barra.",
+        "textEn": "Charge Spring Fist (3 hits) to fill the blue bar, which lets you use the main skill twice without charging. The ultimate also fills the bar.",
+        "partners": [
+          "Glynsera"
+        ],
+        "source": "menaceft-gelo"
+      }
+    ],
+    "Jaguaraun": [
+      {
+        "text": "Com 20 acúmulos de Thunderstorm os ataques básicos ficam muito mais fortes por 10 segundos. Thunder Rush Claw dá 8 acúmulos e a ultimate dá 10; depois dos 20, o Rush Claw conta como ataque básico. O item indicado é Fission Needles.",
+        "textEn": "At 20 Thunderstorm stacks, his basic attacks get much stronger for 10 seconds. Thunder Rush Claw gives 8 stacks and the ultimate gives 10; after reaching 20, Rush Claw counts as a basic attack. The recommended item is Fission Needles.",
+        "partners": [
+          "Luminelle",
+          "Dazmand",
+          "Tromber"
+        ],
+        "source": "menaceft-jaguaraun"
+      }
+    ],
+    "Coraliz": [
+      {
+        "text": "Entre com ele primeiro: o traço devolve energia por Aniimo de Rocha no time ao entrar (recarga de 15 s). Prenda o alvo e troque para o atacante enquanto ele está preso.",
+        "textEn": "Lead with him: when he enters, his trait gives back energy for each Rock Aniimo on the team (15 s cooldown). Pin the target and swap to your damage dealer while it is held.",
+        "partners": [
+          "Grizbo",
+          "Bouldus",
+          "Waleetle"
+        ],
+        "source": "aniimoverse-coraliz"
+      }
+    ],
+    "Glameep": [
+      {
+        "text": "Cause dano para encher a Bubble Energy antes de curar. A forma Prismana (Grama e Trevas) combina com times de Trevas.",
+        "textEn": "Deal damage to fill Bubble Energy before healing. The Prismana form (Grass and Dark) fits Dark teams.",
+        "partners": [
+          "Thornblade",
+          "Somniwing",
+          "Pawney"
+        ],
+        "source": "aniimoverse-glameep"
+      }
+    ]
   }
 }

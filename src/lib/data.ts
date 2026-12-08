@@ -4,16 +4,25 @@ import manualData from '../data/creatures.manual.json';
 import eventsData from '../data/events.json';
 import tierData from '../data/tierlist.json';
 import buildsData from '../data/builds.json';
-import { type Creature, applyManual } from './creatures';
+import itemsData from '../data/items.json';
+import { type Creature, applyManual, hasContent } from './creatures';
 import type { GameEvent } from './events';
 import { type TierSource, consensus } from './tierlist';
 
 // Os iniciais (Helion e Lunara) não têm região na wiki oficial: agrupados como "Iniciais".
 const STARTER_REGION = '0';
 export const regions: Record<string, string> = { ...(creaturesData.regions as Record<string, string>), [STARTER_REGION]: 'Iniciais' };
+export const regionsEn: Record<string, string> = { ...((creaturesData as { regionsEn?: Record<string, string> }).regionsEn ?? {}), [STARTER_REGION]: 'Starters' };
+/** Nome da região no idioma pedido. */
+export const regionName = (id: number | string, lang: 'pt' | 'en'): string => (lang === 'en' ? regionsEn : regions)[String(id)] ?? '';
 
 export const creatures: Creature[] = (creaturesData.creatures as unknown as Creature[]).map((c) => {
-  const withRegion = { ...c, dex: { ...c.dex, regionName: c.dex.regionName ?? regions[String(c.dex.region)] ?? null } };
+  const withRegion = {
+    ...c,
+    dex: { ...c.dex, regionName: c.dex.regionName ?? regions[String(c.dex.region)] ?? null },
+    mobility: c.mobility.filter(hasContent),
+    traits: c.traits.filter(hasContent),
+  };
   return applyManual(withRegion, (manualData.creatures as Record<string, Partial<Creature>>)[c.slug]);
 });
 export const dexGenerated = creaturesData.generated;
@@ -45,3 +54,32 @@ export const teamsWith = (name: string) => teams.filter((t) => t.members.some((m
 
 /** Momento do build: o site é regerado todo dia e corrigido no navegador por live-status.ts. */
 export const buildTime = new Date();
+
+// Itens transportados (Held Items) indicados para os Aniimo Nova: build do jogo + alternativas da comunidade.
+export interface HeldItem { key: string; name: string; namePt: string; base: string; effect: string }
+export interface ItemSource { name: string; url: string; updated: string }
+export interface ItemPick { items: (HeldItem & { baseEn?: string; effectEn?: string })[]; note?: string; noteEn?: string; source: ItemSource & { nameEn?: string } }
+type ItemsFile = {
+  updated: string;
+  sources: Record<string, ItemSource>;
+  catalog: Record<string, Omit<HeldItem, 'key'>>;
+  nova: Record<string, { items: string[]; note: string; noteEn?: string; source: string }>;
+  alternatives: Record<string, { items: string[]; note?: string; noteEn?: string; source: string }[]>;
+};
+const itemsFile = itemsData as unknown as ItemsFile;
+export const itemsUpdated = itemsFile.updated;
+const pick = (slug: string, p: { items: string[]; note?: string; noteEn?: string; source: string }): ItemPick => {
+  const src = itemsFile.sources[p.source];
+  return {
+    items: p.items.map((key) => ({ key, ...itemsFile.catalog[key] })),
+    note: p.note,
+    noteEn: p.noteEn,
+    source: { ...src, url: src.url.replace('<slug>', slug) },
+  };
+};
+/** Item recomendado (build do jogo) e alternativas para um Aniimo; null se não houver registro. */
+export function heldItemsFor(slug: string): { main: ItemPick; alternatives: ItemPick[] } | null {
+  const main = itemsFile.nova[slug];
+  if (!main) return null;
+  return { main: pick(slug, main), alternatives: (itemsFile.alternatives[slug] ?? []).map((a) => pick(slug, a)) };
+}

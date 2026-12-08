@@ -85,7 +85,7 @@ function withPt(listEn, listPt) {
   return listEn.map((x, i) => {
     const pt = (x.icon && ptByIcon.get(x.icon)) || listPt[i];
     const extra = x.kind ? { kind: x.kind, power: x.power, cost: x.cost } : {};
-    return { name: x.name, namePt: pt?.name ?? null, desc: pt?.desc ?? x.desc, icon: x.icon, ...extra };
+    return { name: x.name, namePt: pt?.name ?? null, desc: pt?.desc ?? x.desc, descEn: x.desc ?? null, icon: x.icon, ...extra };
   });
 }
 
@@ -121,6 +121,7 @@ async function buildSpecies(group, regions) {
       elements: f.en.elements,
       roles: f.en.roles,
       description: f.pt.description,
+      descriptionEn: f.en.description,
       stats: f.en.stats,
     });
   }
@@ -159,6 +160,7 @@ async function main() {
   const errors = [];
   const listEn = parseList(await page('/'));
   const regions = parseRegions(await page('/pt'));
+  const regionsEn = parseRegions(await page('/'));
   const forms = await collectForms(listEn, errors);
 
   const groups = new Map();
@@ -180,7 +182,7 @@ async function main() {
     process.exitCode = 1;
     return;
   }
-  const payload = { generated: new Date().toISOString(), source: 'wiki.aniimo.com (Wiki oficial de Aniimo)', regions, creatures };
+  const payload = { generated: new Date().toISOString(), source: 'wiki.aniimo.com (Wiki oficial de Aniimo)', regions, regionsEn, creatures };
   await writeFile(OUT, JSON.stringify(payload, null, 1) + '\n');
 }
 

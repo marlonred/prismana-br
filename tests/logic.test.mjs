@@ -1,7 +1,7 @@
 // Testes da lógica do site (Node 23+ roda .ts direto, removendo os tipos).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { applyManual, serial, elementPt, rolePt, stagePt, formPt, mainArt, prismanaArt, evolutionStages } from '../src/lib/creatures.ts';
+import { applyManual, hasContent, serial, elementPt, rolePt, stagePt, formPt, mainArt, prismanaArt, evolutionStages } from '../src/lib/creatures.ts';
 import { statusOf, sortForDisplay, timelineBars, formatBrt, periodLabel } from '../src/lib/events.ts';
 import { consensus, parseName, tierOf, isStale } from '../src/lib/tierlist.ts';
 
@@ -84,6 +84,7 @@ test('dado conferido à mão vence o oficial sem apagar o resto', () => {
 
 test('rótulos oficiais em PT, arte e evolução', () => {
   assert.equal(elementPt('grass'), 'Grama');
+  assert.equal(elementPt('holy'), 'Luz');
   assert.equal(rolePt('break'), 'Quebra');
   assert.equal(stagePt(3), 'Nova');
   assert.equal(formPt('highland', 'Highland Form'), 'Planalto');
@@ -93,6 +94,12 @@ test('rótulos oficiais em PT, arte e evolução', () => {
   assert.equal(mainArt(creature()), 'img/aniimo/emberpup/basic.webp');
   assert.equal(prismanaArt(creature()), 'img/p.webp');
   assert.deepEqual(evolutionStages(creature().evolution).map((s) => s.map((n) => n.slug)), [['emberpup'], ['flameruff'], ['scorchhowl', 'inferlupa']]);
+});
+
+test('círculo vazio da wiki não vira habilidade (esconde a Mobilidade vazia)', () => {
+  assert.equal(hasContent({ name: '', namePt: '', desc: '', icon: null }), false);
+  assert.equal(hasContent({ name: '  ', desc: ' ', icon: null }), false);
+  assert.equal(hasContent({ name: 'Hustle', desc: '', icon: null }), true);
 });
 
 const ev = (slug, start, end) => ({ slug, title: slug, kind: 'evento', start, end, summary: '', details: [], source: { name: '', url: '' } });
@@ -124,4 +131,20 @@ test('período não inventa horário quando só a data foi anunciada', () => {
 test('horário mostrado em Brasília', () => {
   assert.equal(formatBrt('2026-12-09T19:00:00-04:00'), '09/12, 20:00');
   assert.equal(formatBrt(null), 'a anunciar');
+});
+
+test('rótulos e datas em inglês, campo traduzido com volta ao PT', async () => {
+  const { elementName, roleName, stageName, formatDate, periodText, tr, trList } = await import('../src/i18n/index.ts');
+  assert.equal(elementName('holy', 'pt'), 'Luz');
+  assert.equal(elementName('holy', 'en'), 'Light');
+  assert.equal(roleName('break', 'en'), 'Breaker');
+  assert.equal(stageName(4, 'en'), 'Legendary');
+  assert.equal(formatDate('2026-12-09T19:00:00-04:00', 'pt'), '09/12, 20:00');
+  assert.equal(formatDate('2026-12-09T19:00:00-04:00', 'en'), 'Dec 9, 20:00');
+  assert.equal(formatDate(null, 'en'), 'TBA');
+  assert.equal(periodText({ start: null, end: '2026-12-09T19:00:00-04:00' }, 'en'), 'until Dec 9, 20:00');
+  assert.equal(periodText({ start: '2026-12-10T00:00:00-03:00', end: null, timeNote: 'após a manutenção', timeNoteEn: 'after maintenance' }, 'en'), 'from Dec 10 (after maintenance)');
+  assert.equal(tr({ why: 'porque', whyEn: 'because' }, 'why', 'en'), 'because');
+  assert.equal(tr({ why: 'porque' }, 'why', 'en'), 'porque');
+  assert.deepEqual(trList({ points: ['a'], pointsEn: ['b'] }, 'points', 'pt'), ['a']);
 });

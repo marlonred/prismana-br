@@ -1,0 +1,165 @@
+---
+import Base from '../layouts/Base.astro';
+import TypeBadge from '../components/TypeBadge.astro';
+import { tierEntries, tierSources, tierUpdated, buildTime } from '../lib/data';
+import { isStale, type ConsensusTier } from '../lib/tierlist';
+import { ROLE_ORDER, mainArt, prismanaArt, headOf } from '../lib/creatures';
+import { url } from '../config';
+import { href, langOf, formatDay, tr } from '../i18n';
+
+const lang = langOf(Astro.url.pathname);
+const T = {
+  pt: {
+    tiers: ['Os mais fortes agora', 'Ótimos em quase todo time', 'Bons com o time certo', 'Situacionais ou de começo de jogo'],
+    desc: 'Tier list de Aniimo em português: consenso de quatro fontes atualizadas, com a posição de cada fonte e a data.',
+    lede: 'Média de quatro tier lists públicas. Cada fonte usa uma escala própria; convertemos todas para a mesma nota e mostramos onde cada uma colocou o Aniimo. Passe o mouse ou toque para ver os votos.',
+    revised: 'Revisada em', note: 'As fontes são de outubro e novembro de 2026; a Temporada 2 pode mudar o meta.',
+    filter: 'Filtrar por função', allRoles: 'Todas as funções', one: '1 fonte', many: (n: number) => `${n} fontes`, diverge: ' · divergem',
+    where: 'De onde vem cada posição', updated: 'Atualizada em', stale: ' · pode estar desatualizada',
+    how: 'Como a nota é calculada: cada posição vira uma nota de 0 a 100 na escala da própria fonte. A nota final é a média, puxada levemente para o meio quando poucas fontes citam o Aniimo. Cortes: S a partir de 82, A de 66, B de 50. "Divergem" marca quem tem 40 pontos ou mais de diferença entre fontes.',
+  },
+  en: {
+    tiers: ['Strongest right now', 'Great in almost any team', 'Good with the right team', 'Situational or early game'],
+    desc: 'Aniimo tier list: consensus of four up-to-date sources, with where each source placed every Aniimo and the date.',
+    lede: 'The average of four public tier lists. Each source uses its own scale; we convert them all to one score and show where each source placed the Aniimo. Hover or tap to see the votes.',
+    revised: 'Reviewed on', note: 'Sources are from October and November 2026; Season 2 may shift the meta.',
+    filter: 'Filter by role', allRoles: 'All roles', one: '1 source', many: (n: number) => `${n} sources`, diverge: ' · sources disagree',
+    where: 'Where each placement comes from', updated: 'Updated on', stale: ' · may be outdated',
+    how: 'How the score works: each placement becomes a 0-100 score on that source\'s own scale. The final score is the average, pulled slightly toward the middle when few sources rank the Aniimo. Cutoffs: S from 82, A from 66, B from 50. "Sources disagree" marks a gap of 40 points or more between sources.',
+  },
+}[lang];
+const TIERS: { t: ConsensusTier; label: string }[] = (['S', 'A', 'B', 'C'] as ConsensusTier[]).map((t, i) => ({ t, label: T.tiers[i] }));
+const short = (id: string) => (tierSources.find((s) => s.id === id)?.name ?? id).split(' (')[0];
+const thumb = (e: (typeof tierEntries)[number]) => {
+  if (!e.creature) return null;
+  if (e.prismana) return prismanaArt(e.creature) ?? mainArt(e.creature);
+  return headOf(e.creature);
+};
+---
+<Base title="Tier list" description={T.desc}>
+  <section class="section wrap">
+    <header class="intro">
+      <h1>Tier list</h1>
+      <p class="lede">{T.lede}</p>
+      <p class="muted small">{T.revised} <span class="tnum">{formatDay(tierUpdated, lang)}</span>. {T.note}</p>
+    </header>
+
+    <div class="roles" role="group" aria-label={T.filter}>
+      <button type="button" class="pill" data-role="" aria-pressed="true">{T.allRoles}</button>
+      {ROLE_ORDER.map((r) => <button type="button" class="pill icon" data-role={r} aria-pressed="false"><TypeBadge kind="role" value={r} size={22} label /></button>)}
+    </div>
+
+    <div class="board">
+      {TIERS.map(({ t, label }) => {
+        const list = tierEntries.filter((e) => e.tier === t);
+        return (
+          <section class="row" data-t={t} aria-label={`Tier ${t}: ${label}`}>
+            <div class="letter"><span>{t}</span><small>{label}</small></div>
+            <ul class="items">
+              {list.map((e) => {
+                const role = e.creature?.roles[0] ?? '';
+                const img = thumb(e);
+                const votes = e.votes.map((v) => `${short(v.sourceId)}: ${v.label}`).join('\n');
+                const inner = (
+                  <>
+                    <span class:list={['face', { pr: e.prismana }]}>{img ? <img src={url(img)} alt="" width="64" height="64" loading="lazy" /> : <span class="noimg">?</span>}</span>
+                    <span class="nm">{e.name}{e.prismana && <span class="prtag">Prismana</span>}</span>
+                    <span class="vt">{e.votes.length === 1 ? T.one : T.many(e.votes.length)}{e.divergent && T.diverge}</span>
+                    <span class="votes" role="tooltip">{e.votes.map((v) => <span><b>{short(v.sourceId)}</b> {v.label}</span>)}</span>
+                  </>
+                );
+                return (
+                  <li class="item" data-role={e.creature?.roles.join(' ') ?? ''} title={votes}>
+                    {e.creature ? <a href={href(lang, `anidex/${e.creature.slug}/`)}>{inner}</a> : <span class="noref">{inner}</span>}
+                    {role && <span class="role-dot"><TypeBadge kind="role" value={role} size={18} /></span>}
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        );
+      })}
+    </div>
+
+    <section class="sources" aria-labelledby="fontes">
+      <h2 id="fontes">{T.where}</h2>
+      <ul>
+        {tierSources.map((s) => (
+          <li class="panel">
+            <h3><a href={s.url}>{s.name}</a></h3>
+            <p class="muted small">{T.updated} {formatDay(s.updated, lang)}{s.patch && `, patch ${tr(s, 'patch', lang)}`}{isStale(s.updated, buildTime) && <span class="stale">{T.stale}</span>}</p>
+            <p class="small">{tr(s, 'method', lang)}</p>
+            <p class="scale small">{Object.entries(s.scale).map(([k, v]) => <span><b>{k}</b> = {v}</span>)}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="muted small">{T.how}</p>
+    </section>
+  </section>
+</Base>
+
+<style>
+  .intro { margin-bottom: 1.5rem; }
+  .lede { color: var(--foam-dim); font-size: var(--t-lg); }
+  .small { font-size: var(--t-sm); }
+  .roles { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.2rem; }
+  .pill { font: inherit; font-size: var(--t-sm); cursor: pointer; color: var(--foam-dim); background: rgb(243 238 255 / 0.05); border: 1px solid var(--line); border-radius: 999px; padding: 0.35rem 0.85rem; }
+  .pill.icon { padding: 0; border: 0; background: none; }
+  .pill[aria-pressed='true'] { color: var(--sky-deep); background: var(--foam); border-color: var(--foam); }
+  .pill.icon[aria-pressed='true'] { background: none; }
+  .pill.icon[aria-pressed='true'] :global(.pill) { background: var(--foam); color: var(--sky-deep); border-color: var(--foam); }
+
+  .board { display: grid; gap: 0.7rem; }
+  .row { display: grid; grid-template-columns: 7.5rem 1fr; border-radius: 18px; overflow: hidden; background: rgb(38 43 99 / 0.5); border: 1px solid var(--line); }
+  .letter { display: grid; align-content: center; justify-items: center; gap: 0.2rem; padding: 1rem 0.6rem; text-align: center; color: var(--sky-deep); }
+  .letter span { font-family: var(--font-display); font-weight: 700; font-size: 3rem; line-height: 1; }
+  .letter small { font-size: 0.72rem; line-height: 1.25; font-weight: 500; }
+  .row[data-t='S'] .letter { background: linear-gradient(160deg, #ffe39a, var(--sparkle)); }
+  .row[data-t='A'] .letter { background: linear-gradient(160deg, #ffb0a6, var(--coral)); }
+  .row[data-t='B'] .letter { background: linear-gradient(160deg, #d3c6ff, var(--prismana)); }
+  .row[data-t='C'] .letter { background: linear-gradient(160deg, #b5f1df, var(--breeze)); }
+  .items { list-style: none; margin: 0; padding: 0.8rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 0.6rem; }
+  .item { position: relative; }
+  .item[hidden] { display: none; }
+  .item a, .noref { display: grid; justify-items: center; gap: 0.2rem; padding: 0.5rem 0.3rem; border-radius: 14px; color: var(--foam); text-decoration: none; text-align: center; transition: background 0.15s; }
+  .item a:hover, .item a:focus-visible { background: rgb(243 238 255 / 0.08); }
+  .face { width: 64px; height: 64px; border-radius: 50%; overflow: hidden; background: radial-gradient(circle at 50% 40%, #3b4296, #1b1f4b); display: grid; place-items: center; box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.1); }
+  .face img { width: 100%; height: 100%; object-fit: cover; }
+  .face.pr { box-shadow: inset 0 0 0 2px var(--sparkle), 0 0 12px rgb(255 211 110 / 0.5); }
+  .face.pr img { object-fit: contain; object-position: top; }
+  .noimg { color: var(--foam-dim); }
+  .nm { font-size: var(--t-xs); font-weight: 500; line-height: 1.2; }
+  .prtag { display: block; font-size: 0.62rem; color: var(--sparkle); }
+  .vt { font-size: 0.62rem; color: var(--foam-dim); }
+  .role-dot { position: absolute; top: 0.3rem; right: 0.6rem; }
+  .votes {
+    position: absolute; z-index: 5; left: 50%; bottom: calc(100% + 4px); transform: translateX(-50%); width: max-content; max-width: 14rem;
+    display: none; gap: 0.15rem; padding: 0.5rem 0.7rem; border-radius: 10px; background: var(--sky-deep); border: 1px solid var(--line);
+    font-size: var(--t-xs); text-align: left; box-shadow: 0 10px 20px rgb(0 0 0 / 0.4);
+  }
+  .votes b { font-weight: 600; }
+  .item:hover .votes, .item:focus-within .votes { display: grid; }
+
+  .sources h2 { font-size: var(--t-xl); margin: 3rem 0 1rem; }
+  .sources ul { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 0.9rem; }
+  .sources h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--t-md); margin-bottom: 0.3rem; }
+  .stale { color: var(--coral); }
+  .scale { display: flex; flex-wrap: wrap; gap: 0.2rem 0.7rem; color: var(--foam-dim); margin: 0; }
+  @media (max-width: 640px) {
+    .row { grid-template-columns: 1fr; }
+    .letter { grid-auto-flow: column; justify-content: start; gap: 0.8rem; padding: 0.6rem 1rem; }
+    .letter span { font-size: 2rem; }
+    .items { grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); }
+  }
+</style>
+
+<script>
+  // Filtro por função: esconde quem não tem a função escolhida e as linhas que ficarem vazias.
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-role]:is(button)');
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    const role = b.dataset.role ?? '';
+    buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    document.querySelectorAll<HTMLElement>('.item').forEach((it) => { it.hidden = !!role && !(it.dataset.role ?? '').split(' ').includes(role); });
+    document.querySelectorAll<HTMLElement>('.row').forEach((r) => { r.hidden = ![...r.querySelectorAll<HTMLElement>('.item')].some((i) => !i.hidden); });
+  }));
+</script>

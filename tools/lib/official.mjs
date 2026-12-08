@@ -85,7 +85,7 @@ function findComponents(components, pred, out = []) {
 }
 
 const allComponents = (dirs) => dirs.flatMap((x) => x.components || []);
-const circles = (sec) => (sec?.children || []).filter((c) => c.type === 'circle').map(circle);
+const circles = (sec) => (sec?.children || []).filter((c) => c.type === 'circle').map(circle).filter((c) => c.name || c.desc);
 
 // As seções são achadas pela estrutura, não pelo título (que vem traduzido em cada língua):
 // habitats = seção só com "cápsulas" normais; mobilidade e traço = 1ª e 2ª seções com círculos.

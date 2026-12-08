@@ -1,12 +1,15 @@
 // O site é gerado uma vez por dia; este script corrige no navegador o status dos eventos
 // (Acontecendo / Em breve / Encerrado) e as contagens regressivas, para não ficarem velhos
 // entre uma atualização e outra.
-import { statusOf, STATUS_LABEL } from '../lib/events';
+import { statusOf } from '../lib/events';
+import { STATUS_TEXT } from '../i18n';
+
+const isEn = (): boolean => document.documentElement.lang.startsWith('en');
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
 export function formatCountdown(ms: number): string {
-  if (ms <= 0) return 'agora';
+  if (ms <= 0) return isEn() ? 'now' : 'agora';
   const s = Math.floor(ms / 1000);
   const d = Math.floor(s / 86400);
   const h = Math.floor((s % 86400) / 3600);
@@ -20,7 +23,7 @@ function refresh(): void {
     const s = statusOf({ start: el.dataset.evStart || null, end: el.dataset.evEnd || null }, now);
     el.dataset.s = s;
     const label = el.querySelector<HTMLElement>('[data-status-label]');
-    if (label) { label.dataset.s = s; label.textContent = STATUS_LABEL[s]; }
+    if (label) { label.dataset.s = s; label.textContent = STATUS_TEXT[isEn() ? 'en' : 'pt'][s]; }
   });
   document.querySelectorAll<HTMLElement>('[data-countdown]').forEach((el) => {
     el.textContent = formatCountdown(Date.parse(el.dataset.countdown as string) - now.getTime());

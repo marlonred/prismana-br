@@ -1,0 +1,172 @@
+---
+import Base from '../layouts/Base.astro';
+import CreatureCard from '../components/CreatureCard.astro';
+import TypeBadge from '../components/TypeBadge.astro';
+import { creatures, regions, regionName } from '../lib/data';
+import { ELEMENT_ORDER, ROLE_ORDER } from '../lib/creatures';
+import { langOf, stageName } from '../i18n';
+
+const lang = langOf(Astro.url.pathname);
+const formCount = creatures.reduce((n, c) => n + c.forms.length, 0);
+const prismanaCount = creatures.filter((c) => c.hasPrismana).length;
+const regionList = Object.entries(regions)
+  .map(([id]) => ({ id, name: regionName(id, lang), count: creatures.filter((c) => String(c.dex.region) === id).length }))
+  .filter((r) => r.count > 0);
+const stages = [...new Set(creatures.map((c) => c.stage))].sort();
+const T = {
+  pt: {
+    desc: `Todos os ${creatures.length} Aniimo com arte oficial, formas, Prismana, atributos, habilidades e evolução, em português.`,
+    lede: 'Todos os Aniimo com as artes e os dados da Wiki oficial. Passe o mouse para inclinar a carta, use o botão Prismana para virar a carta ou abra uma para ver formas, atributos, habilidades e evolução.',
+    species: 'Espécies', forms: 'Formas', withPr: 'Com Prismana', filter: 'Filtrar Aniimo', searchLabel: 'Buscar por nome',
+    search: 'Buscar por nome (inglês ou português)', region: 'Região', element: 'Elemento', role: 'Função', stage: 'Estágio',
+    all: 'Todas', allM: 'Todos', onlyPr: 'Só com Prismana', form: 'Forma', allPr: 'Ver todas na forma Prismana', hint: 'ou use o botão Prismana em cada carta',
+    empty: 'Nenhum Aniimo com esses filtros. Limpe a busca ou escolha outro filtro.', credit: 'Artes, nomes e dados:', wiki: 'Wiki oficial de Aniimo',
+  },
+  en: {
+    desc: `All ${creatures.length} Aniimo with official art, forms, Prismana, stats, skills and evolution.`,
+    lede: 'Every Aniimo with art and data from the official Wiki. Hover to tilt a card, use the Prismana button to flip it, or open one to see forms, stats, skills and evolution.',
+    species: 'Species', forms: 'Forms', withPr: 'With Prismana', filter: 'Filter Aniimo', searchLabel: 'Search by name',
+    search: 'Search by name (English or Portuguese)', region: 'Region', element: 'Element', role: 'Role', stage: 'Stage',
+    all: 'All', allM: 'All', onlyPr: 'Prismana only', form: 'Form', allPr: 'Show all in Prismana form', hint: 'or use the Prismana button on each card',
+    empty: 'No Aniimo match these filters. Clear the search or pick another filter.', credit: 'Art, names and data:', wiki: 'official Aniimo Wiki',
+  },
+}[lang];
+---
+<Base title="Anidex" description={T.desc}>
+  <section class="section wrap">
+    <header class="intro">
+      <div>
+        <h1>Anidex</h1>
+        <p class="lede">{T.lede}</p>
+      </div>
+      <dl class="totals">
+        <div><dt>{T.species}</dt><dd class="tnum">{creatures.length}</dd></div>
+        <div><dt>{T.forms}</dt><dd class="tnum">{formCount}</dd></div>
+        <div><dt>{T.withPr}</dt><dd class="tnum">{prismanaCount}</dd></div>
+      </dl>
+    </header>
+
+    <form class="filters panel" role="search" aria-label={T.filter}>
+      <label class="search">
+        <span class="sr-only">{T.searchLabel}</span>
+        <input type="search" name="q" placeholder={T.search} autocomplete="off" />
+      </label>
+      <div class="frow"><span class="flabel">{T.region}</span>
+        <button type="button" class="pill" data-filter="region" data-value="" aria-pressed="true">{T.all}</button>
+        {regionList.map((r) => <button type="button" class="pill" data-filter="region" data-value={r.id} aria-pressed="false">{r.name}</button>)}
+      </div>
+      <div class="frow"><span class="flabel">{T.element}</span>
+        <button type="button" class="pill" data-filter="element" data-value="" aria-pressed="true">{T.allM}</button>
+        {ELEMENT_ORDER.map((e) => <button type="button" class="pill icon" data-filter="element" data-value={e} aria-pressed="false"><TypeBadge kind="element" value={e} size={22} label /></button>)}
+      </div>
+      <div class="frow"><span class="flabel">{T.role}</span>
+        <button type="button" class="pill" data-filter="role" data-value="" aria-pressed="true">{T.all}</button>
+        {ROLE_ORDER.map((r) => <button type="button" class="pill icon" data-filter="role" data-value={r} aria-pressed="false"><TypeBadge kind="role" value={r} size={22} label /></button>)}
+      </div>
+      <div class="frow"><span class="flabel">{T.stage}</span>
+        <button type="button" class="pill" data-filter="stage" data-value="" aria-pressed="true">{T.allM}</button>
+        {stages.map((s) => <button type="button" class="pill" data-filter="stage" data-value={String(s)} aria-pressed="false">{stageName(s, lang)}</button>)}
+        <button type="button" class="pill gold" data-filter="prismana" data-value="1" aria-pressed="false">{T.onlyPr}</button>
+      </div>
+      <div class="frow"><span class="flabel">{T.form}</span>
+        <button type="button" class="pill prism" data-all-prismana aria-pressed="false">{T.allPr}</button>
+        <span class="hint muted">{T.hint}</span>
+      </div>
+    </form>
+
+    <p class="count muted" aria-live="polite"><span data-count>{creatures.length}</span> Aniimo</p>
+    <div class="grid" data-grid>
+      {creatures.map((c, i) => <CreatureCard creature={c} eager={i < 8} />)}
+    </div>
+    <p class="empty panel" hidden data-empty>{T.empty}</p>
+    <p class="credit muted">{T.credit} <a href={lang === 'en' ? 'https://wiki.aniimo.com/' : 'https://wiki.aniimo.com/pt'}>{T.wiki}</a>. ©Pawprint Interactive Entertainment Pte. Ltd.</p>
+  </section>
+</Base>
+
+<style>
+  .intro { display: flex; justify-content: space-between; align-items: end; gap: 2rem; flex-wrap: wrap; margin-bottom: 2rem; }
+  .lede { color: var(--foam-dim); font-size: var(--t-lg); margin: 0; }
+  .totals { display: flex; gap: 1.6rem; margin: 0; }
+  .totals dt { font-size: var(--t-xs); color: var(--foam-dim); }
+  .totals dd { margin: 0; font-size: 2.2rem; line-height: 1.1; color: var(--sparkle); }
+
+  .filters { display: grid; gap: 0.7rem; margin-bottom: 1.2rem; }
+  .frow { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+  .flabel { width: 5.5rem; font-size: var(--t-sm); color: var(--foam-dim); }
+  .search input { width: min(100%, 460px); font: inherit; color: var(--foam); background: var(--sky-deep); border: 1px solid var(--line); border-radius: 12px; padding: 0.7rem 1rem; }
+  .search input:focus { outline: 3px solid var(--breeze); outline-offset: 1px; }
+  .pill { font: inherit; font-size: var(--t-sm); cursor: pointer; color: var(--foam-dim); background: rgb(243 238 255 / 0.05); border: 1px solid var(--line); border-radius: 999px; padding: 0.35rem 0.85rem; }
+  .pill.icon { padding: 0; border: 0; background: none; border-radius: 999px; }
+  .pill.icon :global(.pill) { transition: background 0.15s, color 0.15s; }
+  .pill:hover { color: var(--foam); }
+  .pill[aria-pressed='true'] { color: var(--sky-deep); background: var(--foam); border-color: var(--foam); }
+  .pill.icon[aria-pressed='true'] { background: none; }
+  .pill.icon[aria-pressed='true'] :global(.pill) { background: var(--foam); color: var(--sky-deep); border-color: var(--foam); }
+  .pill.prism[aria-pressed='true'] { background: linear-gradient(90deg, #ffd36e, #ffb3e6, #9ce8ff); border-color: transparent; color: #3b2a00; }
+  .hint { font-size: var(--t-xs); }
+  .pill.gold[aria-pressed='true'] { background: var(--sparkle); border-color: var(--sparkle); color: #3b2a00; }
+  .count { margin-bottom: 1rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 1.1rem; }
+  .credit { font-size: var(--t-xs); margin-top: 2rem; }
+  @media (max-width: 560px) { .flabel { width: 100%; } .grid { grid-template-columns: repeat(2, 1fr); gap: 0.7rem; } }
+</style>
+
+<script>
+  import { setPrismana } from '../scripts/prismana-toggle';
+  // Filtros guardados na URL (?q=&region=&element=&role=&stage=&prismana=) para o link ser compartilhável.
+  type Key = 'region' | 'element' | 'role' | 'stage' | 'prismana';
+  const KEYS: Key[] = ['region', 'element', 'role', 'stage', 'prismana'];
+  const fold = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const form = document.querySelector<HTMLFormElement>('.filters');
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-grid] > [data-tilt]')];
+  const countEl = document.querySelector('[data-count]');
+  const emptyEl = document.querySelector<HTMLElement>('[data-empty]');
+  const params = new URLSearchParams(location.search);
+  const state: Record<'q' | Key, string> = { q: params.get('q') ?? '', region: '', element: '', role: '', stage: '', prismana: '' };
+  for (const k of KEYS) state[k] = params.get(k) ?? '';
+
+  const matches = (c: HTMLElement, q: string) =>
+    (!q || (c.dataset.name ?? '').includes(q))
+    && (!state.region || c.dataset.region === state.region)
+    && (!state.element || (c.dataset.elements ?? '').split(' ').includes(state.element))
+    && (!state.role || (c.dataset.roles ?? '').split(' ').includes(state.role))
+    && (!state.stage || c.dataset.stage === state.stage)
+    && (!state.prismana || c.dataset.prismana === '1');
+
+  function apply() {
+    const q = fold(state.q.trim());
+    let shown = 0;
+    for (const c of cards) { const ok = matches(c, q); c.hidden = !ok; if (ok) shown++; }
+    if (countEl) countEl.textContent = String(shown);
+    if (emptyEl) emptyEl.hidden = shown > 0;
+    document.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((b) => {
+      const k = b.dataset.filter as Key;
+      b.setAttribute('aria-pressed', String(state[k] === b.dataset.value));
+    });
+    const next = new URLSearchParams(Object.entries(state).filter(([, v]) => v));
+    history.replaceState(null, '', next.size ? `?${next}` : location.pathname);
+  }
+
+  if (form) {
+    const input = form.querySelector<HTMLInputElement>('input[name=q]');
+    if (input) { input.value = state.q; input.addEventListener('input', () => { state.q = input.value; apply(); }); }
+    form.addEventListener('submit', (e) => e.preventDefault());
+    form.addEventListener('click', (e) => {
+      const all = (e.target as Element).closest<HTMLButtonElement>('[data-all-prismana]');
+      if (all) {
+        const on = all.getAttribute('aria-pressed') !== 'true';
+        all.setAttribute('aria-pressed', String(on));
+        cards.filter((c) => c.querySelector('[data-pr-toggle]')).forEach((c) => setPrismana(c, on));
+        return;
+      }
+      const b = (e.target as Element).closest<HTMLButtonElement>('[data-filter]');
+      if (!b) return;
+      const k = b.dataset.filter as Key;
+      const v = b.dataset.value ?? '';
+      // "Só com Prismana" liga e desliga; os outros trocam de valor.
+      state[k] = k === 'prismana' && state[k] === v ? '' : v;
+      apply();
+    });
+  }
+  apply();
+</script>

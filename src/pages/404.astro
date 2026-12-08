@@ -11,11 +11,13 @@ import { url } from '../config';
       <a class="btn" href={url()}>Ir para o início</a>
       <a class="btn ghost" href={url('anidex/')}>Abrir a Anidex</a>
     </div>
+    <p class="muted en" lang="en">This page does not exist. <a href={url('en/')}>Go to the English home page</a> or <a href={url('en/anidex/')}>open the Anidex</a>.</p>
   </section>
 </Base>
 
 <style>
   .lost { text-align: center; display: grid; justify-items: center; min-height: 60vh; align-content: center; }
   .code { font-size: 4rem; color: var(--prismana); margin: 0; }
+  .en { margin-top: 1.5rem; font-size: var(--t-sm); }
   .actions { display: flex; gap: 0.8rem; flex-wrap: wrap; justify-content: center; }
 </style>

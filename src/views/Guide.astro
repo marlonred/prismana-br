@@ -1,0 +1,46 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { href, langOf, formatDay } from '../i18n';
+
+import type { CollectionEntry } from 'astro:content';
+interface Props { g: CollectionEntry<'guias'> | CollectionEntry<'guides'> }
+const { g } = Astro.props;
+const { Content } = await render(g);
+const lang = langOf(Astro.url.pathname);
+const T = {
+  pt: { nav: 'Navegação', guides: 'Guias', revised: 'Revisado em', sources: 'Fontes:' },
+  en: { nav: 'Breadcrumb', guides: 'Guides', revised: 'Reviewed on', sources: 'Sources:' },
+}[lang];
+---
+<Base title={g.data.title} description={g.data.description}>
+  <article class="section wrap guia">
+    <nav class="crumbs" aria-label={T.nav}><a href={href(lang, 'guias/')}>{T.guides}</a></nav>
+    <h1>{g.data.title}</h1>
+    <p class="muted">{T.revised} <span class="tnum">{formatDay(g.data.updated.toISOString().slice(0, 10), lang)}</span></p>
+    <div class="prose"><Content /></div>
+    {g.data.sources.length > 0 && (
+      <footer class="sources">
+        <p class="muted">{T.sources}</p>
+        <ul>{g.data.sources.map((s) => <li><a href={s.url}>{s.name}</a></li>)}</ul>
+      </footer>
+    )}
+  </article>
+</Base>
+
+<style>
+  .guia { max-width: 760px; }
+  .crumbs { font-size: var(--t-sm); margin-bottom: 1rem; }
+  h1 { font-size: var(--t-2xl); }
+  .prose :global(h2) { font-size: var(--t-xl); margin-top: 2.2rem; color: var(--breeze); }
+  .prose :global(ul) { padding-left: 1.2rem; display: grid; gap: 0.6rem; }
+  .prose :global(li::marker) { color: var(--sparkle); }
+  .prose :global(strong) { color: var(--foam); font-weight: 600; }
+  .prose :global(p) { color: var(--foam-dim); }
+  .prose :global(table) { width: 100%; border-collapse: collapse; margin: 1rem 0 1.4rem; font-size: var(--t-sm); }
+  .prose :global(th), .prose :global(td) { text-align: left; padding: 0.55rem 0.7rem; border-bottom: 1px solid var(--line); }
+  .prose :global(th) { color: var(--foam); font-weight: 600; }
+  .prose :global(td) { color: var(--foam-dim); }
+  .sources { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--line); font-size: var(--t-sm); }
+  .sources ul { padding-left: 1.2rem; }
+</style>

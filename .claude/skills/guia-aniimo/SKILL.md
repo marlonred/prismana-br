@@ -12,7 +12,7 @@ O guia vira uma página em `src/content/guias/<slug>.md` e aparece em `/guias/`.
 - **Nunca use aniidex.com nem aniimotools.dev** como fonte, nem para conferir (os termos proíbem). As fontes permitidas estão em `docs/fontes.md`.
 - **Escreva com as suas palavras.** Nada de copiar frases de vídeo ou de site; no máximo um nome de habilidade ou item entre aspas.
 - **Todo fato precisa de fonte**, e número (dano, porcentagem, data, recompensa) precisa de duas fontes que concordem ou de uma oficial (anúncio na Steam, aniimo.com, wiki.aniimo.com). Se só uma fonte não oficial disser, escreva "segundo <canal/site>".
-- **Nomes de Aniimo em inglês** (preferência do dono do site), com link para a ficha: `[Thornblade](/prismana-br/anidex/thornblade/)`. Elementos e funções com os rótulos do jogo em PT: Fogo, Água, Grama, Rocha, Gelo, Elétrico, Vento, Trevas, Sagrado; DPS, Quebra, Suporte, Cura, Regen. Atributos: PV, ATQ, QUEBRA, DEF F., DEF M., REGEN.
+- **Nomes de Aniimo em inglês** (preferência do dono do site), com link para a ficha: `[Thornblade](/prismana-br/anidex/thornblade/)`. Elementos e funções com os rótulos do jogo em PT: Fogo, Água, Grama, Rocha, Gelo, Elétrico, Vento, Trevas, Luz; DPS, Quebra, Suporte, Cura, Regen. Atributos: PV, ATQ, QUEBRA, DEF F., DEF M., REGEN.
 - **Horários sempre em Brasília**, dizendo o servidor (Américas UTC-4, Europa UTC+0, Ásia-Pacífico UTC+8).
 - Não invente: se não achou, o guia diz o que ainda não se sabe.
 
@@ -56,6 +56,8 @@ Abertura: para quem é e o que muda no jogo dele (2 a 3 frases).
 - Listas curtas; passos numerados só quando a ordem importa.
 - Times e builds com nome, função e o motivo.
 ```
+
+Depois de escrever em PT, crie ou atualize a versão em inglês em `src/content/guides-en/<mesmo-slug>.md` (mesmo frontmatter traduzido; links para `/prismana-br/en/...`; rótulos EN: Fire, Water, Grass, Rock, Ice, Electric, Wind, Dark, Light; DPS, Breaker, Support, Healer, Regen; HP, ATK, BREAK, P.DEF, M.DEF, REGEN).
 
 Tamanho: de 300 a 900 palavras. Sem emoji e sem "neste guia você vai aprender". Termine com o próximo passo (link para a tier list, as builds ou a ficha na Anidex).
 

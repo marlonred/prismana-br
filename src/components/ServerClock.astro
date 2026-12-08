@@ -3,31 +3,45 @@
 // em Brasília e contagem até o próximo reset. A escolha do servidor fica salva no navegador
 // (localStorage "prismana-server") e marca o servidor nos outros pontos do site.
 import { SERVERS, offsetLabel, resetClockIn, resetIsPreviousDay } from '../lib/servers';
+import { langOf } from '../i18n';
 
 interface Props { compact?: boolean }
 const { compact = false } = Astro.props;
 const BRT = -3;
+const T = {
+  pt: {
+    title: 'Horário dos servidores', intro: 'Em cima, a hora no servidor; embaixo, a mesma hora em Brasília. Escolha o seu servidor para destacá-lo no site.',
+    group: 'Seu servidor', server: 'Servidor', brt: 'Brasília', reset: 'Reset diário (Brasília)', eve: ' (véspera)', next: 'Próximo em',
+    foot: 'O reset diário é às 4h no horário de cada servidor (o semanal, na segunda). Os fusos são os dos anúncios oficiais; a contagem do jogo é a referência final.',
+  },
+  en: {
+    title: 'Server time', intro: 'Top: the time on the server. Bottom: the same moment in Brasília time (UTC-3), the reference for every date on this site. Pick your server to highlight it.',
+    group: 'Your server', server: 'Server', brt: 'Brasília', reset: 'Daily reset (Brasília)', eve: ' (day before)', next: 'Next in',
+    foot: 'The daily reset is at 04:00 server time (weekly reset on Monday). Time zones come from official announcements; the in-game timer is the final word.',
+  },
+}[langOf(Astro.url.pathname)];
+const en = langOf(Astro.url.pathname) === 'en';
 ---
 <section class:list={['clock', { compact }]} aria-labelledby="clock-title" data-server-clock>
   <div class="head">
-    <h2 id="clock-title">Horário dos servidores</h2>
-    <p class="muted">Em cima, a hora no servidor; embaixo, a mesma hora em Brasília. Escolha o seu servidor para destacá-lo no site.</p>
+    <h2 id="clock-title">{T.title}</h2>
+    <p class="muted">{T.intro}</p>
   </div>
-  <div class="grid" role="radiogroup" aria-label="Seu servidor">
+  <div class="grid" role="radiogroup" aria-label={T.group}>
     {SERVERS.map((s) => (
       <button type="button" class="srv" role="radio" aria-checked={s.id === 'na' ? 'true' : 'false'} data-server={s.id} data-offset={s.utcOffset}>
-        <span class="name">{s.name}</span>
+        <span class="name">{en ? s.nameEn : s.name}</span>
         <span class="tz">{s.game} · {offsetLabel(s.utcOffset)}</span>
         <span class="times">
-          <span class="t"><span class="tl">Servidor</span><span class="now tnum" data-server-now>--:--</span></span>
-          <span class="t brt"><span class="tl">Brasília</span><span class="brt-now tnum" data-brt-now>--:--</span></span>
+          <span class="t"><span class="tl">{T.server}</span><span class="now tnum" data-server-now>--:--</span></span>
+          <span class="t brt"><span class="tl">{T.brt}</span><span class="brt-now tnum" data-brt-now>--:--</span></span>
         </span>
-        <span class="row"><span class="k">Reset diário (Brasília)</span><span class="v">{resetClockIn(s, BRT)}{resetIsPreviousDay(s, BRT) && ' (véspera)'}</span></span>
-        <span class="row"><span class="k">Próximo em</span><span class="v tnum" data-reset-offset={s.utcOffset}>…</span></span>
+        <span class="row"><span class="k">{T.reset}</span><span class="v">{resetClockIn(s, BRT)}{resetIsPreviousDay(s, BRT) && T.eve}</span></span>
+        <span class="row"><span class="k">{T.next}</span><span class="v tnum" data-reset-offset={s.utcOffset}>…</span></span>
       </button>
     ))}
   </div>
-  <p class="foot muted">O reset diário é às 4h no horário de cada servidor (o semanal, na segunda). Os fusos são os dos anúncios oficiais; a contagem do jogo é a referência final.</p>
+  <p class="foot muted">{T.foot}</p>
 </section>
 
 <style>

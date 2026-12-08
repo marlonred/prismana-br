@@ -2,17 +2,18 @@
 // Linha do tempo dos eventos (janela de 4 semanas ao redor de hoje), no estilo de agenda de jogo.
 // Cada linha tem o rótulo (título + status) em cima e a barra de duração embaixo; o rótulo se
 // ancora no começo da barra, ou no fim dela quando a barra está no lado direito.
-import { type GameEvent, timelineBars, formatBrt, STATUS_LABEL, statusOf } from '../lib/events';
-import { url } from '../config';
+import { type GameEvent, timelineBars, statusOf } from '../lib/events';
+import { href, langOf, formatDate, STATUS_TEXT, tr } from '../i18n';
 
 interface Props { events: GameEvent[]; now: Date }
 const { events, now } = Astro.props;
+const lang = langOf(Astro.url.pathname);
 const { bars, nowLeft, from, to } = timelineBars(events, now);
 const DAY = 86_400_000;
 const span = to.getTime() - from.getTime();
 const ticks = Array.from({ length: Math.floor(span / (7 * DAY)) + 1 }, (_, i) => {
   const d = new Date(from.getTime() + i * 7 * DAY);
-  return { left: ((d.getTime() - from.getTime()) / span) * 100, label: formatBrt(d.toISOString(), false) };
+  return { left: ((d.getTime() - from.getTime()) / span) * 100, label: formatDate(d.toISOString(), lang, false) };
 }).filter((t) => Math.abs(t.left - nowLeft) > 6); // não disputar espaço com o marcador "hoje"
 const bySlug = new Map(events.map((e) => [e.slug, e]));
 const RIGHT_ANCHOR_AT = 55;
@@ -29,19 +30,19 @@ const RIGHT_ANCHOR_AT = 55;
         const labelPos = anchorRight ? `right:${Math.max(0, 100 - b.left - b.width)}%` : `left:${b.left}%`;
         return (
           <li class="row" data-kind={b.kind} data-ev-start={ev.start ?? ''} data-ev-end={ev.end ?? ''} data-s={statusOf(ev, now)}>
-            <a href={url(`eventos/${b.slug}/`)}>
+            <a href={href(lang, `eventos/${b.slug}/`)}>
               <span class:list={['label', { right: anchorRight }]} style={labelPos}>
-                <span class="status" data-status-label data-s={b.status}>{STATUS_LABEL[b.status]}</span>
-                <span class="title">{b.title}</span>
+                <span class="status" data-status-label data-s={b.status}>{STATUS_TEXT[lang][b.status]}</span>
+                <span class="title">{tr(ev, 'title', lang)}</span>
               </span>
-              <span class="sr-only">, de {formatBrt(ev.start)} até {formatBrt(ev.end)}</span>
+              <span class="sr-only">, {lang === 'en' ? 'from' : 'de'} {formatDate(ev.start, lang)} {lang === 'en' ? 'to' : 'até'} {formatDate(ev.end, lang)}</span>
               <span class="bar" style={`left:${b.left}%;width:${b.width}%`} aria-hidden="true"></span>
             </a>
           </li>
         );
       })}
     </ol>
-    <div class="now" style={`left:${nowLeft}%`} aria-hidden="true"><span class="tnum">hoje</span></div>
+    <div class="now" style={`left:${nowLeft}%`} aria-hidden="true"><span class="tnum">{lang === 'en' ? 'today' : 'hoje'}</span></div>
   </div>
 </div>
 

@@ -21,10 +21,14 @@ As [Aniimo Derivative Works Guidelines](https://www.aniimo.com/aniimo-derivative
 | aniimo.com | anúncios e calendário oficial | leitura manual |
 | Tier lists públicas: GAMES.GG, MetaBot, GameWith, aniimoguide.com | posição de cada Aniimo, com data | lidas e registradas em `src/data/tierlist.json` |
 | Guias de times: Crit Pick, Aniimo List, TheGamer | times e dicas, resumidos com nossas palavras | `src/data/builds.json` |
+| MetaBot (times "Game-recommended") | os times por elemento que o próprio jogo recomenda | `src/data/builds.json` |
+| AniimoVerse (aniimoverse.com) | times dos guias de cada Aniimo, com crédito e link para o guia | `src/data/builds.json`. Os Termos (seção 4) liberam ler poucas páginas e citar dados com crédito e link; proíbem coleta em massa e republicar guia inteiro. Leia guia por guia, à mão, só o necessário |
+| Build recomendada do jogo, conferida no Aniimo Guide (aniimoguide.com) | item transportado indicado para cada Aniimo Nova | `src/data/items.json`. Os Termos proíbem copiar o site em massa: registre só o item (fato do jogo), com link para a página do Aniimo. Na dúvida, confira no jogo |
+| Iamabunny (YouTube), AllThingsHow, GameWith | alternativas de item da comunidade | `src/data/items.json` |
 | Vídeos do YouTube | guias, tier list, builds, dicas | skill `guia-aniimo` (título, descrição, capítulos e legenda via yt-dlp), com crédito e data |
 | Prints do jogo enviados por você | Sparkling e o que a wiki não mostra | `src/data/creatures.manual.json` |
 
-Canais do YouTube acompanhados: PK Doomy, Glowbugs TV, Lex e AniimoSync (citados pela tier list do aniimoguide.com). Acrescente aqui os que você quiser priorizar.
+Canais do YouTube acompanhados: PK Doomy, Glowbugs TV, Lex e AniimoSync (citados pela tier list do aniimoguide.com), menaceFT (times por Aniimo), ZakkuVerse (sistemas de progressão) e Iamabunny (itens). Acrescente aqui os que você quiser priorizar.
 
 Fontes que bloquearam a leitura automática (403) e por isso não entram: ProGameGuides, Game8.
 

@@ -1,12 +1,14 @@
 ---
 // Selo de elemento ou função no estilo da wiki oficial: círculo na cor oficial com o glifo do jogo.
 // Com `label`, vira uma pílula com o nome ao lado (como os filtros da wiki).
-import { elementColor, elementPt, rolePt } from '../lib/creatures';
+import { elementColor } from '../lib/creatures';
+import { elementName, roleName, langOf } from '../i18n';
 import { url } from '../config';
 
 interface Props { kind: 'element' | 'role'; value: string; size?: number; label?: boolean }
 const { kind, value, size = 22, label = false } = Astro.props;
-const text = kind === 'element' ? elementPt(value) : rolePt(value);
+const lang = langOf(Astro.url.pathname);
+const text = kind === 'element' ? elementName(value, lang) : roleName(value, lang);
 const bg = kind === 'element' ? elementColor(value) : '#3d3d50';
 const icon = url(`img/icons/${kind === 'element' ? 'el' : 'role'}-${value}.png`);
 ---

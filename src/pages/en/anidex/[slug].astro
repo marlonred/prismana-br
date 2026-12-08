@@ -1,0 +1,6 @@
+---
+import Creature from '../../../views/Creature.astro';
+import { creaturePaths } from '../../../lib/paths';
+export const getStaticPaths = () => creaturePaths();
+---
+<Creature {...Astro.props} />

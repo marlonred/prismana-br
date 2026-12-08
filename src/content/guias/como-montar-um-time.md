@@ -39,12 +39,12 @@ Bônus têm duração curta, então guarde os de Suporte e Regen para logo antes
 
 ## Use a vantagem de elemento
 
-São nove elementos: Fogo, Água, Grama, Rocha, Gelo, Elétrico, Vento, Trevas e Sagrado. O golpe com vantagem causa 1,6 vez o dano, o neutro causa o normal e o resistido causa 0,625 vez. Nenhum elemento é imune.
+São nove elementos: Fogo, Água, Grama, Rocha, Gelo, Elétrico, Vento, Trevas e Luz. O golpe com vantagem causa 1,6 vez o dano, o neutro causa o normal e o resistido causa 0,625 vez. Nenhum elemento é imune.
 
 Segundo o StatWise, que montou os times a partir dos arquivos do jogo:
 
 - Em Aniimo de dois elementos os multiplicadores se multiplicam. Água contra um alvo de Fogo e Rocha chega a 2,56 vezes o dano; na defesa, a combinação também protege mais.
-- Trevas é o único elemento que não resiste a si mesmo, e Trevas e Sagrado têm vantagem um contra o outro.
+- Trevas é o único elemento que não resiste a si mesmo, e Trevas e Luz têm vantagem um contra o outro.
 
 Na prática, monte um time de um elemento só quando der. Muitos bônus valem só para um elemento: o [Leafy](/prismana-br/anidex/leafy/), por exemplo, repõe energia só de aliados de Grama. Num time de um elemento, todo bônus pega em todo mundo.
 
@@ -53,7 +53,7 @@ Na prática, monte um time de um elemento só quando der. Muitos bônus valem s�
 O canal Kairos defende que cinco Aniimo dão conta de cerca de 95% do conteúdo, sem gastar recursos à toa:
 
 - **[Helion](/prismana-br/anidex/helion/) ou [Lunara](/prismana-br/anidex/lunara/)** (o inicial que você escolheu): o traço aumenta o dano final quando o golpe não tem vantagem de elemento. Por isso eles funcionam contra quase tudo.
-- **[Stellarys](/prismana-br/anidex/stellarys/)**, de Trevas: o DPS para enfrentar Elétrico e Sagrado, onde o inicial rende menos.
+- **[Stellarys](/prismana-br/anidex/stellarys/)**, de Trevas: o DPS para enfrentar Elétrico e Luz, onde o inicial rende menos.
 - **[Turbo](/prismana-br/anidex/turbo/)** (Suporte): todo mundo pega um no tutorial; o Nimbi Burst aumenta dano e quebra do time.
 - **[Glacy](/prismana-br/anidex/glacy/)** na forma Prismana (Cura): o Glimmer Shot dá 15% de dano ao time e não depende de elemento.
 - **[Somniwing](/prismana-br/anidex/somniwing/)** (Regen): mantém a energia do grupo.

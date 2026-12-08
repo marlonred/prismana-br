@@ -1,0 +1,354 @@
+---
+import Base from '../layouts/Base.astro';
+import TypeBadge from '../components/TypeBadge.astro';
+import { tierEntries, tierSources, teamsWith, tips, buildSources, findCreature, heldItemsFor, regionName } from '../lib/data';
+import { type Creature, type Ability, serial, elementColor, formPt, evolutionStages, STAT_LABELS, mainArt } from '../lib/creatures';
+import { url } from '../config';
+import { href, langOf, stageName, roleName, elementName, STAT_LABEL, formatDay, tr } from '../i18n';
+
+interface Props { c: Creature; prev: Creature | null; next: Creature | null }
+const { c, prev, next } = Astro.props;
+const STAT_MAX = 130;
+const combat = c.skills.filter((s) => s.kind === 'combat');
+const innate = c.skills.filter((s) => s.kind === 'innate');
+const evo = evolutionStages(c.evolution);
+const tier = tierEntries.find((e) => e.key === c.slug);
+const tierPr = tierEntries.find((e) => e.key === `${c.slug}@prismana`);
+const sourceName = (id: string) => tierSources.find((s) => s.id === id)?.name ?? id;
+const myTeams = teamsWith(c.name);
+const myTips = tips[c.name] ?? [];
+const lang = langOf(Astro.url.pathname);
+const en = lang === 'en';
+const T = {
+  pt: {
+    meta: (els: string, roles: string) => `${c.name} em Aniimo: ${els} · ${roles}. Atributos, habilidades, formas, evolução e onde encontrar.`,
+    form: 'forma', forms: 'Formas', nav: 'Navegação', ptName: 'No jogo em português:', stage: 'Estágio', stats: 'Atributos',
+    weight: (a: string, b: string) => `Peso: ${a} a ${b} kg`, both: 'macho e fêmea', male: 'só macho', female: 'só fêmea',
+    inMeta: 'No meta', prForm: 'Forma Prismana', tierCons: 'Tier de consenso', partners: 'Combina com:', source: 'Fonte:', inTeams: 'Aparece nos times:',
+    item: 'Item recomendado', byGame: 'Indicado pelo jogo', gameOpt: 'Opção do jogo', base: 'Efeito base:', alt: 'Alternativa:', or: ' ou ',
+    itemFoot: 'Cada Aniimo equipa um item só; o item Lendário no nível 15 pode virar contrato e aprimorar a habilidade central.',
+    skills: 'Habilidades', power: 'Poder', cost: 'Custo', ep: 'PE', free: 'grátis', trait: 'Traço e ataque básico', mobility: 'Mobilidade',
+    evo: 'Evolução', where: 'Onde encontrar', dataFrom: 'Dados, nomes e artes:', page: `página de ${c.name} na Wiki oficial`,
+    others: 'Outros Aniimo', prev: 'Anterior:', next: 'Próximo:',
+  },
+  en: {
+    meta: (els: string, roles: string) => `${c.name} in Aniimo: ${els} · ${roles}. Stats, skills, forms, evolution and where to find it.`,
+    form: 'form', forms: 'Forms', nav: 'Breadcrumb', ptName: 'Name in the Portuguese version:', stage: 'Stage', stats: 'Stats',
+    weight: (a: string, b: string) => `Weight: ${a} to ${b} kg`, both: 'male and female', male: 'male only', female: 'female only',
+    inMeta: 'In the meta', prForm: 'Prismana form', tierCons: 'Consensus tier', partners: 'Pairs well with:', source: 'Source:', inTeams: 'Appears in the teams:',
+    item: 'Recommended held item', byGame: "Game's pick", gameOpt: 'Game option', base: 'Base effect:', alt: 'Alternative:', or: ' or ',
+    itemFoot: 'Each Aniimo holds one item; a Legendary item at level 15 can be bound by contract to enhance the core skill.',
+    skills: 'Skills', power: 'Power', cost: 'Cost', ep: 'EP', free: 'free', trait: 'Trait and basic attack', mobility: 'Mobility',
+    evo: 'Evolution', where: 'Where to find', dataFrom: 'Data, names and art:', page: `${c.name} page on the official Wiki`,
+    others: 'Other Aniimo', prev: 'Previous:', next: 'Next:',
+  },
+}[lang];
+const description = T.meta(c.elements.map((e) => elementName(e, lang)).join('/'), c.roles.map((r) => roleName(r, lang)).join(', '));
+const skillTitle = (s: Ability) => s.name;
+const skillDesc = (s: Ability & { descEn?: string | null }) => (en && s.descEn ? s.descEn : s.desc);
+const formName = (key: string, label: string) => (en ? label.replace(/\s*Form$/i, '') : formPt(key, label));
+const held = heldItemsFor(c.slug);
+const fmtDate = (d: string) => formatDay(d, lang);
+const link = (p: string) => href(lang, p);
+const wikiUrl = en ? c.wikiUrl.replace('wiki.aniimo.com/pt/', 'wiki.aniimo.com/') : c.wikiUrl;
+const num = (n: number) => n.toLocaleString(en ? 'en-US' : 'pt-BR');
+---
+<Base title={c.name} description={(en ? c.descriptionEn : c.description) ?? description} image={mainArt(c) ?? undefined}>
+  <article class="dex-page" style={`--el:${elementColor(c.elements[0])};--el2:${elementColor(c.elements[1] ?? c.elements[0])}`}>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="stage-col">
+          <div class="art-stage" data-forms>
+            {c.forms.map((f, i) => (
+              <figure class:list={['form', { prismana: f.key === 'prismana' }]} data-form-panel={f.key} hidden={i !== 0}>
+                {f.img && <img src={url(f.img)} alt={`${c.name}, ${T.form} ${formName(f.key, f.label)}`} width="400" height="560" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} />}
+              </figure>
+            ))}
+          </div>
+          {c.forms.length > 1 && (
+            <div class="form-tabs" role="tablist" aria-label={T.forms}>
+              {c.forms.map((f, i) => (
+                <button type="button" role="tab" class:list={{ prismana: f.key === 'prismana' }} aria-selected={i === 0 ? 'true' : 'false'} data-form-tab={f.key}>
+                  {formName(f.key, f.label)}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div class="info">
+          <nav class="crumbs" aria-label={T.nav}><a href={link('anidex/')}>Anidex</a> / {regionName(c.dex.region, lang)}</nav>
+          <p class="num tnum">Nº {serial(c.dex.no)}</p>
+          <h1>{c.name}</h1>
+          {c.namePt && <p class="pt-name">{T.ptName} <strong>{c.namePt}</strong></p>}
+          <div class="badges">
+            {c.elements.map((e) => <TypeBadge kind="element" value={e} size={26} label />)}
+            {c.roles.map((r) => <TypeBadge kind="role" value={r} size={26} label />)}
+            <span class="stage-chip">{T.stage} {stageName(c.stage, lang)}</span>
+          </div>
+          {c.forms.map((f, i) => <p class="desc" data-form-panel={f.key} hidden={i !== 0}>{en ? (f as { descriptionEn?: string | null }).descriptionEn ?? c.descriptionEn ?? f.description : f.description ?? c.description}</p>)}
+
+          {c.forms.map((f, i) => f.stats && (
+            <div class="stats panel" data-form-panel={f.key} hidden={i !== 0}>
+              <div class="stats-head"><h2>{T.stats}</h2><span class="total tnum">{f.stats.total}</span></div>
+              <ul>
+                {STAT_LABELS.map(([k]) => (
+                  <li><span class="lbl">{STAT_LABEL[lang][k]}</span><span class="bar"><span style={`width:${Math.min(100, (f.stats![k] / STAT_MAX) * 100)}%`}></span></span><span class="val tnum">{f.stats![k]}</span></li>
+                ))}
+              </ul>
+            </div>
+          ))}
+
+          {c.weight && <p class="meta muted">{T.weight(num(c.weight.min), num(c.weight.max))}{c.genders.length > 0 && ` · ${c.genders.length > 1 ? T.both : c.genders[0] === 'male' ? T.male : T.female}`}</p>}
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap body">
+      {(tier || tierPr || myTeams.length > 0 || myTips.length > 0) && (
+        <section class="meta-block" aria-labelledby="meta">
+          <h2 id="meta">{T.inMeta}</h2>
+          <div class="meta-grid">
+            {[tier, tierPr].filter(Boolean).map((t) => (
+              <a class="tier-card panel" href={link('tier-list/')}>
+                <span class="tier-letter" data-t={t!.tier}>{t!.tier}</span>
+                <span>
+                  <strong>{t!.prismana ? T.prForm : T.tierCons}</strong>
+                  <span class="muted small">{t!.votes.map((v) => `${sourceName(v.sourceId).split(' (')[0]}: ${v.label}`).join(' · ')}</span>
+                </span>
+              </a>
+            ))}
+            {myTips.map((tp) => (
+              <div class="tip panel">
+                <p>{tr(tp, 'text', lang)}</p>
+                {tp.partners.length > 0 && <p class="muted small">{T.partners} {tp.partners.map((p, i) => { const pc = findCreature(p); return <>{i > 0 && ', '}{pc ? <a href={link(`anidex/${pc.slug}/`)}>{pc.name}</a> : p}</>; })}</p>}
+                <p class="src small">{T.source} <a href={buildSources[tp.source].url}>{tr(buildSources[tp.source], 'name', lang)}</a></p>
+              </div>
+            ))}
+          </div>
+          {myTeams.length > 0 && (
+            <p class="teams-line">{T.inTeams} {myTeams.map((t, i) => <>{i > 0 && ', '}<a href={link(`builds/#${t.slug}`)}>{tr(t, 'name', lang)}</a></>)}</p>
+          )}
+        </section>
+      )}
+
+      {held && (
+        <section aria-labelledby="item">
+          <h2 id="item">{T.item}</h2>
+          <div class="items">
+            {held.main.items.map((it, i) => (
+              <div class:list={['item panel', { first: i === 0 }]}>
+                <span class="item-tag">{i === 0 ? T.byGame : T.gameOpt}</span>
+                <h3>{en ? it.name : it.namePt} <span class="muted small">· {en ? it.namePt : it.name}</span></h3>
+                <p class="item-base small">{T.base} {tr(it, 'base', lang)}</p>
+                <p>{tr(it, 'effect', lang)}</p>
+              </div>
+            ))}
+          </div>
+          {held.main.note && <p class="item-note">{tr(held.main, 'note', lang)}</p>}
+          {held.alternatives.length > 0 && (
+            <ul class="alts">
+              {held.alternatives.map((a) => (
+                <li>
+                  <strong>{T.alt}</strong> {a.items.map((it) => (en ? it.name : it.namePt)).join(T.or)}
+                  {a.note && <> ({tr(a, 'note', lang).replace(/\.$/, '')})</>}
+                  <span class="muted small"> · <a href={a.source.url}>{tr(a.source, 'name', lang).split(':')[0]}</a>, {fmtDate(a.source.updated)}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+          <p class="src small">{T.source} <a href={held.main.source.url}>{tr(held.main.source, 'name', lang)}</a>, {fmtDate(held.main.source.updated)}. {T.itemFoot}</p>
+        </section>
+      )}
+
+      {combat.length > 0 && (
+        <section aria-labelledby="hab">
+          <h2 id="hab">{T.skills}</h2>
+          <ul class="skills">
+            {combat.map((s) => (
+              <li class="skill panel">
+                {s.icon && <img src={url(s.icon)} alt="" width="48" height="48" loading="lazy" />}
+                <div>
+                  <h3>{skillTitle(s)}{!en && s.namePt && s.namePt !== s.name && <span class="muted small"> · {s.namePt}</span>}</h3>
+                  <p>{skillDesc(s)}</p>
+                  <p class="nums small">{s.power != null && <span>{T.power} <b class="tnum">{s.power}</b></span>}<span>{T.cost} <b class="tnum">{s.cost ? `${s.cost} ${T.ep}` : T.free}</b></span></p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <div class="two">
+        {(c.traits.length > 0 || innate.length > 0) && (
+          <section aria-labelledby="traco">
+            <h2 id="traco">{T.trait}</h2>
+            <ul class="skills compact">
+              {[...c.traits, ...innate].map((s) => (
+                <li class="skill panel">
+                  {s.icon && <img src={url(s.icon)} alt="" width="40" height="40" loading="lazy" />}
+                  <div><h3>{s.name}{!en && s.namePt && s.namePt !== s.name && <span class="muted small"> · {s.namePt}</span>}</h3><p>{skillDesc(s)}</p></div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+        {c.mobility.length > 0 && (
+          <section aria-labelledby="mob">
+            <h2 id="mob">{T.mobility}</h2>
+            <ul class="skills compact">
+              {c.mobility.map((s) => (
+                <li class="skill panel">
+                  {s.icon && <img src={url(s.icon)} alt="" width="40" height="40" loading="lazy" />}
+                  <div><h3>{s.name}{!en && s.namePt && s.namePt !== s.name && <span class="muted small"> · {s.namePt}</span>}</h3><p>{skillDesc(s)}</p></div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </div>
+
+      {evo.length > 1 && (
+        <section aria-labelledby="evo">
+          <h2 id="evo">{T.evo}</h2>
+          <ol class="evo">
+            {evo.map((stage, i) => (
+              <li class="evo-stage">
+                <span class="evo-label">{stageName(i + 1, lang)}</span>
+                <div class="evo-row">
+                  {stage.map((n) => {
+                    const target = findCreature(n.name);
+                    const inner = <>{n.head && <img src={url(n.head)} alt="" width="72" height="72" loading="lazy" />}<span>{n.name}</span></>;
+                    return target ? <a class:list={['evo-node', { current: n.slug === c.slug }]} href={link(`anidex/${target.slug}/`)}>{inner}</a> : <span class="evo-node">{inner}</span>;
+                  })}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+
+      {c.habitats.length > 0 && (
+        <section aria-labelledby="onde">
+          <h2 id="onde">{T.where}</h2>
+          <ul class="habitats">{c.habitats.map((h) => <li>{h}</li>)}</ul>
+        </section>
+      )}
+
+      <p class="source muted small">{T.dataFrom} <a href={wikiUrl}>{T.page}</a>. ©Pawprint Interactive Entertainment Pte. Ltd.</p>
+
+      <nav class="pager" aria-label={T.others}>
+        {prev ? <a href={link(`anidex/${prev.slug}/`)}>{T.prev} {prev.name}</a> : <span></span>}
+        {next && <a href={link(`anidex/${next.slug}/`)}>{T.next} {next.name}</a>}
+      </nav>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .hero {
+    padding-block: 2.5rem 3rem;
+    background:
+      radial-gradient(50% 70% at 25% 45%, color-mix(in srgb, var(--el) 40%, transparent), transparent 70%),
+      radial-gradient(40% 50% at 70% 80%, color-mix(in srgb, var(--el2) 22%, transparent), transparent 70%);
+  }
+  .hero-grid { display: grid; grid-template-columns: minmax(280px, 0.9fr) 1.1fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+  .art-stage { position: relative; aspect-ratio: 5 / 6; display: grid; place-items: end center; }
+  .art-stage::before { content: ''; position: absolute; inset: auto 12% 4% 12%; height: 14%; border-radius: 50%; background: radial-gradient(closest-side, rgb(0 0 0 / 0.45), transparent); }
+  .form { margin: 0; position: absolute; inset: 0; display: grid; place-items: end center; }
+  .form[hidden] { display: none; }
+  .form img { max-height: 100%; max-width: 100%; width: auto; height: auto; object-fit: contain; filter: drop-shadow(0 20px 30px rgb(0 0 0 / 0.4)); animation: rise 0.45s ease-out; }
+  .form.prismana img { filter: drop-shadow(0 0 30px rgb(255 211 110 / 0.45)) drop-shadow(0 20px 30px rgb(0 0 0 / 0.4)); }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px) scale(0.98); } }
+  .form-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: center; margin-top: 1rem; }
+  .form-tabs button { font: inherit; font-size: var(--t-sm); cursor: pointer; padding: 0.4rem 0.9rem; border-radius: 999px; color: var(--foam-dim); background: rgb(18 21 58 / 0.6); border: 1px solid var(--line); }
+  .form-tabs button[aria-selected='true'] { color: var(--sky-deep); background: var(--foam); border-color: var(--foam); }
+  .form-tabs button.prismana[aria-selected='true'] { background: linear-gradient(90deg, #ffd36e, #ffb3e6, #9ce8ff); border-color: transparent; }
+
+  .crumbs { font-size: var(--t-sm); color: var(--foam-dim); margin-bottom: 0.8rem; }
+  .num { color: var(--foam-dim); margin: 0; }
+  h1 { margin: 0.1rem 0 0.2rem; }
+  .pt-name { color: var(--foam-dim); margin-bottom: 0.9rem; }
+  .pt-name strong { color: var(--foam); font-weight: 500; }
+  .badges { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1rem; }
+  .stage-chip { display: inline-flex; align-items: center; padding: 0.2rem 0.8rem; border-radius: 999px; border: 1px solid var(--line); font-size: var(--t-sm); }
+  .desc { color: var(--foam-dim); font-size: var(--t-lg); line-height: 1.5; }
+  .desc[hidden], .stats[hidden] { display: none; }
+  .stats { margin-top: 1.2rem; max-width: 34rem; }
+  .stats-head { display: flex; justify-content: space-between; align-items: baseline; }
+  .stats-head h2 { font-size: var(--t-lg); margin: 0 0 0.8rem; }
+  .total { color: var(--sparkle); font-size: 1.4rem; }
+  .stats ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+  .stats li { display: grid; grid-template-columns: 4.6rem 1fr 2.4rem; gap: 0.8rem; align-items: center; }
+  .lbl { font-size: var(--t-sm); color: var(--foam-dim); }
+  .bar { height: 10px; border-radius: 6px; background: rgb(243 238 255 / 0.08); overflow: hidden; }
+  .bar span { display: block; height: 100%; border-radius: 6px; background: linear-gradient(90deg, color-mix(in srgb, var(--el) 70%, white), var(--el)); }
+  .val { text-align: right; }
+  .meta { font-size: var(--t-sm); margin-top: 1rem; }
+
+  .body h2 { font-size: var(--t-xl); margin: 2.8rem 0 1rem; }
+  .meta-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 0.9rem; }
+  .tier-card { display: flex; gap: 1rem; align-items: center; color: var(--foam); text-decoration: none; }
+  .tier-card:hover { border-color: rgb(243 238 255 / 0.3); }
+  .tier-card strong { display: block; font-weight: 500; }
+  .tier-letter { flex: none; width: 3.2rem; height: 3.2rem; display: grid; place-items: center; border-radius: 14px; font-family: var(--font-display); font-weight: 700; font-size: 2rem; color: var(--sky-deep); }
+  .tier-letter[data-t='S'] { background: var(--sparkle); }
+  .tier-letter[data-t='A'] { background: var(--coral); }
+  .tier-letter[data-t='B'] { background: var(--prismana); }
+  .tier-letter[data-t='C'] { background: var(--breeze); }
+  .tip p { margin-bottom: 0.5rem; }
+  .src { margin: 0; color: var(--foam-dim); }
+  .teams-line { margin-top: 1rem; }
+  .small { font-size: var(--t-sm); }
+  .items { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+  .item { position: relative; }
+  .item.first { box-shadow: inset 0 0 0 1px var(--sparkle); }
+  .item h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--t-md); margin: 0.4rem 0 0.2rem; }
+  .item p { margin: 0 0 0.3rem; color: var(--foam-dim); font-size: var(--t-sm); }
+  .item-base { color: var(--sparkle) !important; }
+  .item-tag { font-size: var(--t-xs); padding: 0.1rem 0.55rem; border-radius: 999px; background: rgb(243 238 255 / 0.08); }
+  .item.first .item-tag { background: var(--sparkle); color: #3b2a00; }
+  .item-note { margin: 0.9rem 0 0.4rem; }
+  .alts { margin: 0 0 0.8rem; padding-left: 1.1rem; display: grid; gap: 0.3rem; color: var(--foam-dim); }
+  .alts strong { color: var(--foam); font-weight: 500; }
+  .skills { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+  .skills.compact { grid-template-columns: 1fr; }
+  .skill { display: flex; gap: 1rem; align-items: flex-start; }
+  .skill img { flex: none; border-radius: 50%; background: color-mix(in srgb, var(--el) 30%, var(--sky-deep)); padding: 4px; }
+  .skill h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--t-md); margin: 0 0 0.3rem; }
+  .skill p { margin: 0 0 0.4rem; color: var(--foam-dim); font-size: var(--t-sm); }
+  .nums { display: flex; gap: 1rem; }
+  .nums b { color: var(--sparkle); font-weight: 600; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2rem; }
+  .evo { list-style: none; padding: 0; margin: 0; display: flex; align-items: stretch; gap: 1rem; flex-wrap: wrap; }
+  .evo-stage { display: grid; gap: 0.5rem; justify-items: center; }
+  .evo-stage + .evo-stage::before { content: ''; }
+  .evo-label { font-size: var(--t-xs); color: var(--foam-dim); }
+  .evo-row { display: flex; gap: 0.6rem; }
+  .evo-node { display: grid; justify-items: center; gap: 0.3rem; padding: 0.7rem 0.9rem; border-radius: 16px; background: rgb(38 43 99 / 0.6); border: 1px solid var(--line); color: var(--foam); text-decoration: none; font-size: var(--t-sm); }
+  .evo-node img { border-radius: 50%; background: rgb(243 238 255 / 0.06); }
+  .evo-node.current { border-color: var(--el); box-shadow: inset 0 0 0 1px var(--el); }
+  a.evo-node:hover { border-color: rgb(243 238 255 / 0.35); }
+  .habitats { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .habitats li { padding: 0.3rem 0.9rem; border-radius: 999px; background: rgb(243 238 255 / 0.07); border: 1px solid var(--line); font-size: var(--t-sm); }
+  .source { margin-top: 3rem; }
+  .pager { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+  @media (max-width: 860px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .art-stage { max-width: 360px; margin-inline: auto; width: 100%; }
+    .two { grid-template-columns: 1fr; }
+  }
+</style>
+
+<script>
+  // Troca de forma: mostra a arte, a descrição e os atributos da forma escolhida.
+  // "#prismana" no endereço (vindo da carta virada na Anidex) já abre nessa forma.
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('[data-form-tab]')];
+  const showForm = (key: string) => {
+    tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.formTab === key)));
+    document.querySelectorAll<HTMLElement>('[data-form-panel]').forEach((p) => { p.hidden = p.dataset.formPanel !== key; });
+  };
+  tabs.forEach((tab) => tab.addEventListener('click', () => showForm(tab.dataset.formTab ?? 'basic')));
+  const fromHash = location.hash.slice(1);
+  if (fromHash && tabs.some((t) => t.dataset.formTab === fromHash)) showForm(fromHash);
+</script>

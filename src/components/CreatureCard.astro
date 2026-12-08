@@ -1,21 +1,34 @@
 ---
 // Carta colecionável da Anidex com a arte oficial. Inclina em 3D com o mouse (src/scripts/tilt.ts).
-// A carta da forma Prismana ganha moldura dourada e brilho holográfico.
+// Quem tem forma Prismana ganha um botão para virar a carta para essa forma ali mesmo, sem abrir a ficha:
+// a carta Prismana tem moldura dourada e brilho holográfico. O botão fica fora do link (botão dentro de
+// <a> não é HTML válido), por isso a carta é embrulhada em .card-shell.
 import TypeBadge from './TypeBadge.astro';
-import { type Creature, serial, elementColor, rolePt, stagePt, foldText, mainArt, prismanaArt } from '../lib/creatures';
+import { type Creature, serial, elementColor, foldText, mainArt, prismanaArt } from '../lib/creatures';
 import { url } from '../config';
+import { href as langHref, langOf, roleName, stageName } from '../i18n';
 
 interface Props { creature: Creature; size?: 'md' | 'lg'; link?: boolean; form?: 'basic' | 'prismana'; eager?: boolean }
 const { creature: c, size = 'md', link = true, form = 'basic', eager = false } = Astro.props;
-const holo = form === 'prismana';
-const art = holo ? prismanaArt(c) : mainArt(c);
+const prForm = c.hasPrismana ? c.forms.find((f) => f.key === 'prismana') : undefined;
+const prArt = prismanaArt(c);
+const canFlip = Boolean(prForm && prArt);
+const startPr = form === 'prismana' && canFlip;
+const faces = [
+  { key: 'basic', art: mainArt(c), elements: c.elements },
+  ...(canFlip ? [{ key: 'prismana', art: prArt, elements: prForm!.elements.length ? prForm!.elements : c.elements }] : []),
+];
 const main = c.elements[0];
 const Tag = link ? 'a' : 'div';
+const lang = langOf(Astro.url.pathname);
+const T = {
+  pt: { pr: 'Prismana', basic: 'Básica', title: 'Trocar entre forma Básica e Prismana', prAlt: `${c.name}, forma Prismana` },
+  en: { pr: 'Prismana', basic: 'Basic', title: 'Switch between Basic and Prismana form', prAlt: `${c.name}, Prismana form` },
+}[lang];
+const href = link ? langHref(lang, `anidex/${c.slug}/`) : undefined;
 ---
-<Tag
-  class:list={['card', size, { holo }]}
-  href={link ? url(`anidex/${c.slug}/`) : undefined}
-  style={`--el:${elementColor(main)};--el2:${elementColor(c.elements[1] ?? main)}`}
+<div
+  class:list={['card-shell', { 'show-pr': startPr }]}
   data-tilt
   data-name={foldText(`${c.name} ${c.namePt ?? ''}`)}
   data-elements={c.elements.join(' ')}
@@ -24,29 +37,50 @@ const Tag = link ? 'a' : 'div';
   data-region={c.dex.region}
   data-prismana={c.hasPrismana ? '1' : '0'}
 >
-  <div class="card-in">
-    <div class="top">
-      <span class="num">Nº {serial(c.dex.no)}</span>
-      <span class="types">{c.elements.map((e) => <TypeBadge kind="element" value={e} size={size === 'lg' ? 30 : 22} />)}</span>
+  <Tag
+    class:list={['card', size]}
+    href={href}
+    data-href={href}
+    style={`--el:${elementColor(main)};--el2:${elementColor(c.elements[1] ?? main)}`}
+  >
+    <div class="card-in">
+      <div class="top">
+        <span class="num">Nº {serial(c.dex.no)}</span>
+        {faces.map((f) => (
+          <span class="types" data-face={f.key}>{f.elements.map((e) => <TypeBadge kind="element" value={e} size={size === 'lg' ? 30 : 22} />)}</span>
+        ))}
+      </div>
+      <div class="art">
+        {faces.map((f, i) => f.art && (
+          <img src={url(f.art)} alt={f.key === 'prismana' ? T.prAlt : c.name} data-face={f.key}
+            loading={eager && i === 0 ? 'eager' : 'lazy'} decoding="async" width="400" height="560" />
+        ))}
+      </div>
+      <div class="plate">
+        <h3>{c.name}</h3>
+        <p class="sub">
+          {c.roles.map((r) => <span class="role"><TypeBadge kind="role" value={r} size={16} />{roleName(r, lang)}</span>)}
+          <span class="stage">{stageName(c.stage, lang)}</span>
+        </p>
+      </div>
+      <i class="shine" aria-hidden="true"></i>
     </div>
-    <div class="art">
-      {art && <img src={url(art)} alt={c.name} loading={eager ? 'eager' : 'lazy'} decoding="async" width="400" height="560" />}
-    </div>
-    <div class="plate">
-      <h3>{c.name}</h3>
-      <p class="sub">
-        {c.roles.map((r) => <span class="role"><TypeBadge kind="role" value={r} size={16} />{rolePt(r)}</span>)}
-        <span class="stage">{stagePt(c.stage)}</span>
-      </p>
-    </div>
-    {c.hasPrismana && !holo && <span class="pr-flag" title="Tem forma Prismana">Prismana</span>}
-    <i class="shine" aria-hidden="true"></i>
-  </div>
-</Tag>
+  </Tag>
+  {canFlip && (
+    <button type="button" class="pr-toggle" data-pr-toggle aria-pressed={startPr ? 'true' : 'false'}
+      title={T.title}>
+      <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1 15 8 8 15 1 8Z" fill="currentColor"/></svg>
+      <span data-face="basic">{T.pr}</span><span data-face="prismana">{T.basic}</span>
+    </button>
+  )}
+</div>
 
 <style>
-  .card { --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 50%; display: block; color: inherit; text-decoration: none; perspective: 900px; }
-  .card[hidden] { display: none; }
+  .card-shell { --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 50%; position: relative; }
+  .card-shell[hidden] { display: none; }
+  .card { display: block; color: inherit; text-decoration: none; perspective: 900px; }
+  /* Mostra só a face escolhida (Básica ou Prismana). */
+  .card-shell:not(.show-pr) [data-face='prismana'], .card-shell.show-pr [data-face='basic'] { display: none; }
   .card-in {
     position: relative; aspect-ratio: 5 / 7; overflow: hidden; isolation: isolate;
     display: grid; grid-template-rows: auto 1fr auto;
@@ -84,18 +118,28 @@ const Tag = link ? 'a' : 'div';
   .lg h3 { font-size: var(--t-xl); }
   .sub { margin: 0; display: flex; flex-wrap: wrap; gap: 0.35rem 0.6rem; align-items: center; font-size: var(--t-xs); color: var(--foam-dim); }
   .role { display: inline-flex; align-items: center; gap: 0.3rem; color: var(--foam); }
-  .pr-flag {
-    position: absolute; z-index: 3; right: 0.7rem; top: 2.7rem; font-size: 0.66rem; letter-spacing: 0.03em;
-    padding: 0.1rem 0.45rem; border-radius: 999px; color: #3b2a00;
-    background: linear-gradient(90deg, #ffd36e, #ffb3e6, #9ce8ff);
+  .pr-toggle {
+    position: absolute; z-index: 6; right: 0.7rem; top: 2.6rem;
+    display: inline-flex; align-items: center; gap: 0.3rem;
+    font: inherit; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.02em; cursor: pointer;
+    padding: 0.22rem 0.55rem; border: 0; border-radius: 999px; color: #3b2a00;
+    background: linear-gradient(90deg, #ffd36e, #ffb3e6, #9ce8ff); background-size: 200% 100%;
+    box-shadow: 0 4px 12px -4px rgb(0 0 0 / 0.6);
+    transition: transform 0.15s, background-position 0.4s;
   }
+  .pr-toggle:hover { transform: scale(1.06); background-position: 100% 0; }
+  .pr-toggle:active { transform: scale(0.96); }
+  .pr-toggle:focus-visible { outline: 3px solid var(--sparkle); outline-offset: 2px; }
+  .pr-toggle[aria-pressed='true'] { color: var(--foam); background: rgb(18 21 58 / 0.85); box-shadow: inset 0 0 0 1px var(--sparkle); }
+  .show-pr .art img { animation: flip-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  @keyframes flip-in { from { opacity: 0; transform: translateZ(18px) scale(0.85) rotateY(-25deg); } }
   .shine { position: absolute; inset: 0; z-index: 4; pointer-events: none; opacity: 0; transition: opacity 0.3s;
     background: radial-gradient(45% 35% at var(--mx) var(--my), rgb(255 255 255 / 0.2), transparent 70%); }
   .card:hover .shine { opacity: 1; }
 
   /* Prismana: moldura dourada + brilho holográfico que muda com o ângulo */
-  .holo .card-in::before { border-color: var(--sparkle); border-width: 2px; }
-  .holo .card-in::after {
+  .show-pr .card-in::before { border-color: var(--sparkle); border-width: 2px; }
+  .show-pr .card-in::after {
     content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; mix-blend-mode: color-dodge; opacity: 0.45;
     background:
       repeating-linear-gradient(115deg, #ff8acb 0%, #ffd36e 8%, #7be0c3 16%, #6ec3ff 24%, #b49cff 32%, #ff8acb 40%),
@@ -103,10 +147,12 @@ const Tag = link ? 'a' : 'div';
     background-size: 300% 300%, 100% 100%;
     background-position: var(--mx) var(--my), 0 0;
   }
-  @media (prefers-reduced-motion: reduce) { .card-in { transform: none !important; } .card:hover .art img { transform: translateZ(18px) scale(0.96); } }
+  @media (prefers-reduced-motion: reduce) { .card-in { transform: none !important; } .show-pr .art img { animation: none; } .card:hover .art img { transform: translateZ(18px) scale(0.96); } }
 </style>
 
 <script>
   import { bindTilt } from '../scripts/tilt';
+  import { bindPrismanaToggle } from '../scripts/prismana-toggle';
   bindTilt();
+  bindPrismanaToggle();
 </script>

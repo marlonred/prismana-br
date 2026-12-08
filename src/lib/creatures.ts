@@ -38,7 +38,7 @@ export interface Creature {
 
 // Rótulos e cores oficiais (os mesmos da wiki do jogo em português).
 export const ELEMENTS: Record<ElementKey, { pt: string; color: string }> = {
-  holy: { pt: 'Sagrado', color: '#f6a93c' },
+  holy: { pt: 'Luz', color: '#f6a93c' },
   fire: { pt: 'Fogo', color: '#e26161' },
   ice: { pt: 'Gelo', color: '#45c1d6' },
   dark: { pt: 'Trevas', color: '#a373d2' },
@@ -73,6 +73,9 @@ const FORM_PT: Record<string, string> = {
   cloudmist: 'Névoa', towerwood: 'Bosque Alto', tempest: 'Vendaval', waterfall: 'Cachoeira',
 };
 export const formPt = (key: string, label: string): string => FORM_PT[key] ?? label.replace(/\s*Form$/i, '');
+
+/** A wiki às vezes devolve círculos vazios (sem nome nem texto): não contam como habilidade. */
+export const hasContent = (a: Ability): boolean => Boolean(a.name?.trim() || a.desc?.trim());
 
 const isFilled = (v: unknown) => v !== undefined && v !== null && !(Array.isArray(v) && v.length === 0);
 

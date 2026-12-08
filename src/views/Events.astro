@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+import EventTimeline from '../components/EventTimeline.astro';
+import ServerClock from '../components/ServerClock.astro';
+import { events, buildTime, dataUpdated, season } from '../lib/data';
+import { sortForDisplay, statusOf } from '../lib/events';
+import { href, langOf, formatDate, formatDay, STATUS_TEXT, tr } from '../i18n';
+
+const list = sortForDisplay(events, buildTime);
+const lang = langOf(Astro.url.pathname);
+const T = {
+  pt: {
+    title: 'Eventos', desc: 'Eventos de Aniimo com datas no horário de Brasília: o que está acontecendo, o que vem e o que acabou.',
+    lede: 'Datas no horário de Brasília. Nesta temporada, a virada e os fechamentos acontecem no mesmo instante nos três servidores; o que muda de um servidor para outro é o reset diário, mostrado abaixo. Fonte: anúncios oficiais. Última revisão em',
+    open: 'aberto', tba: 'a anunciar', to: 'a',
+    next: `A Temporada ${season.next.number} (${season.next.name}) ainda não tem calendário completo publicado. Os eventos dela entram aqui assim que forem anunciados.`,
+  },
+  en: {
+    title: 'Events', desc: 'Aniimo events with dates in Brasília time (UTC-3): what is live, what is coming and what has ended.',
+    lede: 'Dates in Brasília time (UTC-3). This season, the season change and closings happen at the same moment on all three servers; what differs between servers is the daily reset, shown below. Source: official announcements. Last reviewed on',
+    open: 'open', tba: 'TBA', to: 'to',
+    next: `Season ${season.next.number} (${season.next.name}) does not have a full published calendar yet. Its events will show up here as soon as they are announced.`,
+  },
+}[lang];
+---
+<Base title={T.title} description={T.desc}>
+  <section class="section wrap">
+    <h1>{T.title}</h1>
+    <p class="lede">{T.lede} <span class="tnum">{formatDay(dataUpdated, lang)}</span>.</p>
+
+    <EventTimeline events={events} now={buildTime} />
+    <ServerClock />
+
+    <ol class="list">
+      {list.map((e) => (
+        <li class="item" data-ev-start={e.start ?? ''} data-ev-end={e.end ?? ''}>
+          <a href={href(lang, `eventos/${e.slug}/`)} class="item-link">
+            <span class="status" data-status-label data-s={statusOf(e, buildTime)}>{STATUS_TEXT[lang][statusOf(e, buildTime)]}</span>
+            <span class="t">{tr(e, 'title', lang)}</span>
+            <span class="d tnum">{e.start ? formatDate(e.start, lang, false) : T.open} {T.to} {e.end ? formatDate(e.end, lang, false) : T.tba}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+    <p class="muted small">{T.next}</p>
+  </section>
+</Base>
+
+<style>
+  .lede { color: var(--foam-dim); }
+  .list { list-style: none; padding: 0; margin: 2rem 0 1rem; display: grid; gap: 0.5rem; }
+  .item-link { display: grid; grid-template-columns: 8.5rem 1fr auto; gap: 1rem; align-items: center; padding: 1rem 1.2rem; border-radius: 14px; background: rgb(38 43 99 / 0.55); color: var(--foam); text-decoration: none; border: 1px solid transparent; }
+  .item-link:hover { border-color: var(--line); background: var(--mist); }
+  .status { justify-self: start; }
+  .item[data-s='encerrado'] .t { color: var(--foam-dim); }
+  .d { color: var(--foam-dim); font-size: var(--t-sm); }
+  .small { font-size: var(--t-sm); }
+  @media (max-width: 640px) { .item-link { grid-template-columns: 1fr; gap: 0.35rem; } }
+</style>
+
+<script>
+  import { startLiveStatus } from '../scripts/live-status';
+  startLiveStatus();
+</script>

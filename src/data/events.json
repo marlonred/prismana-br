@@ -1,18 +1,21 @@
 {
   "updated": "2026-12-08",
   "server": "Americas (UTC-4). O site mostra tudo no horário de Brasília.",
+  "serverEn": "Americas (UTC-4). The site shows every time in Brasília time (UTC-3).",
   "season": {
     "current": { "name": "Departure with the Wind", "namePt": "Partida com o Vento", "number": 1, "end": "2026-12-09T19:00:00-04:00" },
-    "next": { "name": "Echoes of the Singing Sea", "namePt": "Ecos do Mar Cantante", "namePtProvisional": true, "number": 2, "start": "2026-12-10T00:00:00-03:00", "timeNote": "após a manutenção de atualização" }
+    "next": { "name": "Echoes of the Singing Sea", "namePt": "Ecos do Mar Cantante", "namePtProvisional": true, "number": 2, "start": "2026-12-10T00:00:00-03:00", "timeNote": "após a manutenção de atualização", "timeNoteEn": "after the update maintenance" }
   },
   "items": [
     {
       "slug": "fim-da-temporada-1",
       "title": "Fim da Temporada 1: Partida com o Vento",
+      "titleEn": "End of Season 1: Departure with the Wind",
       "kind": "temporada",
       "start": "2026-09-16T00:00:00-03:00",
       "end": "2026-12-09T19:00:00-04:00",
       "summary": "A primeira temporada fecha na noite de 9/12. Resgate recompensas e faça as trocas antes disso: muita coisa sai da loja e alguns Aniimo só voltam depois da Temporada 3.",
+      "summaryEn": "The first season ends on the night of Dec 9. Claim your rewards and make your exchanges before then: a lot leaves the shop, and some Aniimo only come back after Season 3.",
       "details": [
         "Conquistas da Temporada (Season Achievement): a página fecha no fim da temporada. Recompensas de objetivos concluídos e não resgatados chegam pelo correio no começo da Temporada 2.",
         "Loja de Selos (Stamp Shop): fecha junto com a temporada. Selos Windchaser não usados viram Créditos na proporção 1 para 2.000, enviados pelo correio.",
@@ -23,43 +26,70 @@
         "Terra Natal: o evento Magical Wonder Night acaba com a temporada. Wonder Sugar Crystals viram itens de troca para Mutated Crops; sementes e Weird Jelly Beans restantes viram Home Coin.",
         "Pedidos de temporada não entregues na Terra Natal são removidos. Troque os móveis de temporada que quiser antes do fim."
       ],
-      "source": { "name": "Anúncio oficial na Steam (03/12)", "url": "https://store.steampowered.com/news/app/4126040" }
+      "detailsEn": [
+        "Season Achievement: the page closes when the season ends. Rewards for completed objectives you have not claimed arrive by mail at the start of Season 2.",
+        "Stamp Shop: closes together with the season. Unused Windchaser Stamps turn into Credits at a rate of 1 to 2,000, sent by mail.",
+        "The exclusive Wisptis Scythe accessory leaves the Stamp Shop and only returns in later phases.",
+        "Season-exclusive Prismana Aniimo and the ones from the Companion Handbook cannot be obtained in Season 2. They return in phases after Season 3.",
+        "Ekrim's Prismana egg will be unavailable for a while after the season ends.",
+        "Companion Handbook: finish the missions and claim your progress before the season ends. Anything left unclaimed arrives by mail. Advanced/Collector editions you bought but did not activate stay in your inventory.",
+        "Homeland: the Magical Wonder Night event ends with the season. Wonder Sugar Crystals become exchange items for Mutated Crops; leftover seeds and Weird Jelly Beans become Home Coin.",
+        "Undelivered season orders in Homeland are removed. Exchange any season furniture you want before the end."
+      ],
+      "source": { "name": "Anúncio oficial na Steam (03/12)", "nameEn": "Official announcement on Steam (Dec 3)", "url": "https://store.steampowered.com/news/app/4126040" }
     },
     {
       "slug": "operation-egg-heist-fechamento-do-ranking",
       "title": "Operation: Egg Heist fecha o ranking da Temporada 1",
+      "titleEn": "Operation: Egg Heist closes the Season 1 ranking",
       "kind": "modo",
       "start": null,
       "end": "2026-12-09T18:30:00-04:00",
       "summary": "O modo fecha 30 minutos antes do fim da temporada para calcular o ranking. Na Temporada 2 o rank reinicia, com ponto de partida definido pelo rank final da Temporada 1.",
+      "summaryEn": "The mode closes 30 minutes before the season ends so the ranking can be calculated. In Season 2 the rank resets, with a starting point based on your final Season 1 rank.",
       "details": [
         "Fechamento no servidor Americas: 9/12 às 18:30 (UTC-4), que são 19:30 em Brasília.",
         "Quem terminar entre Rookie Egg Hunter e Pro Egg Snatcher começa a Temporada 2 em Rookie Egg Hunter III.",
         "Quem terminar em Elite Egg Seeker ou Expert Egg Raider começa em Rising Egg Scout III."
       ],
-      "source": { "name": "Anúncio oficial na Steam (03/12)", "url": "https://store.steampowered.com/news/app/4126040" }
+      "detailsEn": [
+        "Closing on the Americas server: Dec 9 at 18:30 (UTC-4), which is 19:30 Brasília time (UTC-3).",
+        "If you finish between Rookie Egg Hunter and Pro Egg Snatcher, you start Season 2 at Rookie Egg Hunter III.",
+        "If you finish at Elite Egg Seeker or Expert Egg Raider, you start at Rising Egg Scout III."
+      ],
+      "source": { "name": "Anúncio oficial na Steam (03/12)", "nameEn": "Official announcement on Steam (Dec 3)", "url": "https://store.steampowered.com/news/app/4126040" }
     },
     {
       "slug": "temporada-2-ecos-do-mar-cantante",
       "title": "Temporada 2: Ecos do Mar Cantante",
+      "titleEn": "Season 2: Echoes of the Singing Sea",
       "kind": "temporada",
       "start": "2026-12-10T00:00:00-03:00",
       "end": null,
       "timeNote": "após a manutenção de atualização",
+      "timeNoteEn": "after the update maintenance",
       "summary": "A segunda temporada (Echoes of the Singing Sea) começa em 10/12 em todos os servidores, logo depois da manutenção. O nome em português é provisório até aparecer no jogo.",
+      "summaryEn": "The second season starts on Dec 10 on all servers, right after maintenance.",
       "details": [
         "Irisalis continua obtenível no novo evento Vow of Reunion, usando as Pétalas de Irisalis que você já tem.",
         "Quem já abriu a Fenda e ainda não capturou Irisalis pode capturá-la durante o Vow of Reunion.",
         "Quem tem a Aniipod Lendária de Irisalis ou a de Departure with the Wind sem usar continua podendo usá-la.",
         "Estoques e limites de compra da Loja de Selos reiniciam com a atualização."
       ],
-      "source": { "name": "Anúncio oficial na Steam (03/12)", "url": "https://store.steampowered.com/news/app/4126040" }
+      "detailsEn": [
+        "Irisalis can still be obtained in the new Vow of Reunion event, using the Irisalis Petals you already have.",
+        "If you have already opened the Rift but have not caught Irisalis yet, you can catch her during Vow of Reunion.",
+        "If you have an unused Irisalis Legendary Aniipod or Departure with the Wind Legendary Aniipod, you can still use it.",
+        "Stamp Shop stock and purchase limits reset with the update."
+      ],
+      "source": { "name": "Anúncio oficial na Steam (03/12)", "nameEn": "Official announcement on Steam (Dec 3)", "url": "https://store.steampowered.com/news/app/4126040" }
     }
   ],
   "news": [
     {
       "date": "2026-12-04",
       "title": "Respostas dos devs: captura com potencial garantido e reset mais barato",
+      "titleEn": "Dev answers: captures with guaranteed potential and a cheaper reset",
       "points": [
         "Aniipod Ultra: o mínimo garantido nos dois atributos recomendados sobe de dois 6 para dois 7. Depois de um certo número de capturas e chocagens com ela, vem um Aniimo com Potencial Inato Perfeito garantido.",
         "Cubo Cintilante: depois de um certo número de usos, garante um Aniimo com 9 nos dois atributos recomendados.",
@@ -68,7 +98,15 @@
         "Aniimo Dash volta na versão 1.3, com recompensas por pontos em vez de só para o 1º lugar.",
         "Jaguaraun vai ganhar a mobilidade Hustle no mundo aberto numa versão futura."
       ],
-      "source": { "name": "Dev Feedback oficial (Steam, 04/12)", "url": "https://store.steampowered.com/news/app/4126040" }
+      "pointsEn": [
+        "Ultra Aniipod: the guaranteed minimum on the two recommended stats goes up from two 6s to two 7s. After a certain number of captures and hatches with it, you get an Aniimo with guaranteed Perfect Innate Potential.",
+        "Sparkling Cube: after a certain number of uses, it guarantees an Aniimo with 9 in both recommended stats.",
+        "Duplicate Prismana will give a new item that improves Innate Potential (a new task in the Anii Registry).",
+        "Version 1.2: resetting an Aniimo will cost 200,000 Credits (500,000 today), and there will be more slots for saving teams.",
+        "Aniimo Dash returns in version 1.3, with rewards based on points instead of only for 1st place.",
+        "Jaguaraun will get the Hustle movement ability in the open world in a future version."
+      ],
+      "source": { "name": "Dev Feedback oficial (Steam, 04/12)", "nameEn": "Official Dev Feedback (Steam, Dec 4)", "url": "https://store.steampowered.com/news/app/4126040" }
     }
   ]
 }

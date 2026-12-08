@@ -1,0 +1,6 @@
+---
+import Guide from '../../../views/Guide.astro';
+import { guidePaths } from '../../../lib/paths';
+export const getStaticPaths = () => guidePaths('guides');
+---
+<Guide {...Astro.props} />

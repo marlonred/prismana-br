@@ -1,0 +1,39 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { href, langOf, formatDay } from '../i18n';
+
+const lang = langOf(Astro.url.pathname);
+const T = {
+  pt: { title: 'Guias', desc: 'Guias de Aniimo em português, com fonte e data de revisão.', lede: 'Explicações curtas e práticas, escritas em português a partir das fontes oficiais e da comunidade.', revised: 'Revisado em' },
+  en: { title: 'Guides', desc: 'Aniimo guides with sources and review dates.', lede: 'Short, practical explanations, written from official and community sources.', revised: 'Reviewed on' },
+}[lang];
+const guias = (await getCollection(lang === 'en' ? 'guides' : 'guias')).sort((a, b) => b.data.updated.getTime() - a.data.updated.getTime());
+---
+<Base title={T.title} description={T.desc}>
+  <section class="section wrap">
+    <h1>{T.title}</h1>
+    <p class="lede">{T.lede}</p>
+    <ul class="list">
+      {guias.map((g) => (
+        <li>
+          <a class="guia panel" href={href(lang, `guias/${g.id}/`)}>
+            <h2>{g.data.title}</h2>
+            <p>{g.data.description}</p>
+            <span class="muted small">{T.revised} <span class="tnum">{formatDay(g.data.updated.toISOString().slice(0, 10), lang)}</span></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .lede { color: var(--foam-dim); font-size: var(--t-lg); }
+  .list { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 1rem; }
+  .guia { display: block; height: 100%; color: var(--foam); text-decoration: none; border-top: 4px solid var(--breeze); }
+  .guia:hover { background: var(--mist); }
+  .guia h2 { font-size: var(--t-xl); }
+  .guia p { color: var(--foam-dim); }
+  .small { font-size: var(--t-sm); }
+</style>

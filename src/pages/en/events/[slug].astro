@@ -1,0 +1,6 @@
+---
+import Event from '../../../views/Event.astro';
+import { eventPaths } from '../../../lib/paths';
+export const getStaticPaths = () => eventPaths();
+---
+<Event {...Astro.props} />
