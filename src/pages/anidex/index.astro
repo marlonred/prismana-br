@@ -20,9 +20,9 @@ const stages = [...new Set(creatures.map((c) => c.stage))].sort();
         <p class="lede">Todos os Aniimo com as artes e os dados da Wiki oficial. Passe o mouse para inclinar a carta; abra uma para ver formas, atributos, habilidades e evolução.</p>
       </div>
       <dl class="totals">
-        <div><dt>Espécies</dt><dd class="pixel">{creatures.length}</dd></div>
-        <div><dt>Formas</dt><dd class="pixel">{formCount}</dd></div>
-        <div><dt>Com Prismana</dt><dd class="pixel">{prismanaCount}</dd></div>
+        <div><dt>Espécies</dt><dd class="tnum">{creatures.length}</dd></div>
+        <div><dt>Formas</dt><dd class="tnum">{formCount}</dd></div>
+        <div><dt>Com Prismana</dt><dd class="tnum">{prismanaCount}</dd></div>
       </dl>
     </header>
 

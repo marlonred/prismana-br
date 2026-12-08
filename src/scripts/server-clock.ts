@@ -3,7 +3,14 @@ import { serverById, nextDailyReset, type ServerId } from '../lib/servers';
 import { formatCountdown } from './live-status';
 
 const KEY = 'prismana-server';
+const BRT_OFFSET = -3; // Brasília, sem horário de verão
+const HOUR = 3_600_000;
 const pad = (n: number) => String(n).padStart(2, '0');
+/** "HH:MM" de `now` num fuso fixo em horas. */
+const clockAt = (now: Date, offset: number): string => {
+  const t = new Date(now.getTime() + offset * HOUR);
+  return `${pad(t.getUTCHours())}:${pad(t.getUTCMinutes())}`;
+};
 
 export function currentServer(): ServerId {
   try {
@@ -24,9 +31,10 @@ function tick(): void {
   const now = new Date();
   document.querySelectorAll<HTMLElement>('[data-server-clock] [data-server]').forEach((b) => {
     const s = serverById(b.dataset.server as string);
-    const local = new Date(now.getTime() + s.utcOffset * 3_600_000);
     const el = b.querySelector<HTMLElement>('[data-server-now]');
-    if (el) el.textContent = `${pad(local.getUTCHours())}:${pad(local.getUTCMinutes())}`;
+    if (el) el.textContent = clockAt(now, s.utcOffset);
+    const brt = b.querySelector<HTMLElement>('[data-brt-now]');
+    if (brt) brt.textContent = clockAt(now, BRT_OFFSET);
     const cd = b.querySelector<HTMLElement>('[data-reset-offset]');
     if (cd) cd.textContent = formatCountdown(nextDailyReset(s, now).getTime() - now.getTime());
   });

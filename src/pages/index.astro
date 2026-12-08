@@ -20,7 +20,7 @@ const latestNews = news[0];
   <section class="section wrap" aria-labelledby="hoje">
     <div class="section-head">
       <h2 id="hoje">Hoje no jogo</h2>
-      <p class="muted">Atualizado em <span class="pixel">{formatBrt(`${dataUpdated}T12:00:00-03:00`, false)}</span></p>
+      <p class="muted">Atualizado em <span class="tnum">{formatBrt(`${dataUpdated}T12:00:00-03:00`, false)}</span></p>
     </div>
     <EventTimeline events={events} now={buildTime} />
 
@@ -29,7 +29,7 @@ const latestNews = news[0];
         <article class="ev panel" data-ev-start={e.start ?? ''} data-ev-end={e.end ?? ''}>
           <span class="status" data-status-label data-s={statusOf(e, buildTime)}>{STATUS_LABEL[statusOf(e, buildTime)]}</span>
           <h3><a href={url(`eventos/${e.slug}/`)}>{e.title}</a></h3>
-          <p class="when pixel">{periodLabel(e)}</p>
+          <p class="when tnum">{periodLabel(e)}</p>
           <p>{e.summary}</p>
         </article>
       ))}

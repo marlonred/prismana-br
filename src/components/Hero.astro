@@ -10,7 +10,7 @@ const { current, next } = events.season;
   <canvas class="scene" aria-hidden="true"></canvas>
   <div class="wrap hero-in">
     <div class="copy">
-      <p class="season pixel" data-ev-end={current.end}>
+      <p class="season tnum" data-ev-end={current.end}>
         Temporada {current.number}: {current.namePt}
       </p>
       <h1 id="hero-title">Seu guia de Aniimo em português, atualizado todo dia</h1>
@@ -19,12 +19,12 @@ const { current, next } = events.season;
       <div class="clock panel" role="group" aria-label="Virada de temporada">
         <div>
           <p class="clock-label">A Temporada {current.number} termina em</p>
-          <p class="clock-time pixel" data-countdown={current.end}>{formatBrt(current.end)}</p>
+          <p class="clock-time tnum" data-countdown={current.end}>{formatBrt(current.end)}</p>
           <p class="clock-foot muted">{formatBrt(current.end)}, horário de Brasília</p>
         </div>
         <div>
           <p class="clock-label">Temporada {next.number}: {next.namePt}</p>
-          <p class="clock-time pixel next">{formatBrt(next.start, false)}</p>
+          <p class="clock-time tnum next">{formatBrt(next.start, false)}</p>
           <p class="clock-foot muted">{next.timeNote}</p>
         </div>
       </div>

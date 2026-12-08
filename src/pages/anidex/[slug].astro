@@ -48,7 +48,7 @@ const skillTitle = (s: Ability) => s.name;
 
         <div class="info">
           <nav class="crumbs" aria-label="Navegação"><a href={url('anidex/')}>Anidex</a> / {c.dex.regionName}</nav>
-          <p class="num pixel">Nº {serial(c.dex.no)}</p>
+          <p class="num tnum">Nº {serial(c.dex.no)}</p>
           <h1>{c.name}</h1>
           {c.namePt && <p class="pt-name">No jogo em português: <strong>{c.namePt}</strong></p>}
           <div class="badges">
@@ -60,10 +60,10 @@ const skillTitle = (s: Ability) => s.name;
 
           {c.forms.map((f, i) => f.stats && (
             <div class="stats panel" data-form-panel={f.key} hidden={i !== 0}>
-              <div class="stats-head"><h2>Atributos</h2><span class="total pixel">{f.stats.total}</span></div>
+              <div class="stats-head"><h2>Atributos</h2><span class="total tnum">{f.stats.total}</span></div>
               <ul>
                 {STAT_LABELS.map(([k, label]) => (
-                  <li><span class="lbl">{label}</span><span class="bar"><span style={`width:${Math.min(100, (f.stats![k] / STAT_MAX) * 100)}%`}></span></span><span class="val pixel">{f.stats![k]}</span></li>
+                  <li><span class="lbl">{label}</span><span class="bar"><span style={`width:${Math.min(100, (f.stats![k] / STAT_MAX) * 100)}%`}></span></span><span class="val tnum">{f.stats![k]}</span></li>
                 ))}
               </ul>
             </div>
@@ -112,7 +112,7 @@ const skillTitle = (s: Ability) => s.name;
                 <div>
                   <h3>{skillTitle(s)}{s.namePt && s.namePt !== s.name && <span class="muted small"> · {s.namePt}</span>}</h3>
                   <p>{s.desc}</p>
-                  <p class="nums small">{s.power != null && <span>Poder <b class="pixel">{s.power}</b></span>}<span>Custo <b class="pixel">{s.cost ? `${s.cost} PE` : 'grátis'}</b></span></p>
+                  <p class="nums small">{s.power != null && <span>Poder <b class="tnum">{s.power}</b></span>}<span>Custo <b class="tnum">{s.cost ? `${s.cost} PE` : 'grátis'}</b></span></p>
                 </div>
               </li>
             ))}
@@ -232,7 +232,7 @@ const skillTitle = (s: Ability) => s.name;
   .tier-card { display: flex; gap: 1rem; align-items: center; color: var(--foam); text-decoration: none; }
   .tier-card:hover { border-color: rgb(243 238 255 / 0.3); }
   .tier-card strong { display: block; font-weight: 500; }
-  .tier-letter { flex: none; width: 3.2rem; height: 3.2rem; display: grid; place-items: center; border-radius: 14px; font-family: var(--font-display); font-size: 2rem; color: var(--sky-deep); }
+  .tier-letter { flex: none; width: 3.2rem; height: 3.2rem; display: grid; place-items: center; border-radius: 14px; font-family: var(--font-display); font-weight: 700; font-size: 2rem; color: var(--sky-deep); }
   .tier-letter[data-t='S'] { background: var(--sparkle); }
   .tier-letter[data-t='A'] { background: var(--coral); }
   .tier-letter[data-t='B'] { background: var(--prismana); }
@@ -248,7 +248,7 @@ const skillTitle = (s: Ability) => s.name;
   .skill h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--t-md); margin: 0 0 0.3rem; }
   .skill p { margin: 0 0 0.4rem; color: var(--foam-dim); font-size: var(--t-sm); }
   .nums { display: flex; gap: 1rem; }
-  .nums b { color: var(--sparkle); font-weight: 400; }
+  .nums b { color: var(--sparkle); font-weight: 600; }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2rem; }
   .evo { list-style: none; padding: 0; margin: 0; display: flex; align-items: stretch; gap: 1rem; flex-wrap: wrap; }
   .evo-stage { display: grid; gap: 0.5rem; justify-items: center; }

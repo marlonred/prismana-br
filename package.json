@@ -15,9 +15,7 @@
     "collect:official": "node tools/collect-official.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/lexend": "^5.3.1",
-    "@fontsource/lilita-one": "^5.3.1",
-    "@fontsource/pixelify-sans": "^5.3.1",
+    "@fontsource-variable/space-grotesk": "^5.3.1",
     "astro": "^7.4.14",
     "three": "^0.187.0"
   },

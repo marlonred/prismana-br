@@ -1,8 +1,5 @@
 ---
-import '@fontsource/lilita-one/400.css';
-import '@fontsource/pixelify-sans/400.css';
-import '@fontsource/pixelify-sans/600.css';
-import '@fontsource-variable/lexend';
+import '@fontsource-variable/space-grotesk';
 import '../styles/global.css';
 import { SITE_NAME, SITE_TAGLINE, OFFICIAL_NOTICE, NAV, url } from '../config';
 
@@ -60,7 +57,7 @@ const ogImage = image ? new URL(url(image), Astro.site).href : undefined;
         </div>
         <div>
           <p class="muted">Fontes: anúncios oficiais na <a href="https://store.steampowered.com/news/app/4126040">Steam</a> e no <a href="https://www.aniimo.com/">site oficial</a>; dados de criaturas da <a href="https://aniimo.fandom.com/">Aniimo Wiki (Fandom)</a>, sob CC BY-SA; prints enviados pela comunidade.</p>
-          <p class="notice-legal pixel">{OFFICIAL_NOTICE}</p>
+          <p class="notice-legal tnum">{OFFICIAL_NOTICE}</p>
         </div>
       </div>
     </footer>
@@ -75,14 +72,14 @@ const ogImage = image ? new URL(url(image), Astro.site).href : undefined;
   .skip:focus { position: fixed; left: 1rem; top: 1rem; width: auto; height: auto; clip: auto; padding: 0.6rem 1rem; background: var(--sparkle); color: #3b2a00; z-index: 100; border-radius: 10px; }
   .topbar { position: sticky; top: 0; z-index: 40; height: var(--nav-h); background: rgb(18 21 58 / 0.7); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
   .topbar-in { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-  .brand { display: inline-flex; align-items: center; gap: 0.55rem; color: var(--foam); text-decoration: none; font-family: var(--font-display); font-size: 1.35rem; letter-spacing: 0.02em; }
+  .brand { display: inline-flex; align-items: center; gap: 0.55rem; color: var(--foam); text-decoration: none; font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; letter-spacing: -0.02em; }
   .mainnav { display: flex; gap: 0.25rem; }
   .mainnav a, .tabbar a { color: var(--foam-dim); text-decoration: none; padding: 0.45rem 0.8rem; border-radius: 10px; font-size: var(--t-sm); }
   .mainnav a:hover { color: var(--foam); background: rgb(243 238 255 / 0.06); }
   .mainnav a[aria-current='page'] { color: var(--sky-deep); background: var(--breeze); }
   .footer { margin-top: 4rem; border-top: 1px solid var(--line); background: var(--sky-deep); padding-block: 2.5rem 6rem; font-size: var(--t-sm); }
   .footer-in { display: grid; gap: 2rem; grid-template-columns: 1fr 1.3fr; }
-  .brandline { font-family: var(--font-display); font-size: var(--t-lg); margin-bottom: 0.4rem; }
+  .brandline { font-family: var(--font-display); font-weight: 700; font-size: var(--t-lg); margin-bottom: 0.4rem; }
   .notice-legal { color: var(--prismana); margin-top: 1rem; }
   .tabbar { display: none; }
 

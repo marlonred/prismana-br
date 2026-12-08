@@ -1,5 +1,5 @@
 ---
-// Relógio dos três servidores visto do Brasil: hora atual de cada servidor, hora do reset diário
+// Relógio dos três servidores visto do Brasil: hora atual de cada servidor e, embaixo, a de Brasília; hora do reset diário
 // em Brasília e contagem até o próximo reset. A escolha do servidor fica salva no navegador
 // (localStorage "prismana-server") e marca o servidor nos outros pontos do site.
 import { SERVERS, offsetLabel, resetClockIn, resetIsPreviousDay } from '../lib/servers';
@@ -11,16 +11,19 @@ const BRT = -3;
 <section class:list={['clock', { compact }]} aria-labelledby="clock-title" data-server-clock>
   <div class="head">
     <h2 id="clock-title">Horário dos servidores</h2>
-    <p class="muted">Tudo convertido para o horário de Brasília. Escolha o seu servidor para destacá-lo no site.</p>
+    <p class="muted">Em cima, a hora no servidor; embaixo, a mesma hora em Brasília. Escolha o seu servidor para destacá-lo no site.</p>
   </div>
   <div class="grid" role="radiogroup" aria-label="Seu servidor">
     {SERVERS.map((s) => (
       <button type="button" class="srv" role="radio" aria-checked={s.id === 'na' ? 'true' : 'false'} data-server={s.id} data-offset={s.utcOffset}>
         <span class="name">{s.name}</span>
         <span class="tz">{s.game} · {offsetLabel(s.utcOffset)}</span>
-        <span class="now pixel" data-server-now>--:--</span>
-        <span class="row"><span class="k">Reset diário</span><span class="v">{resetClockIn(s, BRT)}{resetIsPreviousDay(s, BRT) && ' (véspera)'}</span></span>
-        <span class="row"><span class="k">Próximo em</span><span class="v pixel" data-reset-offset={s.utcOffset}>…</span></span>
+        <span class="times">
+          <span class="t"><span class="tl">Servidor</span><span class="now tnum" data-server-now>--:--</span></span>
+          <span class="t brt"><span class="tl">Brasília</span><span class="brt-now tnum" data-brt-now>--:--</span></span>
+        </span>
+        <span class="row"><span class="k">Reset diário (Brasília)</span><span class="v">{resetClockIn(s, BRT)}{resetIsPreviousDay(s, BRT) && ' (véspera)'}</span></span>
+        <span class="row"><span class="k">Próximo em</span><span class="v tnum" data-reset-offset={s.utcOffset}>…</span></span>
       </button>
     ))}
   </div>
@@ -40,15 +43,19 @@ const BRT = -3;
   }
   .srv:hover { border-color: rgb(243 238 255 / 0.3); }
   .srv[aria-checked='true'] { border-color: var(--breeze); background: rgb(123 224 195 / 0.12); box-shadow: inset 0 0 0 1px var(--breeze); }
-  .name { font-family: var(--font-display); font-size: var(--t-lg); }
+  .name { font-weight: 700; font-size: var(--t-lg); }
   .tz { font-size: var(--t-xs); color: var(--foam-dim); }
-  .now { font-size: 1.7rem; color: var(--sparkle); margin: 0.2rem 0 0.3rem; font-variant-numeric: tabular-nums; }
+  .times { display: grid; gap: 0.15rem; margin: 0.35rem 0 0.45rem; }
+  .t { display: flex; align-items: baseline; gap: 0.6rem; }
+  .tl { width: 4.6rem; font-size: var(--t-xs); color: var(--foam-dim); text-transform: uppercase; letter-spacing: 0.06em; }
+  .now { font-size: 1.9rem; line-height: 1.1; color: var(--sparkle); font-weight: 700; }
+  .brt-now { font-size: 1.25rem; line-height: 1.2; color: var(--breeze); }
   .row { display: flex; justify-content: space-between; gap: 0.5rem; font-size: var(--t-sm); }
   .k { color: var(--foam-dim); }
   .v { font-variant-numeric: tabular-nums; }
   .foot { font-size: var(--t-xs); margin: 0.8rem 0 0; }
   .compact .head p, .compact .foot { display: none; }
-  @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } .now { font-size: 1.4rem; } }
+  @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } .now { font-size: 1.6rem; } }
 </style>
 
 <script>

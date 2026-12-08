@@ -15,7 +15,7 @@ const { Content } = await render(g);
   <article class="section wrap guia">
     <nav class="crumbs" aria-label="Navegação"><a href={url('guias/')}>Guias</a></nav>
     <h1>{g.data.title}</h1>
-    <p class="muted">Revisado em <span class="pixel">{formatBrt(`${g.data.updated.toISOString().slice(0, 10)}T12:00:00-03:00`, false)}</span></p>
+    <p class="muted">Revisado em <span class="tnum">{formatBrt(`${g.data.updated.toISOString().slice(0, 10)}T12:00:00-03:00`, false)}</span></p>
     <div class="prose"><Content /></div>
     {g.data.sources.length > 0 && (
       <footer class="sources">

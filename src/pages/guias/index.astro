@@ -16,7 +16,7 @@ const guias = (await getCollection('guias')).sort((a, b) => b.data.updated.getTi
           <a class="guia panel" href={url(`guias/${g.id}/`)}>
             <h2>{g.data.title}</h2>
             <p>{g.data.description}</p>
-            <span class="muted small">Revisado em <span class="pixel">{formatBrt(`${g.data.updated.toISOString().slice(0, 10)}T12:00:00-03:00`, false)}</span></span>
+            <span class="muted small">Revisado em <span class="tnum">{formatBrt(`${g.data.updated.toISOString().slice(0, 10)}T12:00:00-03:00`, false)}</span></span>
           </a>
         </li>
       ))}

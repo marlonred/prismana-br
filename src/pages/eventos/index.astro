@@ -11,7 +11,7 @@ const list = sortForDisplay(events, buildTime);
 <Base title="Eventos" description="Eventos de Aniimo com datas no horário de Brasília: o que está acontecendo, o que vem e o que acabou.">
   <section class="section wrap">
     <h1>Eventos</h1>
-    <p class="lede">Datas no horário de Brasília. Nesta temporada, a virada e os fechamentos acontecem no mesmo instante nos três servidores; o que muda de um servidor para outro é o reset diário, mostrado abaixo. Fonte: anúncios oficiais. Última revisão em <span class="pixel">{formatBrt(`${dataUpdated}T12:00:00-03:00`, false)}</span>.</p>
+    <p class="lede">Datas no horário de Brasília. Nesta temporada, a virada e os fechamentos acontecem no mesmo instante nos três servidores; o que muda de um servidor para outro é o reset diário, mostrado abaixo. Fonte: anúncios oficiais. Última revisão em <span class="tnum">{formatBrt(`${dataUpdated}T12:00:00-03:00`, false)}</span>.</p>
 
     <EventTimeline events={events} now={buildTime} />
     <ServerClock />
@@ -22,7 +22,7 @@ const list = sortForDisplay(events, buildTime);
           <a href={url(`eventos/${e.slug}/`)} class="item-link">
             <span class="status" data-status-label data-s={statusOf(e, buildTime)}>{STATUS_LABEL[statusOf(e, buildTime)]}</span>
             <span class="t">{e.title}</span>
-            <span class="d pixel">{e.start ? formatBrt(e.start, false) : 'aberto'} a {e.end ? formatBrt(e.end, false) : 'a anunciar'}</span>
+            <span class="d tnum">{e.start ? formatBrt(e.start, false) : 'aberto'} a {e.end ? formatBrt(e.end, false) : 'a anunciar'}</span>
           </a>
         </li>
       ))}

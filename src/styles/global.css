@@ -15,9 +15,9 @@
   --coral: #ff8a7a;
   --line: rgb(243 238 255 / 0.12);
 
-  --font-display: 'Lilita One', 'Trebuchet MS', sans-serif;
-  --font-body: 'Lexend Variable', 'Segoe UI', system-ui, sans-serif;
-  --font-pixel: 'Pixelify Sans', ui-monospace, monospace;
+  /* uma família só (Space Grotesk, variável 300–700): o peso faz a hierarquia */
+  --font-display: 'Space Grotesk Variable', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Space Grotesk Variable', 'Segoe UI', system-ui, sans-serif;
 
   /* escala tipográfica (razão 1.25, base 17px) */
   --t-xs: 0.8rem;
@@ -49,11 +49,11 @@ body {
   font-family: var(--font-body);
   font-size: var(--t-md);
   line-height: 1.6;
-  font-weight: 350;
+  font-weight: 400;
   min-height: 100dvh;
 }
 
-h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.08; letter-spacing: 0.01em; margin: 0 0 0.5em; text-wrap: balance; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 0.5em; text-wrap: balance; }
 h1 { font-size: var(--t-3xl); }
 h2 { font-size: var(--t-2xl); }
 h3 { font-size: var(--t-lg); }
@@ -65,7 +65,8 @@ img { max-width: 100%; display: block; }
 :focus-visible { outline: 3px solid var(--sparkle); outline-offset: 3px; border-radius: 6px; }
 
 .wrap { width: min(100% - 2 * var(--gutter), var(--max)); margin-inline: auto; }
-.pixel { font-family: var(--font-pixel); letter-spacing: 0.02em; }
+/* números (datas, horas, contagens): bold e com largura fixa para não "pular" ao mudar */
+.tnum { font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
 .muted { color: var(--foam-dim); }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
@@ -83,7 +84,7 @@ img { max-width: 100%; display: block; }
 .chip[data-el] { background: color-mix(in srgb, var(--el) 18%, transparent); border-color: color-mix(in srgb, var(--el) 45%, transparent); }
 .chip .dot { width: 0.6em; height: 0.6em; border-radius: 50%; background: var(--el, var(--prismana)); }
 
-.status { font-family: var(--font-pixel); font-size: var(--t-sm); padding: 0.1em 0.6em; border-radius: 6px; white-space: nowrap; }
+.status { font-weight: 600; font-size: var(--t-sm); padding: 0.1em 0.6em; border-radius: 6px; white-space: nowrap; }
 .status[data-s='ativo'] { background: var(--breeze); color: var(--sky-deep); }
 .status[data-s='em-breve'] { background: var(--prismana); color: var(--sky-deep); }
 .status[data-s='encerrado'] { background: rgb(243 238 255 / 0.1); color: var(--foam-dim); }
@@ -91,7 +92,7 @@ img { max-width: 100%; display: block; }
 /* botão principal: pílula com sombra "de brinquedo", afunda ao clicar */
 .btn {
   display: inline-flex; align-items: center; gap: 0.5em;
-  font-family: var(--font-display); font-size: var(--t-md); letter-spacing: 0.02em;
+  font-family: var(--font-display); font-weight: 700; font-size: var(--t-md); letter-spacing: 0;
   padding: 0.7em 1.3em; border-radius: 14px; border: 0; cursor: pointer; text-decoration: none;
   background: var(--sparkle); color: #3b2a00;
   box-shadow: 0 5px 0 #c99a2e;

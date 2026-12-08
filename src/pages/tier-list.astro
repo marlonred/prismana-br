@@ -25,7 +25,7 @@ const thumb = (e: (typeof tierEntries)[number]) => {
     <header class="intro">
       <h1>Tier list</h1>
       <p class="lede">Média de quatro tier lists públicas. Cada fonte usa uma escala própria; convertemos todas para a mesma nota e mostramos onde cada uma colocou o Aniimo. Passe o mouse ou toque para ver os votos.</p>
-      <p class="muted small">Revisada em <span class="pixel">{formatBrt(`${tierUpdated}T12:00:00-03:00`, false)}</span>. As fontes são de outubro e novembro de 2026; a Temporada 2 pode mudar o meta.</p>
+      <p class="muted small">Revisada em <span class="tnum">{formatBrt(`${tierUpdated}T12:00:00-03:00`, false)}</span>. As fontes são de outubro e novembro de 2026; a Temporada 2 pode mudar o meta.</p>
     </header>
 
     <div class="roles" role="group" aria-label="Filtrar por função">
@@ -96,7 +96,7 @@ const thumb = (e: (typeof tierEntries)[number]) => {
   .board { display: grid; gap: 0.7rem; }
   .row { display: grid; grid-template-columns: 7.5rem 1fr; border-radius: 18px; overflow: hidden; background: rgb(38 43 99 / 0.5); border: 1px solid var(--line); }
   .letter { display: grid; align-content: center; justify-items: center; gap: 0.2rem; padding: 1rem 0.6rem; text-align: center; color: var(--sky-deep); }
-  .letter span { font-family: var(--font-display); font-size: 3rem; line-height: 1; }
+  .letter span { font-family: var(--font-display); font-weight: 700; font-size: 3rem; line-height: 1; }
   .letter small { font-size: 0.72rem; line-height: 1.25; font-weight: 500; }
   .row[data-t='S'] .letter { background: linear-gradient(160deg, #ffe39a, var(--sparkle)); }
   .row[data-t='A'] .letter { background: linear-gradient(160deg, #ffb0a6, var(--coral)); }

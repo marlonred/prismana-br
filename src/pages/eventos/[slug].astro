@@ -17,9 +17,9 @@ const s = statusOf(e, buildTime);
     <h1>{e.title}</h1>
 
     <div class="when panel">
-      <div><p class="k">Começa</p><p class="v pixel">{startLabel(e)}</p>{e.timeNote && e.start && <p class="muted small">{e.timeNote}</p>}</div>
-      <div><p class="k">Termina</p><p class="v pixel">{formatBrt(e.end)}</p></div>
-      {e.end && <div><p class="k">Falta</p><p class="v pixel" data-countdown={e.end}>…</p></div>}
+      <div><p class="k">Começa</p><p class="v tnum">{startLabel(e)}</p>{e.timeNote && e.start && <p class="muted small">{e.timeNote}</p>}</div>
+      <div><p class="k">Termina</p><p class="v tnum">{formatBrt(e.end)}</p></div>
+      {e.end && <div><p class="k">Falta</p><p class="v tnum" data-countdown={e.end}>…</p></div>}
     </div>
 
     <p class="lede">{e.summary}</p>
