@@ -1,29 +1,98 @@
 // Testes da lógica do site (Node 23+ roda .ts direto, removendo os tipos).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mergeAll, mergeCreature, missingFields, serial, elementPt } from '../src/lib/creatures.ts';
+import { applyManual, serial, elementPt, rolePt, stagePt, formPt, mainArt, prismanaArt, evolutionStages } from '../src/lib/creatures.ts';
 import { statusOf, sortForDisplay, timelineBars, formatBrt, periodLabel } from '../src/lib/events.ts';
+import { consensus, parseName, tierOf, isStale } from '../src/lib/tierlist.ts';
 
-const wiki = (o) => ({ slug: 'emberpup', nameEn: 'Emberpup', number: 1, element: 'Fire', role: null, stage: null, region: null, mobility: null, trait: null, skills: [], habitats: [], forms: [{ key: 'basic', label: 'Forma Básica', img: null }], wikiUrl: null, ...o });
+import { SERVERS, serverById, nextDailyReset, nextWeeklyReset, resetClockIn, resetIsPreviousDay, eventTimesFor, offsetLabel } from '../src/lib/servers.ts';
 
-test('dado de print vence o da wiki, sem apagar o que o print não trouxe', () => {
-  const c = mergeCreature(wiki(), { namePt: 'Brasim', role: 'DPS', element: null, forms: [{ key: 'basic', label: 'Forma Básica', img: 'img/a.webp' }] });
-  assert.equal(c.namePt, 'Brasim');
-  assert.equal(c.role, 'DPS');
-  assert.equal(c.element, 'Fire');
-  assert.equal(c.forms[0].img, 'img/a.webp');
+const BRT = -3;
+
+test('reset diário de cada servidor visto de Brasília', () => {
+  assert.equal(resetClockIn(serverById('na'), BRT), '05:00');
+  assert.equal(resetClockIn(serverById('eu'), BRT), '01:00');
+  assert.equal(resetClockIn(serverById('asia'), BRT), '17:00');
+  assert.equal(resetIsPreviousDay(serverById('asia'), BRT), true);
+  assert.equal(resetIsPreviousDay(serverById('na'), BRT), false);
+  assert.equal(offsetLabel(-4), 'UTC−4');
+  assert.equal(SERVERS.length, 3);
 });
 
-test('criatura só do manual entra na lista, ordenada por número', () => {
-  const list = mergeAll([wiki()], { flameruff: { nameEn: 'Flameruff', number: 2 } });
-  assert.deepEqual(list.map((c) => c.slug), ['emberpup', 'flameruff']);
+test('próximo reset diário e semanal', () => {
+  const now = new Date('2026-12-08T15:00:00-03:00'); // terça
+  assert.equal(nextDailyReset(serverById('na'), now).toISOString(), '2026-12-09T08:00:00.000Z');
+  assert.equal(nextDailyReset(serverById('asia'), now).toISOString(), '2026-12-08T20:00:00.000Z');
+  assert.equal(nextWeeklyReset(serverById('eu'), now).toISOString(), '2026-12-14T04:00:00.000Z');
 });
 
-test('ficha lista o que falta e formata o número', () => {
-  assert.deepEqual(missingFields(wiki()), ['função', 'estágio', 'atributos', 'habilidades', 'arte']);
+test('evento usa horário específico do servidor quando existe', () => {
+  const ev = { start: 'a', end: 'b', servers: { asia: { end: 'c' } } };
+  assert.deepEqual(eventTimesFor(ev, 'asia'), { start: 'a', end: 'c' });
+  assert.deepEqual(eventTimesFor(ev, 'eu'), { start: 'a', end: 'b' });
+});
+
+const src = (id, scale, tiers) => ({ id, name: id, url: '', updated: '2026-11-01', method: '', scale, tiers });
+
+test('consenso faz a média das notas e separa a forma Prismana', () => {
+  const list = consensus([
+    src('a', { S: 100, B: 50 }, { S: ['Glacy', 'Turbo'], B: ['Glacy@prismana'] }),
+    src('b', { T0: 90, T2: 40 }, { T0: ['Glacy'], T2: ['Turbo'] }),
+  ]);
+  const glacy = list.find((e) => e.key === 'glacy');
+  assert.equal(glacy.score, 87); // (100 + 90 + 55*0.5) / 2.5
+  assert.equal(glacy.tier, 'S');
+  assert.equal(glacy.votes.length, 2);
+  const turbo = list.find((e) => e.key === 'turbo');
+  assert.equal(turbo.score, 67);
+  assert.equal(turbo.divergent, true);
+  assert.ok(list.some((e) => e.key === 'glacy@prismana' && e.prismana));
+  assert.equal(list[0].key, 'glacy');
+});
+
+test('uma fonte só não leva ao topo', () => {
+  const [e] = consensus([src('a', { SS: 92 }, { SS: ['Jabster'] })]);
+  assert.equal(e.tier, 'A');
+});
+
+test('rótulo sem nota na escala é erro, não chute', () => {
+  assert.throws(() => consensus([src('x', { S: 90 }, { A: ['Turbo'] })]));
+});
+
+test('nome, corte de tier e fonte velha', () => {
+  assert.deepEqual(parseName('Irisalis@prismana'), { name: 'Irisalis', prismana: true, key: 'irisalis@prismana' });
+  assert.equal(tierOf(82), 'S');
+  assert.equal(tierOf(81), 'A');
+  assert.equal(tierOf(10), 'C');
+  assert.equal(isStale('2026-10-01', new Date('2026-12-08')), true);
+  assert.equal(isStale('2026-11-23', new Date('2026-12-08')), false);
+});
+
+const creature = (o) => ({
+  slug: 'emberpup', name: 'Emberpup', namePt: 'Brasim', elements: ['fire'], roles: ['dps'], stage: 1,
+  forms: [{ key: 'basic', label: 'Basic Form', img: 'img/aniimo/emberpup/basic.webp' }, { key: 'prismana', label: 'Prismana Form', img: 'img/p.webp' }],
+  evolution: { name: 'Emberpup', slug: 'emberpup', stage: 1, head: null, children: [{ name: 'Flameruff', slug: 'flameruff', stage: 2, head: null, children: [{ name: 'Scorchhowl', slug: 'scorchhowl', stage: 3, head: null, children: [] }, { name: 'Inferlupa', slug: 'inferlupa', stage: 3, head: null, children: [] }] }] },
+  ...o,
+});
+
+test('dado conferido à mão vence o oficial sem apagar o resto', () => {
+  const c = applyManual(creature(), { sparkling: ['dazzling'], roles: [], note: null });
+  assert.deepEqual(c.sparkling, ['dazzling']);
+  assert.deepEqual(c.roles, ['dps']);
+  assert.equal(applyManual(creature(), undefined).name, 'Emberpup');
+});
+
+test('rótulos oficiais em PT, arte e evolução', () => {
+  assert.equal(elementPt('grass'), 'Grama');
+  assert.equal(rolePt('break'), 'Quebra');
+  assert.equal(stagePt(3), 'Nova');
+  assert.equal(formPt('highland', 'Highland Form'), 'Planalto');
+  assert.equal(formPt('mystery', 'Mystery Form'), 'Mystery');
   assert.equal(serial(7), '007');
-  assert.equal(serial(null), '???');
-  assert.equal(elementPt('Fire'), 'Fogo');
+  assert.equal(serial(null), '—');
+  assert.equal(mainArt(creature()), 'img/aniimo/emberpup/basic.webp');
+  assert.equal(prismanaArt(creature()), 'img/p.webp');
+  assert.deepEqual(evolutionStages(creature().evolution).map((s) => s.map((n) => n.slug)), [['emberpup'], ['flameruff'], ['scorchhowl', 'inferlupa']]);
 });
 
 const ev = (slug, start, end) => ({ slug, title: slug, kind: 'evento', start, end, summary: '', details: [], source: { name: '', url: '' } });

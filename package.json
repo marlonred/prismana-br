@@ -11,8 +11,8 @@
     "preview": "astro preview",
     "astro": "astro",
     "test": "node --test tests/*.test.mjs",
-    "collect:wiki": "node tools/collect-wiki.mjs",
-    "collect:steam": "node tools/collect-steam.mjs"
+    "collect:steam": "node tools/collect-steam.mjs",
+    "collect:official": "node tools/collect-official.mjs"
   },
   "dependencies": {
     "@fontsource-variable/lexend": "^5.3.1",

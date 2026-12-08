@@ -1,0 +1,129 @@
+{
+  "_sobre": "Times e dicas resumidos em PT-BR (texto nosso) a partir de guias públicos, com fonte e data. Nomes de Aniimo em inglês. '@prismana' = forma Prismana.",
+  "updated": "2026-12-08",
+  "sources": {
+    "critpick": { "name": "Crit Pick", "url": "https://critpick.me/blog/aniimo-best-teams/", "updated": "2026-11-12" },
+    "aniimolist": { "name": "Aniimo List", "url": "https://aniimolist.com/combat/aniimo-best-team", "updated": null },
+    "thegamer": { "name": "TheGamer", "url": "https://www.thegamer.com/aniimo-best-team-comps-guide/", "updated": "2026-09-26" }
+  },
+  "teams": [
+    {
+      "slug": "relampago-explosivo",
+      "name": "Relâmpago explosivo",
+      "level": "fim de jogo",
+      "element": "electric",
+      "members": [["Fulmintis", "dps"], ["Blazen", "break"], ["Luminelle", "support"], ["Dazmand", "support"]],
+      "why": "Blazen quebra a postura do inimigo e ainda reduz o custo de energia das habilidades; Luminelle e Dazmand somam bônus para o Fulmintis descarregar o dano dentro da janela de quebra.",
+      "source": "critpick"
+    },
+    {
+      "slug": "relampago-facil",
+      "name": "Relâmpago fácil de jogar",
+      "level": "avançado",
+      "element": "electric",
+      "members": [["Fenmane", "dps"], ["Blazen", "break"], ["Luminelle", "support"], ["Besauce", "regen"]],
+      "why": "Time de um elemento só, com dano, quebra, bônus e energia. Besauce mantém a energia do grupo, então dá para usar habilidades sem parar.",
+      "source": "critpick"
+    },
+    {
+      "slug": "grama-dano-alto",
+      "name": "Grama de dano alto",
+      "level": "avançado",
+      "element": "grass",
+      "members": [["Thornblade", "dps"], ["Pomawk", "break"], ["Melloblum", "support"], ["Somniwing", "regen"]],
+      "why": "Segure a habilidade do Somniwing para a hora da quebra: Pomawk quebra, Melloblum dá o bônus e o dano do Thornblade cai inteiro na janela.",
+      "source": "critpick"
+    },
+    {
+      "slug": "janela-de-quebra",
+      "name": "Janela de quebra",
+      "level": "intermediário",
+      "element": "mixed",
+      "members": [["Thornblade", "dps"], ["Blazen", "break"], ["Glacy", "heal"], ["Luminelle", "support"]],
+      "why": "Quebre o alvo para ele ficar parado durante os 15 segundos de Sword Dance do Thornblade. Pomawk ou Inferlupa servem como quebradores alternativos.",
+      "source": "aniimolist"
+    },
+    {
+      "slug": "agua-equilibrada",
+      "name": "Água equilibrada",
+      "level": "fim de jogo",
+      "element": "water",
+      "members": [["Sherro", "dps"], ["Panpanta", "break"], ["Piopiota", "support"], ["Glacy@prismana", "heal"]],
+      "why": "Todo o time cria ou aproveita poças de água, e o dano do Sherro depende delas. Panpanta ficou mais forte no update de 29/10.",
+      "source": "critpick"
+    },
+    {
+      "slug": "irisalis-com-quebra",
+      "name": "Irisalis com quebra",
+      "level": "evento",
+      "element": "grass",
+      "members": [["Irisalis", "dps"], ["Pomawk", "break"], ["Leafy", "regen"], ["Glacy", "heal"]],
+      "why": "Irisalis fica com o dano de Grama, Leafy repõe energia e cria grama no chão, e o time mantém quebra e cura em vez de abrir mão delas.",
+      "source": "aniimolist"
+    },
+    {
+      "slug": "clones-de-irisalis",
+      "name": "Clones de Irisalis",
+      "level": "evento",
+      "element": "grass",
+      "members": [["Irisalis", "dps"], ["Leafy", "regen"], ["Turbo", "support"], ["Somniwing", "regen"]],
+      "why": "Duas fontes de energia mantêm a rotação de clones da Irisalis girando; em troca, o time fica sem um quebrador dedicado.",
+      "source": "critpick"
+    },
+    {
+      "slug": "luz-equilibrada",
+      "name": "Luz equilibrada",
+      "level": "iniciante",
+      "element": "mixed",
+      "members": [["Lunara", "dps"], ["Rookey", "break"], ["Somniwing", "regen"], ["Glacy", "heal"]],
+      "why": "Um Aniimo para cada função. Lunara causa o dano e Rookey transforma a pressão de quebra em dano extra; nenhum dos quatro depende de elemento.",
+      "source": "thegamer"
+    },
+    {
+      "slug": "trevas-dano-alto",
+      "name": "Trevas de dano alto",
+      "level": "iniciante",
+      "element": "dark",
+      "members": [["Stellarys", "dps"], ["Fragrancier", "support"], ["Hexxin", "regen"], ["Rookey", "break"]],
+      "why": "Trio de Trevas fácil de montar no começo, com dano, suporte e energia; o guia deixa a quarta vaga para um quebrador de Trevas, como o Rookey.",
+      "source": "critpick"
+    },
+    {
+      "slug": "primeira-semana",
+      "name": "Primeira semana",
+      "level": "iniciante",
+      "element": "mixed",
+      "members": [["Lunara", "dps"], ["Tubster", "break"], ["Glacy", "heal"], ["Turbo", "support"]],
+      "why": "Quatro ataques básicos do Turbo preparam o Nimbi Burst; o escudo do Tubster aumenta a quebra e o bônus da Glacy reforça o dano.",
+      "source": "aniimolist"
+    },
+    {
+      "slug": "exploracao",
+      "name": "Para explorar o mapa",
+      "level": "qualquer",
+      "element": "mixed",
+      "members": [["Pawney", "dps"], ["Magmarex", "break"], ["Turbo", "support"], ["Erlath", "regen"]],
+      "why": "Escolhido pelas habilidades de deslocamento (gancho, corrida e andar nas nuvens), não pela força em combate.",
+      "source": "critpick"
+    }
+  ],
+  "tips": {
+    "Thornblade": [{ "text": "Use Thorny Blessing antes de o Pomawk terminar a barra de quebra, para o dano cair dentro da janela. O Sword Dance acumula com habilidades e gasta nos ataques básicos (180% de dano extra por 15 s).", "partners": ["Pomawk", "Melloblum", "Luminelle"], "source": "critpick" }],
+    "Sherro": [{ "text": "Mantenha uma poça de água ativa (Hydro Roll ou os suportes de Água): o traço Tidal Heart dá 25% de dano de Água em terreno com água.", "partners": ["Panpanta", "Piopiota", "Glacy@prismana"], "source": "critpick" }],
+    "Blazen": [{ "text": "O traço Power Sustain reduz o custo de energia das habilidades enquanto está ativo, então ele também ajuda na energia do time.", "partners": ["Fulmintis", "Luminelle"], "source": "critpick" }],
+    "Somniwing": [{ "text": "Guarde o Ethereal Light Wave para a janela de quebra, para a energia voltar na hora certa.", "partners": ["Pomawk", "Thornblade"], "source": "critpick" }],
+    "Leafy": [{ "text": "Vitality Blooms devolve energia aos aliados de Grama, e o traço cria grama no chão depois de três habilidades do time.", "partners": ["Irisalis", "Somniwing"], "source": "critpick" }],
+    "Irisalis": [{ "text": "Combine com duas fontes de energia e um suporte; Melloblum aumenta ainda mais o dano de Grama.", "partners": ["Leafy", "Somniwing", "Turbo"], "source": "critpick" }],
+    "Fragrancier": [{ "text": "Desde o update de 29/10, a marca Secret Fragrance afeta só os atributos que ela indica.", "partners": ["Stellarys", "Hexxin"], "source": "critpick" }],
+    "Panpanta": [{ "text": "O Splash Shield subiu de 8% para 11% no update de 29/10, o que fortaleceu os times de Água.", "partners": ["Sherro", "Piopiota"], "source": "critpick" }],
+    "Gachapus": [{ "text": "Bubble Barrage conta como dano de ataque básico: combine com bônus de ataque básico.", "partners": [], "source": "critpick" }],
+    "Tubster": [{ "text": "Gale Guard dá escudo, e enquanto o escudo existe a eficiência de quebra sobe 40%.", "partners": ["Tromber", "Melloblum", "Turbo"], "source": "aniimolist" }],
+    "Turbo": [{ "text": "Quatro ataques básicos preparam o Shrouded in Mist; depois o Nimbi Burst aumenta o dano e a quebra do time.", "partners": ["Tubster", "Glacy"], "source": "aniimolist" }],
+    "Glacy": [{ "text": "Healing Water cura o time em 8% do PV máximo da Glacy, e Glimmer Shot dá 15% de dano ao time por 20 s.", "partners": ["Lunara", "Sherro"], "source": "aniimolist" }],
+    "Lunara": [{ "text": "Lunar Power soma 30% de dano final quando ela não ataca com vantagem de elemento, então funciona em qualquer time.", "partners": ["Rookey"], "source": "aniimolist" }],
+    "Scorchhowl": [{ "text": "O traço Scorching Flames dá 25% de dano contra alvos com desvantagem de elemento; ele também quebra bem.", "partners": ["Sherro"], "source": "aniimolist" }],
+    "Pomawk": [{ "text": "A quebra depende do tempo dos golpes, e os acúmulos de Volume aumentam a chance de crítico.", "partners": ["Thornblade"], "source": "aniimolist" }],
+    "Luminelle": [{ "text": "Os bônus dela acumulam com o multiplicador do Sword Dance do Thornblade.", "partners": ["Thornblade", "Fulmintis"], "source": "aniimolist" }],
+    "Sugartini": [{ "text": "Cream Heal cura o grupo em 8% do PV máximo e ainda aumenta o dano de Gelo.", "partners": [], "source": "critpick" }]
+  }
+}

@@ -3,12 +3,15 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import EventTimeline from '../components/EventTimeline.astro';
 import CreatureCard from '../components/CreatureCard.astro';
-import { creatures, events, news, buildTime, dataUpdated } from '../lib/data';
+import ServerClock from '../components/ServerClock.astro';
+import { creatures, events, news, buildTime, dataUpdated, tierEntries } from '../lib/data';
 import { sortForDisplay, statusOf, formatBrt, periodLabel, STATUS_LABEL } from '../lib/events';
-import { GAME_TOTAL_ANIIMO, url } from '../config';
+import { url } from '../config';
 
 const featured = sortForDisplay(events, buildTime).filter((e) => statusOf(e, buildTime) !== 'encerrado');
-const dexPreview = creatures.filter((c) => c.number != null).slice(0, 6);
+// Prévia da Anidex: os Aniimo do topo da tier list (forma básica), com arte oficial.
+const topSlugs = tierEntries.filter((e) => !e.prismana && e.creature).slice(0, 6).map((e) => e.creature!.slug);
+const dexPreview = topSlugs.map((s) => creatures.find((c) => c.slug === s)!).filter(Boolean);
 const latestNews = news[0];
 ---
 <Base>
@@ -31,6 +34,8 @@ const latestNews = news[0];
         </article>
       ))}
     </div>
+
+    <ServerClock />
   </section>
 
   {latestNews && (
@@ -50,15 +55,15 @@ const latestNews = news[0];
 
   <section class="section wrap" aria-labelledby="dex">
     <div class="section-head">
-      <h2 id="dex">Anidex</h2>
-      <p class="muted"><span class="pixel">{creatures.length}/{GAME_TOTAL_ANIIMO}</span> catalogados até agora</p>
+      <h2 id="dex">Os mais fortes agora</h2>
+      <p class="muted">Topo da <a href={url('tier-list/')}>tier list de consenso</a></p>
     </div>
     <div class="dex-strip">
       {dexPreview.map((c) => <CreatureCard creature={c} />)}
     </div>
     <div class="dex-cta panel">
-      <p>Cada ficha é montada com prints do jogo, conferidos um a um. Se você tem um Aniimo que ainda não aparece aqui, o print do Registro Anii ajuda a completar.</p>
-      <a class="btn ghost" href={url('anidex/')}>Ver todos</a>
+      <p><strong>{creatures.length} Aniimo</strong> na Anidex, com as artes e os dados da Wiki oficial: formas, Prismana, atributos, habilidades e evolução.</p>
+      <a class="btn ghost" href={url('anidex/')}>Abrir a Anidex</a>
     </div>
   </section>
 </Base>

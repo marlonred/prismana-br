@@ -1,9 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
-import CreatureCard from '../../components/CreatureCard.astro';
-import PixelIcon from '../../components/PixelIcon.astro';
-import { creatures } from '../../lib/data';
-import { type Creature, displayName, serial, elementPt, rolePt, stagePt, missingFields, elementColor, ELEMENTS } from '../../lib/creatures';
+import TypeBadge from '../../components/TypeBadge.astro';
+import { creatures, tierEntries, tierSources, teamsWith, tips, buildSources, findCreature } from '../../lib/data';
+import { type Creature, type Ability, serial, elementColor, stagePt, formPt, evolutionStages, STAT_LABELS, rolePt, mainArt } from '../../lib/creatures';
 import { url } from '../../config';
 
 export function getStaticPaths() {
@@ -12,120 +11,272 @@ export function getStaticPaths() {
 
 interface Props { c: Creature; prev: Creature | null; next: Creature | null }
 const { c, prev, next } = Astro.props;
-const name = displayName(c);
-const missing = missingFields(c);
-const provisional = c.element ? ELEMENTS[c.element]?.provisional : false;
-const STAT_LABELS: [keyof NonNullable<Creature['stats']>, string][] = [['hp', 'PV'], ['atk', 'ATQ'], ['pdef', 'DEF-F'], ['mdef', 'DEF-M'], ['regen', 'REGEN'], ['brk', 'RUPTURA']];
-const STAT_MAX = 120;
-const facts: [string, string | null][] = [
-  ['Elemento', elementPt(c.element)],
-  ['Função', rolePt(c.role)],
-  ['Estágio', stagePt(c.stage)],
-  ['Região', c.region],
-  ['Mobilidade', c.mobility],
-  ['Traço inato', c.trait],
-];
-const description = `${name} (#${serial(c.number)}) em Aniimo: ${[elementPt(c.element), rolePt(c.role), stagePt(c.stage)].filter(Boolean).join(', ') || 'ficha em construção'}. Formas, habilidades e onde encontrar.`;
+const STAT_MAX = 130;
+const combat = c.skills.filter((s) => s.kind === 'combat');
+const innate = c.skills.filter((s) => s.kind === 'innate');
+const evo = evolutionStages(c.evolution);
+const tier = tierEntries.find((e) => e.key === c.slug);
+const tierPr = tierEntries.find((e) => e.key === `${c.slug}@prismana`);
+const sourceName = (id: string) => tierSources.find((s) => s.id === id)?.name ?? id;
+const myTeams = teamsWith(c.name);
+const myTips = tips[c.name] ?? [];
+const description = `${c.name} em Aniimo: ${c.elements.map((e) => e).join('/')} · ${c.roles.map(rolePt).join(', ')}. Atributos, habilidades, formas, evolução e onde encontrar.`;
+const skillTitle = (s: Ability) => s.name;
 ---
-<Base title={`${name}${c.namePt && c.namePt !== c.nameEn ? ` (${c.nameEn})` : ''}`} description={description}>
-  <article class="section wrap dex-page" style={`--el:${elementColor(c.element)}`}>
-    <nav class="crumbs" aria-label="Navegação"><a href={url('anidex/')}>Anidex</a> / <span class="pixel">#{serial(c.number)}</span></nav>
+<Base title={c.name} description={c.description ?? description} image={mainArt(c) ?? undefined}>
+  <article class="dex-page" style={`--el:${elementColor(c.elements[0])};--el2:${elementColor(c.elements[1] ?? c.elements[0])}`}>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="stage-col">
+          <div class="art-stage" data-forms>
+            {c.forms.map((f, i) => (
+              <figure class:list={['form', { prismana: f.key === 'prismana' }]} data-form-panel={f.key} hidden={i !== 0}>
+                {f.img && <img src={url(f.img)} alt={`${c.name}, forma ${formPt(f.key, f.label)}`} width="400" height="560" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} />}
+              </figure>
+            ))}
+          </div>
+          {c.forms.length > 1 && (
+            <div class="form-tabs" role="tablist" aria-label="Formas">
+              {c.forms.map((f, i) => (
+                <button type="button" role="tab" class:list={{ prismana: f.key === 'prismana' }} aria-selected={i === 0 ? 'true' : 'false'} data-form-tab={f.key}>
+                  {formPt(f.key, f.label)}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
 
-    <div class="layout">
-      <div class="card-col">
-        <CreatureCard creature={c} size="lg" link={false} />
-      </div>
+        <div class="info">
+          <nav class="crumbs" aria-label="Navegação"><a href={url('anidex/')}>Anidex</a> / {c.dex.regionName}</nav>
+          <p class="num pixel">Nº {serial(c.dex.no)}</p>
+          <h1>{c.name}</h1>
+          {c.namePt && <p class="pt-name">No jogo em português: <strong>{c.namePt}</strong></p>}
+          <div class="badges">
+            {c.elements.map((e) => <TypeBadge kind="element" value={e} size={26} label />)}
+            {c.roles.map((r) => <TypeBadge kind="role" value={r} size={26} label />)}
+            <span class="stage-chip">Estágio {stagePt(c.stage)}</span>
+          </div>
+          {c.forms.map((f, i) => <p class="desc" data-form-panel={f.key} hidden={i !== 0}>{f.description ?? c.description}</p>)}
 
-      <div class="info">
-        <p class="pixel num">#{serial(c.number)}</p>
-        <h1>{name}</h1>
-        {c.namePt && c.namePt !== c.nameEn && <p class="muted">Nome em inglês: {c.nameEn}</p>}
-
-        <dl class="facts">
-          {facts.map(([k, v]) => (
-            <div><dt>{k}</dt><dd>{k === 'Elemento' && c.element && <PixelIcon element={c.element} size={18} />}{v ?? <span class="unknown">a conferir</span>}</dd></div>
+          {c.forms.map((f, i) => f.stats && (
+            <div class="stats panel" data-form-panel={f.key} hidden={i !== 0}>
+              <div class="stats-head"><h2>Atributos</h2><span class="total pixel">{f.stats.total}</span></div>
+              <ul>
+                {STAT_LABELS.map(([k, label]) => (
+                  <li><span class="lbl">{label}</span><span class="bar"><span style={`width:${Math.min(100, (f.stats![k] / STAT_MAX) * 100)}%`}></span></span><span class="val pixel">{f.stats![k]}</span></li>
+                ))}
+              </ul>
+            </div>
           ))}
-        </dl>
-        {provisional && <p class="muted small">O nome em português deste elemento ainda não foi conferido num print do jogo.</p>}
 
-        <section aria-labelledby="stats">
-          <h2 id="stats">Atributos base</h2>
-          {c.stats ? (
-            <ul class="stats">
-              {STAT_LABELS.map(([k, label]) => (
-                <li><span class="pixel lbl">{label}</span><span class="bar"><span style={`width:${Math.min(100, (c.stats![k] / STAT_MAX) * 100)}%`}></span></span><span class="pixel val">{c.stats![k]}</span></li>
+          {c.weight && <p class="meta muted">Peso: {c.weight.min.toLocaleString('pt-BR')} a {c.weight.max.toLocaleString('pt-BR')} kg{c.genders.length > 0 && ` · ${c.genders.length > 1 ? 'macho e fêmea' : c.genders[0] === 'male' ? 'só macho' : 'só fêmea'}`}</p>}
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap body">
+      {(tier || tierPr || myTeams.length > 0 || myTips.length > 0) && (
+        <section class="meta-block" aria-labelledby="meta">
+          <h2 id="meta">No meta</h2>
+          <div class="meta-grid">
+            {[tier, tierPr].filter(Boolean).map((t) => (
+              <a class="tier-card panel" href={url('tier-list/')}>
+                <span class="tier-letter" data-t={t!.tier}>{t!.tier}</span>
+                <span>
+                  <strong>{t!.prismana ? 'Forma Prismana' : 'Tier de consenso'}</strong>
+                  <span class="muted small">{t!.votes.map((v) => `${sourceName(v.sourceId).split(' (')[0]}: ${v.label}`).join(' · ')}</span>
+                </span>
+              </a>
+            ))}
+            {myTips.map((tp) => (
+              <div class="tip panel">
+                <p>{tp.text}</p>
+                {tp.partners.length > 0 && <p class="muted small">Combina com: {tp.partners.map((p, i) => { const pc = findCreature(p); return <>{i > 0 && ', '}{pc ? <a href={url(`anidex/${pc.slug}/`)}>{pc.name}</a> : p}</>; })}</p>}
+                <p class="src small">Fonte: <a href={buildSources[tp.source].url}>{buildSources[tp.source].name}</a></p>
+              </div>
+            ))}
+          </div>
+          {myTeams.length > 0 && (
+            <p class="teams-line">Aparece nos times: {myTeams.map((t, i) => <>{i > 0 && ', '}<a href={url(`builds/#${t.slug}`)}>{t.name}</a></>)}</p>
+          )}
+        </section>
+      )}
+
+      {combat.length > 0 && (
+        <section aria-labelledby="hab">
+          <h2 id="hab">Habilidades</h2>
+          <ul class="skills">
+            {combat.map((s) => (
+              <li class="skill panel">
+                {s.icon && <img src={url(s.icon)} alt="" width="48" height="48" loading="lazy" />}
+                <div>
+                  <h3>{skillTitle(s)}{s.namePt && s.namePt !== s.name && <span class="muted small"> · {s.namePt}</span>}</h3>
+                  <p>{s.desc}</p>
+                  <p class="nums small">{s.power != null && <span>Poder <b class="pixel">{s.power}</b></span>}<span>Custo <b class="pixel">{s.cost ? `${s.cost} PE` : 'grátis'}</b></span></p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <div class="two">
+        {(c.traits.length > 0 || innate.length > 0) && (
+          <section aria-labelledby="traco">
+            <h2 id="traco">Traço e ataque básico</h2>
+            <ul class="skills compact">
+              {[...c.traits, ...innate].map((s) => (
+                <li class="skill panel">
+                  {s.icon && <img src={url(s.icon)} alt="" width="40" height="40" loading="lazy" />}
+                  <div><h3>{s.name}{s.namePt && s.namePt !== s.name && <span class="muted small"> · {s.namePt}</span>}</h3><p>{s.desc}</p></div>
+                </li>
               ))}
             </ul>
-          ) : <p class="muted">Ainda sem atributos conferidos. Eles aparecem aqui assim que alguém mandar o print da tela de atributos.</p>}
-        </section>
-
-        {c.forms.length > 0 && (
-          <section aria-labelledby="formas">
-            <h2 id="formas">Formas</h2>
-            <ul class="chips">{c.forms.map((f) => <li class:list={['chip', { prismana: f.key === 'prismana' }]}>{f.label}</li>)}</ul>
           </section>
         )}
-
-        {c.skills.length > 0 && (
-          <section aria-labelledby="hab">
-            <h2 id="hab">Habilidades de combate</h2>
-            <ul class="chips">{c.skills.map((s) => <li class="chip">{s}</li>)}</ul>
-            <p class="muted small">Nomes em inglês, como estão na wiki, até serem conferidos no jogo em português.</p>
+        {c.mobility.length > 0 && (
+          <section aria-labelledby="mob">
+            <h2 id="mob">Mobilidade</h2>
+            <ul class="skills compact">
+              {c.mobility.map((s) => (
+                <li class="skill panel">
+                  {s.icon && <img src={url(s.icon)} alt="" width="40" height="40" loading="lazy" />}
+                  <div><h3>{s.name}{s.namePt && s.namePt !== s.name && <span class="muted small"> · {s.namePt}</span>}</h3><p>{s.desc}</p></div>
+                </li>
+              ))}
+            </ul>
           </section>
         )}
-
-        {c.habitats.length > 0 && (
-          <section aria-labelledby="onde">
-            <h2 id="onde">Onde encontrar</h2>
-            <ul class="chips">{c.habitats.map((h) => <li class="chip">{h}</li>)}</ul>
-          </section>
-        )}
-
-        {missing.length > 0 && (
-          <div class="notice">
-            <p><strong>Ficha incompleta.</strong> Falta: {missing.join(', ')}. Um print do Registro Anii deste Aniimo resolve a maior parte.</p>
-          </div>
-        )}
-
-        <p class="sources muted small">
-          Fontes: {c.wikiUrl ? <a href={c.wikiUrl}>Aniimo Wiki (Fandom), CC BY-SA</a> : 'prints do jogo'}{c.verifiedAt && `; conferido no jogo em ${c.verifiedAt}`}.
-        </p>
       </div>
-    </div>
 
-    <nav class="pager" aria-label="Outros Aniimo">
-      {prev ? <a href={url(`anidex/${prev.slug}/`)}>Anterior: {displayName(prev)}</a> : <span></span>}
-      {next && <a href={url(`anidex/${next.slug}/`)}>Próximo: {displayName(next)}</a>}
-    </nav>
+      {evo.length > 1 && (
+        <section aria-labelledby="evo">
+          <h2 id="evo">Evolução</h2>
+          <ol class="evo">
+            {evo.map((stage, i) => (
+              <li class="evo-stage">
+                <span class="evo-label">{stagePt(i + 1)}</span>
+                <div class="evo-row">
+                  {stage.map((n) => {
+                    const target = findCreature(n.name);
+                    const inner = <>{n.head && <img src={url(n.head)} alt="" width="72" height="72" loading="lazy" />}<span>{n.name}</span></>;
+                    return target ? <a class:list={['evo-node', { current: n.slug === c.slug }]} href={url(`anidex/${target.slug}/`)}>{inner}</a> : <span class="evo-node">{inner}</span>;
+                  })}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+
+      {c.habitats.length > 0 && (
+        <section aria-labelledby="onde">
+          <h2 id="onde">Onde encontrar</h2>
+          <ul class="habitats">{c.habitats.map((h) => <li>{h}</li>)}</ul>
+        </section>
+      )}
+
+      <p class="source muted small">Dados, nomes e artes: <a href={c.wikiUrl}>página de {c.name} na Wiki oficial</a>. ©Pawprint Interactive Entertainment Pte. Ltd.</p>
+
+      <nav class="pager" aria-label="Outros Aniimo">
+        {prev ? <a href={url(`anidex/${prev.slug}/`)}>Anterior: {prev.name}</a> : <span></span>}
+        {next && <a href={url(`anidex/${next.slug}/`)}>Próximo: {next.name}</a>}
+      </nav>
+    </div>
   </article>
 </Base>
 
 <style>
-  .crumbs { font-size: var(--t-sm); color: var(--foam-dim); margin-bottom: 1.5rem; }
-  .layout { display: grid; grid-template-columns: minmax(260px, 360px) 1fr; gap: clamp(1.5rem, 5vw, 4rem); align-items: start; }
-  .card-col { position: sticky; top: calc(var(--nav-h) + 1.5rem); }
+  .hero {
+    padding-block: 2.5rem 3rem;
+    background:
+      radial-gradient(50% 70% at 25% 45%, color-mix(in srgb, var(--el) 40%, transparent), transparent 70%),
+      radial-gradient(40% 50% at 70% 80%, color-mix(in srgb, var(--el2) 22%, transparent), transparent 70%);
+  }
+  .hero-grid { display: grid; grid-template-columns: minmax(280px, 0.9fr) 1.1fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+  .art-stage { position: relative; aspect-ratio: 5 / 6; display: grid; place-items: end center; }
+  .art-stage::before { content: ''; position: absolute; inset: auto 12% 4% 12%; height: 14%; border-radius: 50%; background: radial-gradient(closest-side, rgb(0 0 0 / 0.45), transparent); }
+  .form { margin: 0; position: absolute; inset: 0; display: grid; place-items: end center; }
+  .form[hidden] { display: none; }
+  .form img { max-height: 100%; max-width: 100%; width: auto; height: auto; object-fit: contain; filter: drop-shadow(0 20px 30px rgb(0 0 0 / 0.4)); animation: rise 0.45s ease-out; }
+  .form.prismana img { filter: drop-shadow(0 0 30px rgb(255 211 110 / 0.45)) drop-shadow(0 20px 30px rgb(0 0 0 / 0.4)); }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px) scale(0.98); } }
+  .form-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: center; margin-top: 1rem; }
+  .form-tabs button { font: inherit; font-size: var(--t-sm); cursor: pointer; padding: 0.4rem 0.9rem; border-radius: 999px; color: var(--foam-dim); background: rgb(18 21 58 / 0.6); border: 1px solid var(--line); }
+  .form-tabs button[aria-selected='true'] { color: var(--sky-deep); background: var(--foam); border-color: var(--foam); }
+  .form-tabs button.prismana[aria-selected='true'] { background: linear-gradient(90deg, #ffd36e, #ffb3e6, #9ce8ff); border-color: transparent; }
+
+  .crumbs { font-size: var(--t-sm); color: var(--foam-dim); margin-bottom: 0.8rem; }
   .num { color: var(--foam-dim); margin: 0; }
-  h1 { margin-bottom: 0.3rem; }
-  h2 { font-size: var(--t-xl); margin-top: 2.2rem; }
-  .facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 0.8rem; margin: 1.5rem 0 0.5rem; }
-  .facts div { background: rgb(38 43 99 / 0.55); border-radius: 14px; padding: 0.75rem 0.95rem; }
-  dt { font-size: var(--t-xs); color: var(--foam-dim); }
-  dd { margin: 0.15rem 0 0; display: flex; align-items: center; gap: 0.4rem; font-weight: 500; }
-  .unknown { color: var(--foam-dim); font-weight: 350; font-style: italic; }
-  .small { font-size: var(--t-sm); }
-  .stats { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.55rem; max-width: 34rem; }
-  .stats li { display: grid; grid-template-columns: 5.5rem 1fr 3rem; align-items: center; gap: 0.8rem; }
+  h1 { margin: 0.1rem 0 0.2rem; }
+  .pt-name { color: var(--foam-dim); margin-bottom: 0.9rem; }
+  .pt-name strong { color: var(--foam); font-weight: 500; }
+  .badges { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1rem; }
+  .stage-chip { display: inline-flex; align-items: center; padding: 0.2rem 0.8rem; border-radius: 999px; border: 1px solid var(--line); font-size: var(--t-sm); }
+  .desc { color: var(--foam-dim); font-size: var(--t-lg); line-height: 1.5; }
+  .desc[hidden], .stats[hidden] { display: none; }
+  .stats { margin-top: 1.2rem; max-width: 34rem; }
+  .stats-head { display: flex; justify-content: space-between; align-items: baseline; }
+  .stats-head h2 { font-size: var(--t-lg); margin: 0 0 0.8rem; }
+  .total { color: var(--sparkle); font-size: 1.4rem; }
+  .stats ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+  .stats li { display: grid; grid-template-columns: 4.6rem 1fr 2.4rem; gap: 0.8rem; align-items: center; }
   .lbl { font-size: var(--t-sm); color: var(--foam-dim); }
-  .bar { height: 12px; background: rgb(243 238 255 / 0.08); border-radius: 3px; overflow: hidden; }
-  .bar span { display: block; height: 100%; background: repeating-linear-gradient(90deg, var(--el, var(--breeze)) 0 10px, transparent 10px 12px); background-color: transparent; }
-  .val { text-align: right; color: var(--sparkle); }
-  .chips { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.45rem; }
-  .chip.prismana { border-color: var(--prismana); color: var(--prismana); }
-  .notice { margin-top: 2rem; }
-  .sources { margin-top: 1.5rem; }
-  .pager { display: flex; justify-content: space-between; gap: 1rem; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
-  @media (max-width: 820px) {
-    .layout { grid-template-columns: 1fr; }
-    .card-col { position: static; max-width: 300px; margin-inline: auto; }
+  .bar { height: 10px; border-radius: 6px; background: rgb(243 238 255 / 0.08); overflow: hidden; }
+  .bar span { display: block; height: 100%; border-radius: 6px; background: linear-gradient(90deg, color-mix(in srgb, var(--el) 70%, white), var(--el)); }
+  .val { text-align: right; }
+  .meta { font-size: var(--t-sm); margin-top: 1rem; }
+
+  .body h2 { font-size: var(--t-xl); margin: 2.8rem 0 1rem; }
+  .meta-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 0.9rem; }
+  .tier-card { display: flex; gap: 1rem; align-items: center; color: var(--foam); text-decoration: none; }
+  .tier-card:hover { border-color: rgb(243 238 255 / 0.3); }
+  .tier-card strong { display: block; font-weight: 500; }
+  .tier-letter { flex: none; width: 3.2rem; height: 3.2rem; display: grid; place-items: center; border-radius: 14px; font-family: var(--font-display); font-size: 2rem; color: var(--sky-deep); }
+  .tier-letter[data-t='S'] { background: var(--sparkle); }
+  .tier-letter[data-t='A'] { background: var(--coral); }
+  .tier-letter[data-t='B'] { background: var(--prismana); }
+  .tier-letter[data-t='C'] { background: var(--breeze); }
+  .tip p { margin-bottom: 0.5rem; }
+  .src { margin: 0; color: var(--foam-dim); }
+  .teams-line { margin-top: 1rem; }
+  .small { font-size: var(--t-sm); }
+  .skills { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+  .skills.compact { grid-template-columns: 1fr; }
+  .skill { display: flex; gap: 1rem; align-items: flex-start; }
+  .skill img { flex: none; border-radius: 50%; background: color-mix(in srgb, var(--el) 30%, var(--sky-deep)); padding: 4px; }
+  .skill h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--t-md); margin: 0 0 0.3rem; }
+  .skill p { margin: 0 0 0.4rem; color: var(--foam-dim); font-size: var(--t-sm); }
+  .nums { display: flex; gap: 1rem; }
+  .nums b { color: var(--sparkle); font-weight: 400; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2rem; }
+  .evo { list-style: none; padding: 0; margin: 0; display: flex; align-items: stretch; gap: 1rem; flex-wrap: wrap; }
+  .evo-stage { display: grid; gap: 0.5rem; justify-items: center; }
+  .evo-stage + .evo-stage::before { content: ''; }
+  .evo-label { font-size: var(--t-xs); color: var(--foam-dim); }
+  .evo-row { display: flex; gap: 0.6rem; }
+  .evo-node { display: grid; justify-items: center; gap: 0.3rem; padding: 0.7rem 0.9rem; border-radius: 16px; background: rgb(38 43 99 / 0.6); border: 1px solid var(--line); color: var(--foam); text-decoration: none; font-size: var(--t-sm); }
+  .evo-node img { border-radius: 50%; background: rgb(243 238 255 / 0.06); }
+  .evo-node.current { border-color: var(--el); box-shadow: inset 0 0 0 1px var(--el); }
+  a.evo-node:hover { border-color: rgb(243 238 255 / 0.35); }
+  .habitats { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .habitats li { padding: 0.3rem 0.9rem; border-radius: 999px; background: rgb(243 238 255 / 0.07); border: 1px solid var(--line); font-size: var(--t-sm); }
+  .source { margin-top: 3rem; }
+  .pager { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+  @media (max-width: 860px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .art-stage { max-width: 360px; margin-inline: auto; width: 100%; }
+    .two { grid-template-columns: 1fr; }
   }
 </style>
+
+<script>
+  // Troca de forma: mostra a arte, a descrição e os atributos da forma escolhida.
+  document.querySelectorAll<HTMLButtonElement>('[data-form-tab]').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const key = tab.dataset.formTab;
+      document.querySelectorAll<HTMLElement>('[data-form-tab]').forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+      document.querySelectorAll<HTMLElement>('[data-form-panel]').forEach((p) => { p.hidden = p.dataset.formPanel !== key; });
+    });
+  });
+</script>

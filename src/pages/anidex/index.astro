@@ -1,110 +1,120 @@
 ---
 import Base from '../../layouts/Base.astro';
 import CreatureCard from '../../components/CreatureCard.astro';
-import PixelIcon from '../../components/PixelIcon.astro';
-import { creatures } from '../../lib/data';
-import { elementPt, rolePt } from '../../lib/creatures';
-import { GAME_TOTAL_ANIIMO } from '../../config';
+import TypeBadge from '../../components/TypeBadge.astro';
+import { creatures, regions } from '../../lib/data';
+import { ELEMENT_ORDER, ROLE_ORDER, STAGES } from '../../lib/creatures';
 
-const elements = [...new Set(creatures.map((c) => c.element).filter((e): e is string => !!e))].sort();
-const roles = [...new Set(creatures.map((c) => c.role).filter((r): r is string => !!r))].sort();
-const pct = Math.round((creatures.length / GAME_TOTAL_ANIIMO) * 100);
+const formCount = creatures.reduce((n, c) => n + c.forms.length, 0);
+const prismanaCount = creatures.filter((c) => c.hasPrismana).length;
+const regionList = Object.entries(regions)
+  .map(([id, name]) => ({ id, name, count: creatures.filter((c) => String(c.dex.region) === id).length }))
+  .filter((r) => r.count > 0);
+const stages = [...new Set(creatures.map((c) => c.stage))].sort();
 ---
-<Base title="Anidex" description={`Todos os Aniimo catalogados em português: elemento, função, formas e onde encontrar. ${creatures.length} de ${GAME_TOTAL_ANIIMO} fichas.`}>
+<Base title="Anidex" description={`Todos os ${creatures.length} Aniimo com arte oficial, formas, Prismana, atributos, habilidades e evolução, em português.`}>
   <section class="section wrap">
-    <div class="intro">
+    <header class="intro">
       <div>
         <h1>Anidex</h1>
-        <p class="lede">Cada Aniimo vira uma carta. Passe o mouse para inclinar; as cartas douradas e holográficas são as de variante Sparkling.</p>
+        <p class="lede">Todos os Aniimo com as artes e os dados da Wiki oficial. Passe o mouse para inclinar a carta; abra uma para ver formas, atributos, habilidades e evolução.</p>
       </div>
-      <div class="progress panel" aria-label={`${creatures.length} de ${GAME_TOTAL_ANIIMO} Aniimo catalogados`}>
-        <p class="pixel big">{creatures.length}<span>/{GAME_TOTAL_ANIIMO}</span></p>
-        <div class="meter"><span style={`width:${pct}%`}></span></div>
-        <p class="muted small">Fichas montadas com a Aniimo Wiki e prints do jogo. As incompletas mostram o que falta.</p>
-      </div>
-    </div>
+      <dl class="totals">
+        <div><dt>Espécies</dt><dd class="pixel">{creatures.length}</dd></div>
+        <div><dt>Formas</dt><dd class="pixel">{formCount}</dd></div>
+        <div><dt>Com Prismana</dt><dd class="pixel">{prismanaCount}</dd></div>
+      </dl>
+    </header>
 
-    <form class="filters" role="search" aria-label="Filtrar Aniimo">
+    <form class="filters panel" role="search" aria-label="Filtrar Aniimo">
       <label class="search">
         <span class="sr-only">Buscar por nome</span>
-        <input type="search" name="q" placeholder="Buscar por nome" autocomplete="off" />
+        <input type="search" name="q" placeholder="Buscar por nome (inglês ou português)" autocomplete="off" />
       </label>
-      <fieldset>
-        <legend class="sr-only">Elemento</legend>
+      <div class="frow"><span class="flabel">Região</span>
+        <button type="button" class="pill" data-filter="region" data-value="" aria-pressed="true">Todas</button>
+        {regionList.map((r) => <button type="button" class="pill" data-filter="region" data-value={r.id} aria-pressed="false">{r.name}</button>)}
+      </div>
+      <div class="frow"><span class="flabel">Elemento</span>
         <button type="button" class="pill" data-filter="element" data-value="" aria-pressed="true">Todos</button>
-        {elements.map((e) => (
-          <button type="button" class="pill" data-filter="element" data-value={e} aria-pressed="false">
-            <PixelIcon element={e} size={16} />{elementPt(e)}
-          </button>
-        ))}
-      </fieldset>
-      <fieldset>
-        <legend class="sr-only">Função</legend>
-        <button type="button" class="pill" data-filter="role" data-value="" aria-pressed="true">Qualquer função</button>
-        {roles.map((r) => <button type="button" class="pill" data-filter="role" data-value={r} aria-pressed="false">{rolePt(r)}</button>)}
-      </fieldset>
+        {ELEMENT_ORDER.map((e) => <button type="button" class="pill icon" data-filter="element" data-value={e} aria-pressed="false"><TypeBadge kind="element" value={e} size={22} label /></button>)}
+      </div>
+      <div class="frow"><span class="flabel">Função</span>
+        <button type="button" class="pill" data-filter="role" data-value="" aria-pressed="true">Todas</button>
+        {ROLE_ORDER.map((r) => <button type="button" class="pill icon" data-filter="role" data-value={r} aria-pressed="false"><TypeBadge kind="role" value={r} size={22} label /></button>)}
+      </div>
+      <div class="frow"><span class="flabel">Estágio</span>
+        <button type="button" class="pill" data-filter="stage" data-value="" aria-pressed="true">Todos</button>
+        {stages.map((s) => <button type="button" class="pill" data-filter="stage" data-value={String(s)} aria-pressed="false">{STAGES[s] ?? `Estágio ${s}`}</button>)}
+        <button type="button" class="pill gold" data-filter="prismana" data-value="1" aria-pressed="false">Só com Prismana</button>
+      </div>
     </form>
 
     <p class="count muted" aria-live="polite"><span data-count>{creatures.length}</span> Aniimo</p>
     <div class="grid" data-grid>
-      {creatures.map((c) => <CreatureCard creature={c} />)}
+      {creatures.map((c, i) => <CreatureCard creature={c} eager={i < 8} />)}
     </div>
-    <p class="empty panel" hidden data-empty>Nenhum Aniimo com esses filtros. Limpe a busca ou escolha outro elemento.</p>
+    <p class="empty panel" hidden data-empty>Nenhum Aniimo com esses filtros. Limpe a busca ou escolha outro filtro.</p>
+    <p class="credit muted">Artes, nomes e dados: <a href="https://wiki.aniimo.com/pt">Wiki oficial de Aniimo</a>. ©Pawprint Interactive Entertainment Pte. Ltd.</p>
   </section>
 </Base>
 
 <style>
-  .intro { display: grid; grid-template-columns: 1fr 340px; gap: 2rem; align-items: end; margin-bottom: 2.5rem; }
-  .lede { color: var(--foam-dim); font-size: var(--t-lg); }
-  .big { font-size: 3rem; line-height: 1; margin: 0 0 0.6rem; color: var(--sparkle); }
-  .big span { color: var(--foam-dim); font-size: 1.5rem; }
-  .meter { height: 10px; background: rgb(243 238 255 / 0.1); border-radius: 6px; overflow: hidden; margin-bottom: 0.8rem; }
-  .meter span { display: block; height: 100%; background: repeating-linear-gradient(90deg, var(--breeze) 0 8px, #5fc8aa 8px 10px); }
-  .small { font-size: var(--t-sm); margin: 0; }
+  .intro { display: flex; justify-content: space-between; align-items: end; gap: 2rem; flex-wrap: wrap; margin-bottom: 2rem; }
+  .lede { color: var(--foam-dim); font-size: var(--t-lg); margin: 0; }
+  .totals { display: flex; gap: 1.6rem; margin: 0; }
+  .totals dt { font-size: var(--t-xs); color: var(--foam-dim); }
+  .totals dd { margin: 0; font-size: 2.2rem; line-height: 1.1; color: var(--sparkle); }
 
-  .filters { display: grid; gap: 0.8rem; margin-bottom: 1.25rem; }
-  fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
-  .search input {
-    width: min(100%, 420px); font: inherit; color: var(--foam); background: var(--mist); border: 1px solid var(--line);
-    border-radius: 12px; padding: 0.7rem 1rem;
-  }
+  .filters { display: grid; gap: 0.7rem; margin-bottom: 1.2rem; }
+  .frow { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+  .flabel { width: 5.5rem; font-size: var(--t-sm); color: var(--foam-dim); }
+  .search input { width: min(100%, 460px); font: inherit; color: var(--foam); background: var(--sky-deep); border: 1px solid var(--line); border-radius: 12px; padding: 0.7rem 1rem; }
   .search input:focus { outline: 3px solid var(--breeze); outline-offset: 1px; }
-  .pill {
-    display: inline-flex; align-items: center; gap: 0.4rem; font: inherit; font-size: var(--t-sm); cursor: pointer;
-    color: var(--foam-dim); background: rgb(243 238 255 / 0.05); border: 1px solid var(--line); border-radius: 999px; padding: 0.35rem 0.85rem;
-  }
+  .pill { font: inherit; font-size: var(--t-sm); cursor: pointer; color: var(--foam-dim); background: rgb(243 238 255 / 0.05); border: 1px solid var(--line); border-radius: 999px; padding: 0.35rem 0.85rem; }
+  .pill.icon { padding: 0; border: 0; background: none; border-radius: 999px; }
+  .pill.icon :global(.pill) { transition: background 0.15s, color 0.15s; }
   .pill:hover { color: var(--foam); }
   .pill[aria-pressed='true'] { color: var(--sky-deep); background: var(--foam); border-color: var(--foam); }
+  .pill.icon[aria-pressed='true'] { background: none; }
+  .pill.icon[aria-pressed='true'] :global(.pill) { background: var(--foam); color: var(--sky-deep); border-color: var(--foam); }
+  .pill.gold[aria-pressed='true'] { background: var(--sparkle); border-color: var(--sparkle); color: #3b2a00; }
   .count { margin-bottom: 1rem; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 1.1rem; }
-  @media (max-width: 820px) { .intro { grid-template-columns: 1fr; } }
-  @media (max-width: 420px) { .grid { grid-template-columns: repeat(2, 1fr); gap: 0.7rem; } }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 1.1rem; }
+  .credit { font-size: var(--t-xs); margin-top: 2rem; }
+  @media (max-width: 560px) { .flabel { width: 100%; } .grid { grid-template-columns: repeat(2, 1fr); gap: 0.7rem; } }
 </style>
 
 <script>
-  // Filtros guardados na URL (?q=&element=&role=) para o link poder ser compartilhado.
-  type FilterKey = 'element' | 'role';
+  // Filtros guardados na URL (?q=&region=&element=&role=&stage=&prismana=) para o link ser compartilhável.
+  type Key = 'region' | 'element' | 'role' | 'stage' | 'prismana';
+  const KEYS: Key[] = ['region', 'element', 'role', 'stage', 'prismana'];
+  const fold = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   const form = document.querySelector<HTMLFormElement>('.filters');
   const cards = [...document.querySelectorAll<HTMLElement>('[data-grid] > [data-tilt]')];
   const countEl = document.querySelector('[data-count]');
   const emptyEl = document.querySelector<HTMLElement>('[data-empty]');
   const params = new URLSearchParams(location.search);
-  const state = { q: params.get('q') ?? '', element: params.get('element') ?? '', role: params.get('role') ?? '' };
+  const state: Record<'q' | Key, string> = { q: params.get('q') ?? '', region: '', element: '', role: '', stage: '', prismana: '' };
+  for (const k of KEYS) state[k] = params.get(k) ?? '';
+
+  const matches = (c: HTMLElement, q: string) =>
+    (!q || (c.dataset.name ?? '').includes(q))
+    && (!state.region || c.dataset.region === state.region)
+    && (!state.element || (c.dataset.elements ?? '').split(' ').includes(state.element))
+    && (!state.role || (c.dataset.roles ?? '').split(' ').includes(state.role))
+    && (!state.stage || c.dataset.stage === state.stage)
+    && (!state.prismana || c.dataset.prismana === '1');
 
   function apply() {
-    const q = state.q.trim().normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    const q = fold(state.q.trim());
     let shown = 0;
-    for (const c of cards) {
-      const ok = (!q || (c.dataset.name ?? '').includes(q))
-        && (!state.element || c.dataset.element === state.element)
-        && (!state.role || c.dataset.role === state.role);
-      c.hidden = !ok;
-      if (ok) shown++;
-    }
+    for (const c of cards) { const ok = matches(c, q); c.hidden = !ok; if (ok) shown++; }
     if (countEl) countEl.textContent = String(shown);
     if (emptyEl) emptyEl.hidden = shown > 0;
     document.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((b) => {
-      b.setAttribute('aria-pressed', String(state[b.dataset.filter as FilterKey] === b.dataset.value));
+      const k = b.dataset.filter as Key;
+      b.setAttribute('aria-pressed', String(state[k] === b.dataset.value));
     });
     const next = new URLSearchParams(Object.entries(state).filter(([, v]) => v));
     history.replaceState(null, '', next.size ? `?${next}` : location.pathname);
@@ -117,7 +127,10 @@ const pct = Math.round((creatures.length / GAME_TOTAL_ANIIMO) * 100);
     form.addEventListener('click', (e) => {
       const b = (e.target as Element).closest<HTMLButtonElement>('[data-filter]');
       if (!b) return;
-      state[b.dataset.filter as FilterKey] = b.dataset.value ?? '';
+      const k = b.dataset.filter as Key;
+      const v = b.dataset.value ?? '';
+      // "Só com Prismana" liga e desliga; os outros trocam de valor.
+      state[k] = k === 'prismana' && state[k] === v ? '' : v;
       apply();
     });
   }

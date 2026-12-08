@@ -1,0 +1,69 @@
+{
+  "_sobre": "Posições como cada fonte publicou (nomes em inglês; '@prismana' = forma Prismana). A nota de consenso é calculada em src/lib/tierlist.ts. Não colete do aniidex nem do aniimotools.",
+  "updated": "2026-12-08",
+  "sources": [
+    {
+      "id": "gamesgg",
+      "name": "GAMES.GG",
+      "url": "https://games.gg/aniimo/guides/aniimo-tier-list-best-creatures-ranked-for-every-role/",
+      "updated": "2026-11-23",
+      "method": "Valor de cada Aniimo na forma final, considerando papel, contribuição ao time, sobrevivência e versatilidade.",
+      "scale": { "S": 96, "A": 76, "B": 54, "C": 32, "D": 12 },
+      "tiers": {
+        "S": ["Irisalis", "Eklue", "Gracewing", "Coraliz", "Wavwal", "Besauce", "Somniwing"],
+        "A": ["Inferlupa", "Tromber", "Tubster", "Glacy", "Leafy", "Tuckin", "Geoclaw", "Melloblum", "Fulmintis", "Rookey", "Grizbo", "Luminelle", "Glameep", "Malevsera", "Lunara", "Fennelun", "Helion", "Soleon"],
+        "B": ["Scorchhowl", "Stellarys", "Cornet", "Irisal", "Turbo", "Dreaple", "Witchin", "Shrubclaw", "Thornblade", "Dazmand", "Pomawk", "Ignitis", "Glynsera", "Blazen", "Piopiota", "Panpanta", "Sherro", "Waleetle", "Pawney", "Helgon", "Infergon", "Magmarex", "Minespine", "Erlath", "Gachapus"],
+        "C": ["Flamerion", "Fragrancier", "Bouldus", "Fenmane", "Bailite", "Bubbeep"],
+        "D": ["Popapus"]
+      }
+    },
+    {
+      "id": "metabot",
+      "name": "MetaBot",
+      "url": "https://metabot.gg/en/aniimo/tier-list",
+      "updated": "2026-11-04",
+      "patch": "1.0",
+      "method": "Ranking por função calculado a partir dos arquivos do jogo, sem teste em partida.",
+      "scale": { "SS": 92, "AA": 72, "BB": 48, "CC": 24 },
+      "tiers": {
+        "SS": ["Pawney", "Hypnyto", "Waleetle", "Gachapus", "Thornblade", "Scorchhowl", "Pomawk", "Jabster", "Magmarex", "Squashel", "Minespine", "Rookey", "Tromber", "Luminelle", "Piopiota", "Turbo", "Gracewing", "Glameep", "Erlath", "Somniwing", "Leafy"],
+        "AA": ["Hoptail", "Ignitis", "Irisalis", "Whirlbite", "Sherro", "Cornet", "Infergon", "Glynsera", "Irisal", "Fulmintis", "Scrubbit", "Panpanta", "Inferlupa", "Geoclaw", "Helgon", "Ekrim", "Blazen", "Shrubclaw", "Buffby", "Dreaple", "Dazmand", "Crocobask", "Eklue", "Sugartini", "Fragrancier", "Glacy", "Hexxin", "Royalby", "Mesmerowl", "Pouchwisp"],
+        "BB": ["Grizbo", "Stellarys", "Fenmane", "Soleon", "Fennelun", "Lunara", "Helion", "Sheldon", "Budsquire", "Wisptis", "Flameruff", "Tubster", "Tuckin", "Jaguaraun", "Jeburst", "Popota", "Pomegg", "Susuta", "Lavazar", "Geodeback", "Helmwhelp", "Squarrel", "Dewple", "Bailite", "Bouldus", "Melloblum", "Sparkelf", "Veilfloat", "Nimbi", "Bubbeep", "Pranky", "Sugarslime", "Flamerion", "Besauce", "Coraliz", "Fahloo"],
+        "CC": ["Baleetle", "Saws", "Popapus", "Fenrier", "Shelly", "Iris", "Emberpup", "Celestis", "Bonesky", "Fentuft", "Cubbo", "Bolty", "Jawling", "Budclaw", "Prawnch", "Pebbling", "Hummin", "Lilipole", "Jeglid", "Puffby", "Helmut", "Dewy", "Chirpi", "Bulbly", "Salabask", "Cozite", "Dewlop", "Eko", "Flutternym", "Skippy", "Sugarfish", "Hypnowl", "Sparki", "Reefish", "Coinwisp"]
+      }
+    },
+    {
+      "id": "gamewith",
+      "name": "GameWith",
+      "url": "https://gamewith.ai/aniimo/en/articles/best-aniimo-tier-list",
+      "updated": "2026-10-30",
+      "method": "Contribuição total ao time, somando dano, suporte, cura e energia. Só lista os melhores (o tier mais baixo é A).",
+      "scale": { "SS": 100, "S+": 88, "S": 76, "A+": 64, "A": 54 },
+      "tiers": {
+        "SS": ["Glacy@prismana", "Turbo", "Thornblade", "Besauce", "Irisalis@prismana", "Fulmintis"],
+        "S+": ["Scorchhowl", "Inferlupa", "Tromber", "Cornet", "Tubster", "Dreaple", "Melloblum", "Pomawk", "Panpanta@prismana", "Infergon", "Magmarex", "Dazmand"],
+        "S": ["Stellarys", "Glacy", "Leafy", "Geoclaw", "Gracewing", "Eklue", "Fragrancier", "Ignitis@prismana", "Glynsera", "Sherro", "Fenmane", "Rookey", "Helgon", "Luminelle@prismana", "Erlath"],
+        "A+": ["Somniwing@prismana", "Ignitis", "Blazen", "Piopiota", "Bouldus", "Bailite"],
+        "A": ["Irisal", "Hexxin", "Shrubclaw", "Flamerion", "Panpanta", "Waleetle", "Pawney", "Grizbo", "Luminelle"]
+      }
+    },
+    {
+      "id": "aniimoguide",
+      "name": "aniimoguide.com (PK Doomy, Glowbugs TV, Lex, AniimoSync)",
+      "url": "https://aniimoguide.com/tier-list",
+      "updated": "2026-10-29",
+      "patch": "1.1 parte 1",
+      "method": "Junta as tier lists de quatro criadores de conteúdo do YouTube, no modo PvE padrão.",
+      "scale": { "T0": 100, "T0.5": 88, "T1": 76, "T1.5": 66, "T2": 52, "T2.5": 38, "T3": 24 },
+      "tiers": {
+        "T0": ["Irisalis", "Fulmintis", "Helion", "Lunara", "Inferlupa", "Rookey", "Besauce", "Somniwing"],
+        "T0.5": ["Scorchhowl", "Thornblade", "Pawney", "Stellarys", "Minespine", "Tromber", "Dazmand", "Fragrancier", "Melloblum", "Hexxin", "Glacy", "Gracewing"],
+        "T1": ["Waleetle", "Cornet", "Fenmane", "Ignitis", "Infergon", "Geoclaw", "Tubster", "Blazen", "Helgon", "Piopiota", "Turbo", "Luminelle", "Bailite", "Eklue", "Erlath", "Leafy"],
+        "T1.5": ["Grizbo"],
+        "T2": ["Glynsera", "Sherro", "Irisal", "Sheldon", "Flameruff", "Fenrier", "Baleetle", "Cubbo", "Tuckin", "Panpanta", "Pomawk", "Magmarex", "Dreaple", "Bouldus", "Helmwhelp", "Geodeback", "Lavazar", "Veilfloat", "Popota", "Hummin", "Flamerion", "Fahloo"],
+        "T2.5": ["Celestis", "Fentuft", "Budsquire", "Wisptis", "Shrubclaw", "Pomegg", "Budclaw", "Chirpi", "Nimbi", "Bolty", "Cozite", "Dewy", "Pranky", "Flutternym", "Sparki"],
+        "T3": ["Iris", "Emberpup", "Shelly", "Bonesky", "Eko", "Pebbling", "Susuta", "Jawling", "Bulbly", "Helmut", "Skippy"]
+      }
+    }
+  ]
+}

@@ -6,8 +6,6 @@ export const SITE_TAGLINE = 'Guia brasileiro de Aniimo: eventos, Anidex, builds 
 // Aviso exigido pelas Aniimo Derivative Works Guidelines.
 export const OFFICIAL_NOTICE = '©Pawprint Interactive Entertainment Pte. Ltd.,fan-made, not official';
 
-// Total oficial de Aniimo no jogo, usado para mostrar o progresso da Anidex.
-export const GAME_TOTAL_ANIIMO = 126;
 
 // Horário de referência do site: Brasília. Servidor Americas = UTC-4 (1h antes de Brasília).
 export const TIME_ZONE = 'America/Sao_Paulo';

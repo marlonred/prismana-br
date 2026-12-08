@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import EventTimeline from '../../components/EventTimeline.astro';
+import ServerClock from '../../components/ServerClock.astro';
 import { events, buildTime, dataUpdated, season } from '../../lib/data';
 import { sortForDisplay, statusOf, formatBrt, STATUS_LABEL } from '../../lib/events';
 import { url } from '../../config';
@@ -10,9 +11,10 @@ const list = sortForDisplay(events, buildTime);
 <Base title="Eventos" description="Eventos de Aniimo com datas no horário de Brasília: o que está acontecendo, o que vem e o que acabou.">
   <section class="section wrap">
     <h1>Eventos</h1>
-    <p class="lede">Datas convertidas para o horário de Brasília a partir do servidor Americas. Fonte: anúncios oficiais. Última revisão em <span class="pixel">{formatBrt(`${dataUpdated}T12:00:00-03:00`, false)}</span>.</p>
+    <p class="lede">Datas no horário de Brasília. Nesta temporada, a virada e os fechamentos acontecem no mesmo instante nos três servidores; o que muda de um servidor para outro é o reset diário, mostrado abaixo. Fonte: anúncios oficiais. Última revisão em <span class="pixel">{formatBrt(`${dataUpdated}T12:00:00-03:00`, false)}</span>.</p>
 
     <EventTimeline events={events} now={buildTime} />
+    <ServerClock />
 
     <ol class="list">
       {list.map((e) => (

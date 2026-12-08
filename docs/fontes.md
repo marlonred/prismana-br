@@ -16,13 +16,17 @@ As [Aniimo Derivative Works Guidelines](https://www.aniimo.com/aniimo-derivative
 
 | Fonte | O que vem dela | Como |
 |---|---|---|
+| [Wiki oficial de Aniimo](https://wiki.aniimo.com/pt) (Pawprint) | Anidex inteira: artes, formas, Prismana, atributos, habilidades, traços, evolução, habitats, ícones de elemento e função | `npm run collect:official` (robots.txt da wiki libera; pausa de 0,4 s entre pedidos) |
 | Anúncios oficiais na Steam (appid 4126040) | eventos, datas, patch notes, respostas dos devs | `npm run collect:steam` (API pública de notícias) |
 | aniimo.com | anúncios e calendário oficial | leitura manual |
-| [Aniimo Wiki (Fandom)](https://aniimo.fandom.com) | número, elemento, função, estágio, formas, habilidades | `npm run collect:wiki` (API MediaWiki; licença CC BY-SA, com crédito) |
-| Prints do jogo enviados por você | nome em PT-BR, atributos, artes, Sparkling | registrados em `src/data/creatures.manual.json` |
-| Canais do YouTube indicados por você | tier list, builds, dicas | título, descrição e legenda, com crédito e data |
+| Tier lists públicas: GAMES.GG, MetaBot, GameWith, aniimoguide.com | posição de cada Aniimo, com data | lidas e registradas em `src/data/tierlist.json` |
+| Guias de times: Crit Pick, Aniimo List, TheGamer | times e dicas, resumidos com nossas palavras | `src/data/builds.json` |
+| Vídeos do YouTube | guias, tier list, builds, dicas | skill `guia-aniimo` (título, descrição, capítulos e legenda via yt-dlp), com crédito e data |
+| Prints do jogo enviados por você | Sparkling e o que a wiki não mostra | `src/data/creatures.manual.json` |
 
-Canais do YouTube acompanhados: *(a definir)*.
+Canais do YouTube acompanhados: PK Doomy, Glowbugs TV, Lex e AniimoSync (citados pela tier list do aniimoguide.com). Acrescente aqui os que você quiser priorizar.
+
+Fontes que bloquearam a leitura automática (403) e por isso não entram: ProGameGuides, Game8.
 
 ## Fontes que NÃO podem ser coletadas
 

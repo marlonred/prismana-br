@@ -10,7 +10,7 @@ if ($LASTEXITCODE -ne 0) { Write-Output 'ERRO: testes falharam; nada publicado.'
 npx astro build --silent
 if ($LASTEXITCODE -ne 0) { Write-Output 'ERRO: build falhou; nada publicado.'; exit 1 }
 
-git add src tools tests docs public package.json package-lock.json astro.config.mjs README.md CLAUDE.md .github
+git add src tools tests docs public package.json package-lock.json astro.config.mjs README.md CLAUDE.md .github .claude/skills .gitignore
 $changes = git diff --cached --name-only
 if (-not $changes) { Write-Output 'Nada mudou; nada a publicar.'; exit 0 }
 if (-not $Message) { $Message = 'Atualização diária ' + (Get-Date -Format 'yyyy-MM-dd') }

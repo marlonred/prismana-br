@@ -27,4 +27,5 @@ pnpm-debug.log*
 tools/cache/
 
 # config local do Claude Code
-.claude/
+.claude/*
+!.claude/skills/

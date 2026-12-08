@@ -1,0 +1,31 @@
+---
+// Selo de elemento ou função no estilo da wiki oficial: círculo na cor oficial com o glifo do jogo.
+// Com `label`, vira uma pílula com o nome ao lado (como os filtros da wiki).
+import { elementColor, elementPt, rolePt } from '../lib/creatures';
+import { url } from '../config';
+
+interface Props { kind: 'element' | 'role'; value: string; size?: number; label?: boolean }
+const { kind, value, size = 22, label = false } = Astro.props;
+const text = kind === 'element' ? elementPt(value) : rolePt(value);
+const bg = kind === 'element' ? elementColor(value) : '#3d3d50';
+const icon = url(`img/icons/${kind === 'element' ? 'el' : 'role'}-${value}.png`);
+---
+{label ? (
+  <span class="pill" style={`--bg:${bg};--s:${size}px`}>
+    <span class="dot"><img src={icon} alt="" width={size} height={size} /></span>{text}
+  </span>
+) : (
+  <span class="dot solo" style={`--bg:${bg};--s:${size}px`} title={text}>
+    <img src={icon} alt={text} width={size} height={size} />
+  </span>
+)}
+
+<style>
+  .dot { display: inline-grid; place-items: center; width: var(--s); height: var(--s); border-radius: 50%; background: var(--bg); flex: none; box-shadow: inset 0 -2px 0 rgb(0 0 0 / 0.18); }
+  .dot img { width: 72%; height: 72%; }
+  .solo { box-shadow: inset 0 -2px 0 rgb(0 0 0 / 0.18), 0 0 0 2px rgb(18 21 58 / 0.6); }
+  .pill {
+    display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.2rem 0.75rem 0.2rem 0.25rem;
+    border-radius: 999px; background: rgb(243 238 255 / 0.08); border: 1px solid var(--line); font-size: var(--t-sm); white-space: nowrap;
+  }
+</style>

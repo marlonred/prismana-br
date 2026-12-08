@@ -1,0 +1,57 @@
+---
+// Relógio dos três servidores visto do Brasil: hora atual de cada servidor, hora do reset diário
+// em Brasília e contagem até o próximo reset. A escolha do servidor fica salva no navegador
+// (localStorage "prismana-server") e marca o servidor nos outros pontos do site.
+import { SERVERS, offsetLabel, resetClockIn, resetIsPreviousDay } from '../lib/servers';
+
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+const BRT = -3;
+---
+<section class:list={['clock', { compact }]} aria-labelledby="clock-title" data-server-clock>
+  <div class="head">
+    <h2 id="clock-title">Horário dos servidores</h2>
+    <p class="muted">Tudo convertido para o horário de Brasília. Escolha o seu servidor para destacá-lo no site.</p>
+  </div>
+  <div class="grid" role="radiogroup" aria-label="Seu servidor">
+    {SERVERS.map((s) => (
+      <button type="button" class="srv" role="radio" aria-checked={s.id === 'na' ? 'true' : 'false'} data-server={s.id} data-offset={s.utcOffset}>
+        <span class="name">{s.name}</span>
+        <span class="tz">{s.game} · {offsetLabel(s.utcOffset)}</span>
+        <span class="now pixel" data-server-now>--:--</span>
+        <span class="row"><span class="k">Reset diário</span><span class="v">{resetClockIn(s, BRT)}{resetIsPreviousDay(s, BRT) && ' (véspera)'}</span></span>
+        <span class="row"><span class="k">Próximo em</span><span class="v pixel" data-reset-offset={s.utcOffset}>…</span></span>
+      </button>
+    ))}
+  </div>
+  <p class="foot muted">O reset diário é às 4h no horário de cada servidor (o semanal, na segunda). Os fusos são os dos anúncios oficiais; a contagem do jogo é a referência final.</p>
+</section>
+
+<style>
+  .clock { margin-block: 1rem 0; }
+  .head { margin-bottom: 1rem; }
+  .head h2 { font-size: var(--t-xl); margin-bottom: 0.3rem; }
+  .head p { margin: 0; font-size: var(--t-sm); }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; }
+  .srv {
+    font: inherit; color: var(--foam); text-align: left; cursor: pointer;
+    display: grid; gap: 0.25rem; padding: 1rem 1.1rem; border-radius: 16px;
+    background: rgb(38 43 99 / 0.6); border: 1px solid var(--line); transition: border-color 0.15s, background 0.15s;
+  }
+  .srv:hover { border-color: rgb(243 238 255 / 0.3); }
+  .srv[aria-checked='true'] { border-color: var(--breeze); background: rgb(123 224 195 / 0.12); box-shadow: inset 0 0 0 1px var(--breeze); }
+  .name { font-family: var(--font-display); font-size: var(--t-lg); }
+  .tz { font-size: var(--t-xs); color: var(--foam-dim); }
+  .now { font-size: 1.7rem; color: var(--sparkle); margin: 0.2rem 0 0.3rem; font-variant-numeric: tabular-nums; }
+  .row { display: flex; justify-content: space-between; gap: 0.5rem; font-size: var(--t-sm); }
+  .k { color: var(--foam-dim); }
+  .v { font-variant-numeric: tabular-nums; }
+  .foot { font-size: var(--t-xs); margin: 0.8rem 0 0; }
+  .compact .head p, .compact .foot { display: none; }
+  @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } .now { font-size: 1.4rem; } }
+</style>
+
+<script>
+  import { startServerClock } from '../scripts/server-clock';
+  startServerClock();
+</script>
