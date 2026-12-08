@@ -35,6 +35,8 @@ O mesmo push também publica no Cloudflare Pages, depois de ligar o projeto uma 
 3. Em **Environment variables (Production)**: `SITE_URL` = `https://prismana-br.pages.dev` e `SITE_BASE` = `/`.
 4. **Save and Deploy**. A versão do Node vem de `.node-version`.
 
+O build grava `sitemap.xml` e `robots.txt` na raiz (`src/lib/sitemap.ts`, ligado em `astro.config.mjs`); envie `https://prismana-br.pages.dev/sitemap.xml` no Google Search Console.
+
 Sem as duas variáveis, o build sai com o base do GitHub Pages (`/prismana-br/`). Nos guias em Markdown, escreva links internos sem o base (`/anidex/leafy/`): `src/lib/base-links.ts` acrescenta o certo.
 
 ©Pawprint Interactive Entertainment Pte. Ltd.,fan-made, not official
