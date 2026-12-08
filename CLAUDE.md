@@ -9,6 +9,7 @@ Site de fã brasileiro de Aniimo em Astro (estático), publicado no Cloudflare P
 - **Nomes de Aniimo em inglês** (preferência do dono do site). Rótulos de interface em PT-BR iguais aos do jogo: elementos Fogo, Água, Grama, Rocha, Gelo, Elétrico, Vento, Trevas, Luz (chave `holy`; o dono pediu "Luz", não "Sagrado"); funções DPS, Quebra, Suporte, Cura, Regen; atributos PV, ATQ, QUEBRA, DEF F., DEF M., REGEN.
 - Textos do site são nossos, em PT-BR, sem copiar frases das fontes.
 - O rodapé mantém o aviso `©Pawprint Interactive Entertainment Pte. Ltd.,fan-made, not official`.
+- **Não apague `public/google0d5279f84f409e9c.html`**: é a verificação do site no Google Search Console (sem ele, o site perde a verificação).
 - Horários sempre em Brasília. Servidores: Américas UTC-4, Europa UTC+0, Ásia-Pacífico UTC+8 (`src/lib/servers.ts`). Horário não anunciado vai em `timeNote`; horário diferente por servidor vai em `servers: {na|eu|asia: {start, end}}` no evento.
 
 ## Dados
