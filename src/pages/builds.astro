@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../config';
+---
+<Base title="Builds" description="Builds de Aniimo em português: itens, habilidades e parceiros recomendados, com fonte e data.">
+  <section class="section wrap">
+    <h1>Builds</h1>
+    <p class="lede">Em preparação. Cada build vai mostrar de onde veio e quando foi confirmada pela última vez, porque o meta muda a cada atualização.</p>
+
+    <div class="mock panel" aria-hidden="true">
+      <div class="slot big"></div>
+      <div class="lines"><i></i><i></i><i class="short"></i></div>
+      <div class="items"><i></i><i></i><i></i></div>
+    </div>
+
+    <div class="rules">
+      <div class="panel">
+        <h2>Várias fontes</h2>
+        <p>As builds são cruzadas entre criadores de conteúdo e sites de referência. Quando duas fontes discordam, vale a mais recente.</p>
+      </div>
+      <div class="panel">
+        <h2>Com data</h2>
+        <p>Build sem confirmação recente ganha o aviso "pode estar desatualizada", em vez de sumir sem explicação.</p>
+      </div>
+      <div class="panel">
+        <h2>Ligadas à Anidex</h2>
+        <p>Da ficha de cada Aniimo na <a href={url('anidex/')}>Anidex</a> dá para abrir as builds dele.</p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .lede { color: var(--foam-dim); font-size: var(--t-lg); }
+  .mock { display: grid; grid-template-columns: 7rem 1fr auto; gap: 1.2rem; align-items: center; margin: 2rem 0; opacity: 0.5; }
+  .mock i, .slot { display: block; background: rgb(243 238 255 / 0.08); border-radius: 10px; }
+  .slot.big { width: 7rem; height: 7rem; border-radius: 16px; }
+  .lines { display: grid; gap: 0.6rem; }
+  .lines i { height: 0.9rem; }
+  .lines i.short { width: 55%; }
+  .items { display: flex; gap: 0.5rem; }
+  .items i { width: 3.2rem; height: 3.2rem; }
+  .rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+  .rules h2 { font-size: var(--t-lg); }
+  .rules p { margin: 0; color: var(--foam-dim); }
+  @media (max-width: 560px) { .mock { grid-template-columns: 1fr; } .items { display: none; } }
+</style>

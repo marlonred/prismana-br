@@ -1,0 +1,78 @@
+---
+// Linha do tempo dos eventos (janela de 4 semanas ao redor de hoje), no estilo de agenda de jogo.
+// Cada linha tem o rótulo (título + status) em cima e a barra de duração embaixo; o rótulo se
+// ancora no começo da barra, ou no fim dela quando a barra está no lado direito.
+import { type GameEvent, timelineBars, formatBrt, STATUS_LABEL, statusOf } from '../lib/events';
+import { url } from '../config';
+
+interface Props { events: GameEvent[]; now: Date }
+const { events, now } = Astro.props;
+const { bars, nowLeft, from, to } = timelineBars(events, now);
+const DAY = 86_400_000;
+const span = to.getTime() - from.getTime();
+const ticks = Array.from({ length: Math.floor(span / (7 * DAY)) + 1 }, (_, i) => {
+  const d = new Date(from.getTime() + i * 7 * DAY);
+  return { left: ((d.getTime() - from.getTime()) / span) * 100, label: formatBrt(d.toISOString(), false) };
+}).filter((t) => Math.abs(t.left - nowLeft) > 6); // não disputar espaço com o marcador "hoje"
+const bySlug = new Map(events.map((e) => [e.slug, e]));
+const RIGHT_ANCHOR_AT = 55;
+---
+<div class="tl panel">
+  <div class="track-area">
+    <div class="axis" aria-hidden="true">
+      {ticks.map((t) => <span style={`left:${t.left}%`}>{t.label}</span>)}
+    </div>
+    <ol class="rows">
+      {bars.map((b) => {
+        const ev = bySlug.get(b.slug)!;
+        const anchorRight = b.left + b.width / 2 > RIGHT_ANCHOR_AT;
+        const labelPos = anchorRight ? `right:${Math.max(0, 100 - b.left - b.width)}%` : `left:${b.left}%`;
+        return (
+          <li class="row" data-kind={b.kind} data-ev-start={ev.start ?? ''} data-ev-end={ev.end ?? ''} data-s={statusOf(ev, now)}>
+            <a href={url(`eventos/${b.slug}/`)}>
+              <span class:list={['label', { right: anchorRight }]} style={labelPos}>
+                <span class="status" data-status-label data-s={b.status}>{STATUS_LABEL[b.status]}</span>
+                <span class="title">{b.title}</span>
+              </span>
+              <span class="sr-only">, de {formatBrt(ev.start)} até {formatBrt(ev.end)}</span>
+              <span class="bar" style={`left:${b.left}%;width:${b.width}%`} aria-hidden="true"></span>
+            </a>
+          </li>
+        );
+      })}
+    </ol>
+    <div class="now" style={`left:${nowLeft}%`} aria-hidden="true"><span class="pixel">hoje</span></div>
+  </div>
+</div>
+
+<style>
+  .tl { overflow: hidden; }
+  .track-area { position: relative; padding-top: 1.8rem; }
+  .axis { position: absolute; inset: 0 0 auto; height: 1.2rem; border-bottom: 1px dashed var(--line); }
+  .axis span { position: absolute; transform: translateX(-50%); font-size: var(--t-xs); color: var(--foam-dim); white-space: nowrap; }
+  .axis span:first-child { transform: none; }
+  .rows { list-style: none; margin: 0; padding: 0.6rem 0 0; display: grid; gap: 0.9rem; }
+  .row a { position: relative; display: block; height: 3.4rem; color: var(--foam); text-decoration: none; }
+  .label { position: absolute; top: 0; display: flex; align-items: center; gap: 0.55rem; max-width: 100%; white-space: nowrap; }
+  .label.right { flex-direction: row-reverse; }
+  .title { font-size: var(--t-sm); overflow: hidden; text-overflow: ellipsis; }
+  .bar {
+    position: absolute; bottom: 0; height: 1.1rem; border-radius: 6px;
+    background: repeating-linear-gradient(90deg, rgb(123 224 195 / 0.75) 0 10px, rgb(123 224 195 / 0.55) 10px 12px);
+    box-shadow: 0 0 0 1px rgb(123 224 195 / 0.5);
+    transition: transform 0.15s;
+  }
+  .row[data-kind='temporada'] .bar { background: repeating-linear-gradient(90deg, rgb(180 156 255 / 0.8) 0 10px, rgb(180 156 255 / 0.55) 10px 12px); box-shadow: 0 0 0 1px rgb(180 156 255 / 0.6); }
+  .row[data-s='encerrado'] { opacity: 0.5; }
+  .row a:hover .bar { transform: scaleY(1.25); }
+  .row a:hover .title { color: var(--breeze); }
+  .now { position: absolute; top: 1.2rem; bottom: 0; width: 2px; background: var(--sparkle); box-shadow: 0 0 12px var(--sparkle); }
+  .now span { position: absolute; top: -1.35rem; left: 6px; color: var(--sparkle); font-size: var(--t-xs); }
+  @media (max-width: 640px) {
+    .label, .label.right { position: static; flex-direction: row; white-space: normal; }
+    .row a { height: auto; display: grid; gap: 0.4rem; }
+    .bar { position: relative; display: block; }
+    .axis span:not(:first-child):not(:last-child) { display: none; }
+    .axis span:last-child { transform: translateX(-100%); }
+  }
+</style>

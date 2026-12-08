@@ -1,0 +1,40 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { formatBrt } from '../../lib/events';
+import { url } from '../../config';
+
+export async function getStaticPaths() {
+  const guias = await getCollection('guias');
+  return guias.map((g) => ({ params: { slug: g.id }, props: { g } }));
+}
+const { g } = Astro.props;
+const { Content } = await render(g);
+---
+<Base title={g.data.title} description={g.data.description}>
+  <article class="section wrap guia">
+    <nav class="crumbs" aria-label="Navegação"><a href={url('guias/')}>Guias</a></nav>
+    <h1>{g.data.title}</h1>
+    <p class="muted">Revisado em <span class="pixel">{formatBrt(g.data.updated.toISOString(), false)}</span></p>
+    <div class="prose"><Content /></div>
+    {g.data.sources.length > 0 && (
+      <footer class="sources">
+        <p class="muted">Fontes:</p>
+        <ul>{g.data.sources.map((s) => <li><a href={s.url}>{s.name}</a></li>)}</ul>
+      </footer>
+    )}
+  </article>
+</Base>
+
+<style>
+  .guia { max-width: 760px; }
+  .crumbs { font-size: var(--t-sm); margin-bottom: 1rem; }
+  h1 { font-size: var(--t-2xl); }
+  .prose :global(h2) { font-size: var(--t-xl); margin-top: 2.2rem; color: var(--breeze); }
+  .prose :global(ul) { padding-left: 1.2rem; display: grid; gap: 0.6rem; }
+  .prose :global(li::marker) { color: var(--sparkle); }
+  .prose :global(strong) { color: var(--foam); font-weight: 600; }
+  .prose :global(p) { color: var(--foam-dim); }
+  .sources { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--line); font-size: var(--t-sm); }
+  .sources ul { padding-left: 1.2rem; }
+</style>

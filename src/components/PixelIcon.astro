@@ -1,0 +1,12 @@
+---
+import { PIXEL_ICONS, FALLBACK_ICON, pixelRects } from '../lib/pixel-icons';
+import { elementColor } from '../lib/creatures';
+
+interface Props { element: string | null; size?: number; label?: string }
+const { element, size = 24, label } = Astro.props;
+const rects = pixelRects((element && PIXEL_ICONS[element]) || FALLBACK_ICON);
+const color = elementColor(element);
+---
+<svg class="pixel-icon" viewBox="0 0 8 8" width={size} height={size} shape-rendering="crispEdges" role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'}>
+  {rects.map((r) => <rect x={r.x} y={r.y} width="1" height="1" fill={r.hi ? '#fff8e1' : color} />)}
+</svg>

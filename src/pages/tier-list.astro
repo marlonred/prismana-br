@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../config';
+
+// A tier list só é publicada com fontes nomeadas (criadores de conteúdo indicados pelo
+// responsável do site) e com data. Sem fontes, a página explica como ela vai funcionar.
+const tiers = ['S', 'A', 'B', 'C'] as const;
+---
+<Base title="Tier list" description="Tier list de Aniimo em português, montada a partir de criadores de conteúdo, com fonte e data de cada posição.">
+  <section class="section wrap">
+    <h1>Tier list</h1>
+    <p class="lede">Em preparação. Ela vai juntar as listas de criadores de conteúdo que acompanham o meta, com o nome de quem disse e a data de cada posição.</p>
+
+    <div class="board" aria-hidden="true">
+      {tiers.map((t) => (
+        <div class="row" data-t={t}>
+          <span class="tier">{t}</span>
+          <span class="slots">{Array.from({ length: 6 }, () => <i></i>)}</span>
+        </div>
+      ))}
+    </div>
+
+    <div class="how panel">
+      <h2>Como ela vai ser montada</h2>
+      <ol>
+        <li>Todo dia, os vídeos novos dos canais acompanhados são lidos (título, descrição e legenda).</li>
+        <li>Cada Aniimo recebe a posição que aparece na maioria das fontes recentes. Quando elas discordam, a página mostra as duas opiniões.</li>
+        <li>Posições sem confirmação nas últimas semanas ganham o aviso de que podem estar desatualizadas.</li>
+      </ol>
+      <p class="muted">Enquanto isso, a <a href={url('anidex/')}>Anidex</a> já mostra elemento e função de cada Aniimo catalogado.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .lede { color: var(--foam-dim); font-size: var(--t-lg); }
+  .board { display: grid; gap: 0.5rem; margin: 2rem 0; opacity: 0.55; }
+  .row { display: grid; grid-template-columns: 4rem 1fr; gap: 0.5rem; }
+  .tier { display: grid; place-items: center; font-family: var(--font-display); font-size: 1.8rem; border-radius: 12px; color: var(--sky-deep); min-height: 4rem; }
+  .row[data-t='S'] .tier { background: var(--sparkle); }
+  .row[data-t='A'] .tier { background: var(--coral); }
+  .row[data-t='B'] .tier { background: var(--prismana); }
+  .row[data-t='C'] .tier { background: var(--breeze); }
+  .slots { display: flex; gap: 0.5rem; padding: 0.5rem; background: rgb(38 43 99 / 0.5); border-radius: 12px; overflow: hidden; }
+  .slots i { flex: 0 0 3rem; height: 3rem; border-radius: 10px; border: 2px dashed var(--line); }
+  .how ol { padding-left: 1.3rem; display: grid; gap: 0.6rem; }
+  .how h2 { font-size: var(--t-xl); }
+</style>

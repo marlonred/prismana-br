@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../config';
+---
+<Base title="Página não encontrada">
+  <section class="section wrap lost">
+    <p class="pixel code">404</p>
+    <h1>Esse caminho não existe em Idília</h1>
+    <p class="muted">O endereço pode ter mudado. Volte para o início ou procure o Aniimo pela Anidex.</p>
+    <div class="actions">
+      <a class="btn" href={url()}>Ir para o início</a>
+      <a class="btn ghost" href={url('anidex/')}>Abrir a Anidex</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .lost { text-align: center; display: grid; justify-items: center; min-height: 60vh; align-content: center; }
+  .code { font-size: 4rem; color: var(--prismana); margin: 0; }
+  .actions { display: flex; gap: 0.8rem; flex-wrap: wrap; justify-content: center; }
+</style>

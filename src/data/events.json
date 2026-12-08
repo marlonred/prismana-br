@@ -1,0 +1,74 @@
+{
+  "updated": "2026-12-08",
+  "server": "Americas (UTC-4). O site mostra tudo no horário de Brasília.",
+  "season": {
+    "current": { "name": "Departure with the Wind", "namePt": "Partida com o Vento", "number": 1, "end": "2026-12-09T19:00:00-04:00" },
+    "next": { "name": "Echoes of the Singing Sea", "namePt": "Ecos do Mar Cantante", "namePtProvisional": true, "number": 2, "start": "2026-12-10T00:00:00-03:00", "timeNote": "após a manutenção de atualização" }
+  },
+  "items": [
+    {
+      "slug": "fim-da-temporada-1",
+      "title": "Fim da Temporada 1: Partida com o Vento",
+      "kind": "temporada",
+      "start": "2026-09-16T00:00:00-03:00",
+      "end": "2026-12-09T19:00:00-04:00",
+      "summary": "A primeira temporada fecha na noite de 9/12. Resgate recompensas e faça as trocas antes disso: muita coisa sai da loja e alguns Aniimo só voltam depois da Temporada 3.",
+      "details": [
+        "Conquistas da Temporada (Season Achievement): a página fecha no fim da temporada. Recompensas de objetivos concluídos e não resgatados chegam pelo correio no começo da Temporada 2.",
+        "Loja de Selos (Stamp Shop): fecha junto com a temporada. Selos Windchaser não usados viram Créditos na proporção 1 para 2.000, enviados pelo correio.",
+        "O acessório exclusivo Wisptis Scythe sai da Loja de Selos e só volta em etapas futuras.",
+        "Aniimo Prismana exclusivos da temporada e os do Companion Handbook não poderão ser obtidos na Temporada 2. Eles voltam em etapas depois da Temporada 3.",
+        "O ovo Prismana de Ekrim fica indisponível por um tempo depois do fim da temporada.",
+        "Companion Handbook: termine as missões e resgate o progresso até o fim da temporada. O que ficar sem resgatar chega pelo correio. Edições Advanced/Collector compradas e não ativadas continuam no inventário.",
+        "Terra Natal: o evento Magical Wonder Night acaba com a temporada. Wonder Sugar Crystals viram itens de troca para Mutated Crops; sementes e Weird Jelly Beans restantes viram Home Coin.",
+        "Pedidos de temporada não entregues na Terra Natal são removidos. Troque os móveis de temporada que quiser antes do fim."
+      ],
+      "source": { "name": "Anúncio oficial na Steam (03/12)", "url": "https://store.steampowered.com/news/app/4126040" }
+    },
+    {
+      "slug": "operation-egg-heist-fechamento-do-ranking",
+      "title": "Operation: Egg Heist fecha o ranking da Temporada 1",
+      "kind": "modo",
+      "start": null,
+      "end": "2026-12-09T18:30:00-04:00",
+      "summary": "O modo fecha 30 minutos antes do fim da temporada para calcular o ranking. Na Temporada 2 o rank reinicia, com ponto de partida definido pelo rank final da Temporada 1.",
+      "details": [
+        "Fechamento no servidor Americas: 9/12 às 18:30 (UTC-4), que são 19:30 em Brasília.",
+        "Quem terminar entre Rookie Egg Hunter e Pro Egg Snatcher começa a Temporada 2 em Rookie Egg Hunter III.",
+        "Quem terminar em Elite Egg Seeker ou Expert Egg Raider começa em Rising Egg Scout III."
+      ],
+      "source": { "name": "Anúncio oficial na Steam (03/12)", "url": "https://store.steampowered.com/news/app/4126040" }
+    },
+    {
+      "slug": "temporada-2-ecos-do-mar-cantante",
+      "title": "Temporada 2: Ecos do Mar Cantante",
+      "kind": "temporada",
+      "start": "2026-12-10T00:00:00-03:00",
+      "end": null,
+      "timeNote": "após a manutenção de atualização",
+      "summary": "A segunda temporada (Echoes of the Singing Sea) começa em 10/12 em todos os servidores, logo depois da manutenção. O nome em português é provisório até aparecer no jogo.",
+      "details": [
+        "Irisalis continua obtenível no novo evento Vow of Reunion, usando as Pétalas de Irisalis que você já tem.",
+        "Quem já abriu a Fenda e ainda não capturou Irisalis pode capturá-la durante o Vow of Reunion.",
+        "Quem tem a Aniipod Lendária de Irisalis ou a de Departure with the Wind sem usar continua podendo usá-la.",
+        "Estoques e limites de compra da Loja de Selos reiniciam com a atualização."
+      ],
+      "source": { "name": "Anúncio oficial na Steam (03/12)", "url": "https://store.steampowered.com/news/app/4126040" }
+    }
+  ],
+  "news": [
+    {
+      "date": "2026-12-04",
+      "title": "Respostas dos devs: captura com potencial garantido e reset mais barato",
+      "points": [
+        "Aniipod Ultra: o mínimo garantido nos dois atributos recomendados sobe de dois 6 para dois 7. Depois de um certo número de capturas e chocagens com ela, vem um Aniimo com Potencial Inato Perfeito garantido.",
+        "Cubo Cintilante: depois de um certo número de usos, garante um Aniimo com 9 nos dois atributos recomendados.",
+        "Prismana repetido vai render um item novo que melhora o Potencial Inato (nova tarefa no Registro Anii).",
+        "Versão 1.2: resetar um Aniimo passa a custar 200 mil Créditos (hoje são 500 mil) e haverá mais espaços para salvar equipes.",
+        "Aniimo Dash volta na versão 1.3, com recompensas por pontos em vez de só para o 1º lugar.",
+        "Jaguaraun vai ganhar a mobilidade Hustle no mundo aberto numa versão futura."
+      ],
+      "source": { "name": "Dev Feedback oficial (Steam, 04/12)", "url": "https://store.steampowered.com/news/app/4126040" }
+    }
+  ]
+}

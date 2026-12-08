@@ -1,0 +1,131 @@
+---
+import Base from '../../layouts/Base.astro';
+import CreatureCard from '../../components/CreatureCard.astro';
+import PixelIcon from '../../components/PixelIcon.astro';
+import { creatures } from '../../lib/data';
+import { type Creature, displayName, serial, elementPt, rolePt, stagePt, missingFields, elementColor, ELEMENTS } from '../../lib/creatures';
+import { url } from '../../config';
+
+export function getStaticPaths() {
+  return creatures.map((c, i) => ({ params: { slug: c.slug }, props: { c, prev: creatures[i - 1] ?? null, next: creatures[i + 1] ?? null } }));
+}
+
+interface Props { c: Creature; prev: Creature | null; next: Creature | null }
+const { c, prev, next } = Astro.props;
+const name = displayName(c);
+const missing = missingFields(c);
+const provisional = c.element ? ELEMENTS[c.element]?.provisional : false;
+const STAT_LABELS: [keyof NonNullable<Creature['stats']>, string][] = [['hp', 'PV'], ['atk', 'ATQ'], ['pdef', 'DEF-F'], ['mdef', 'DEF-M'], ['regen', 'REGEN'], ['brk', 'RUPTURA']];
+const STAT_MAX = 120;
+const facts: [string, string | null][] = [
+  ['Elemento', elementPt(c.element)],
+  ['Função', rolePt(c.role)],
+  ['Estágio', stagePt(c.stage)],
+  ['Região', c.region],
+  ['Mobilidade', c.mobility],
+  ['Traço inato', c.trait],
+];
+const description = `${name} (#${serial(c.number)}) em Aniimo: ${[elementPt(c.element), rolePt(c.role), stagePt(c.stage)].filter(Boolean).join(', ') || 'ficha em construção'}. Formas, habilidades e onde encontrar.`;
+---
+<Base title={`${name}${c.namePt && c.namePt !== c.nameEn ? ` (${c.nameEn})` : ''}`} description={description}>
+  <article class="section wrap dex-page" style={`--el:${elementColor(c.element)}`}>
+    <nav class="crumbs" aria-label="Navegação"><a href={url('anidex/')}>Anidex</a> / <span class="pixel">#{serial(c.number)}</span></nav>
+
+    <div class="layout">
+      <div class="card-col">
+        <CreatureCard creature={c} size="lg" link={false} />
+      </div>
+
+      <div class="info">
+        <p class="pixel num">#{serial(c.number)}</p>
+        <h1>{name}</h1>
+        {c.namePt && c.namePt !== c.nameEn && <p class="muted">Nome em inglês: {c.nameEn}</p>}
+
+        <dl class="facts">
+          {facts.map(([k, v]) => (
+            <div><dt>{k}</dt><dd>{k === 'Elemento' && c.element && <PixelIcon element={c.element} size={18} />}{v ?? <span class="unknown">a conferir</span>}</dd></div>
+          ))}
+        </dl>
+        {provisional && <p class="muted small">O nome em português deste elemento ainda não foi conferido num print do jogo.</p>}
+
+        <section aria-labelledby="stats">
+          <h2 id="stats">Atributos base</h2>
+          {c.stats ? (
+            <ul class="stats">
+              {STAT_LABELS.map(([k, label]) => (
+                <li><span class="pixel lbl">{label}</span><span class="bar"><span style={`width:${Math.min(100, (c.stats![k] / STAT_MAX) * 100)}%`}></span></span><span class="pixel val">{c.stats![k]}</span></li>
+              ))}
+            </ul>
+          ) : <p class="muted">Ainda sem atributos conferidos. Eles aparecem aqui assim que alguém mandar o print da tela de atributos.</p>}
+        </section>
+
+        {c.forms.length > 0 && (
+          <section aria-labelledby="formas">
+            <h2 id="formas">Formas</h2>
+            <ul class="chips">{c.forms.map((f) => <li class:list={['chip', { prismana: f.key === 'prismana' }]}>{f.label}</li>)}</ul>
+          </section>
+        )}
+
+        {c.skills.length > 0 && (
+          <section aria-labelledby="hab">
+            <h2 id="hab">Habilidades de combate</h2>
+            <ul class="chips">{c.skills.map((s) => <li class="chip">{s}</li>)}</ul>
+            <p class="muted small">Nomes em inglês, como estão na wiki, até serem conferidos no jogo em português.</p>
+          </section>
+        )}
+
+        {c.habitats.length > 0 && (
+          <section aria-labelledby="onde">
+            <h2 id="onde">Onde encontrar</h2>
+            <ul class="chips">{c.habitats.map((h) => <li class="chip">{h}</li>)}</ul>
+          </section>
+        )}
+
+        {missing.length > 0 && (
+          <div class="notice">
+            <p><strong>Ficha incompleta.</strong> Falta: {missing.join(', ')}. Um print do Registro Anii deste Aniimo resolve a maior parte.</p>
+          </div>
+        )}
+
+        <p class="sources muted small">
+          Fontes: {c.wikiUrl ? <a href={c.wikiUrl}>Aniimo Wiki (Fandom), CC BY-SA</a> : 'prints do jogo'}{c.verifiedAt && `; conferido no jogo em ${c.verifiedAt}`}.
+        </p>
+      </div>
+    </div>
+
+    <nav class="pager" aria-label="Outros Aniimo">
+      {prev ? <a href={url(`anidex/${prev.slug}/`)}>Anterior: {displayName(prev)}</a> : <span></span>}
+      {next && <a href={url(`anidex/${next.slug}/`)}>Próximo: {displayName(next)}</a>}
+    </nav>
+  </article>
+</Base>
+
+<style>
+  .crumbs { font-size: var(--t-sm); color: var(--foam-dim); margin-bottom: 1.5rem; }
+  .layout { display: grid; grid-template-columns: minmax(260px, 360px) 1fr; gap: clamp(1.5rem, 5vw, 4rem); align-items: start; }
+  .card-col { position: sticky; top: calc(var(--nav-h) + 1.5rem); }
+  .num { color: var(--foam-dim); margin: 0; }
+  h1 { margin-bottom: 0.3rem; }
+  h2 { font-size: var(--t-xl); margin-top: 2.2rem; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 0.8rem; margin: 1.5rem 0 0.5rem; }
+  .facts div { background: rgb(38 43 99 / 0.55); border-radius: 14px; padding: 0.75rem 0.95rem; }
+  dt { font-size: var(--t-xs); color: var(--foam-dim); }
+  dd { margin: 0.15rem 0 0; display: flex; align-items: center; gap: 0.4rem; font-weight: 500; }
+  .unknown { color: var(--foam-dim); font-weight: 350; font-style: italic; }
+  .small { font-size: var(--t-sm); }
+  .stats { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.55rem; max-width: 34rem; }
+  .stats li { display: grid; grid-template-columns: 5.5rem 1fr 3rem; align-items: center; gap: 0.8rem; }
+  .lbl { font-size: var(--t-sm); color: var(--foam-dim); }
+  .bar { height: 12px; background: rgb(243 238 255 / 0.08); border-radius: 3px; overflow: hidden; }
+  .bar span { display: block; height: 100%; background: repeating-linear-gradient(90deg, var(--el, var(--breeze)) 0 10px, transparent 10px 12px); background-color: transparent; }
+  .val { text-align: right; color: var(--sparkle); }
+  .chips { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .chip.prismana { border-color: var(--prismana); color: var(--prismana); }
+  .notice { margin-top: 2rem; }
+  .sources { margin-top: 1.5rem; }
+  .pager { display: flex; justify-content: space-between; gap: 1rem; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+  @media (max-width: 820px) {
+    .layout { grid-template-columns: 1fr; }
+    .card-col { position: static; max-width: 300px; margin-inline: auto; }
+  }
+</style>

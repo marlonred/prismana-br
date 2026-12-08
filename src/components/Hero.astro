@@ -1,0 +1,85 @@
+---
+// Hero da página inicial: a ilha 3D ocupa o fundo; o texto responde "o que está rolando".
+import events from '../data/events.json';
+import { formatBrt } from '../lib/events';
+import { url } from '../config';
+
+const { current, next } = events.season;
+---
+<section class="hero" aria-labelledby="hero-title">
+  <canvas class="scene" aria-hidden="true"></canvas>
+  <div class="wrap hero-in">
+    <div class="copy">
+      <p class="season pixel" data-ev-end={current.end}>
+        Temporada {current.number}: {current.namePt}
+      </p>
+      <h1 id="hero-title">Seu guia de Aniimo em português, atualizado todo dia</h1>
+      <p class="lede">Eventos, Anidex, builds e tier list reunidos de fontes oficiais e da comunidade, com a data de cada informação.</p>
+
+      <div class="clock panel" role="group" aria-label="Virada de temporada">
+        <div>
+          <p class="clock-label">A Temporada {current.number} termina em</p>
+          <p class="clock-time pixel" data-countdown={current.end}>{formatBrt(current.end)}</p>
+          <p class="clock-foot muted">{formatBrt(current.end)}, horário de Brasília</p>
+        </div>
+        <div>
+          <p class="clock-label">Temporada {next.number}: {next.namePt}</p>
+          <p class="clock-time pixel next">{formatBrt(next.start, false)}</p>
+          <p class="clock-foot muted">{next.timeNote}</p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <a class="btn" href={url('guias/checklist-virada-de-temporada/')}>O que fazer antes de virar</a>
+        <a class="btn ghost" href={url('anidex/')}>Abrir a Anidex</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero { position: relative; min-height: min(92vh, 860px); display: grid; align-items: center; overflow: hidden; isolation: isolate; }
+  .scene { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+  .hero::after { content: ''; position: absolute; inset: auto 0 0 0; height: 30%; z-index: -1; background: linear-gradient(transparent, var(--sky-deep)); pointer-events: none; }
+  .hero-in { padding-block: 4rem; }
+  .copy { max-width: 36rem; }
+  .season { display: inline-block; color: var(--sky-deep); background: var(--breeze); padding: 0.2rem 0.7rem; border-radius: 8px; margin-bottom: 1.2rem; }
+  h1 { text-shadow: 0 4px 30px rgb(18 21 58 / 0.6); }
+  .lede { font-size: var(--t-lg); color: var(--foam-dim); max-width: 32rem; }
+  .clock { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin: 1.8rem 0; }
+  .clock > div + div { border-left: 1px solid var(--line); padding-left: 1.25rem; }
+  .clock p { margin: 0; }
+  .clock-label { font-size: var(--t-sm); color: var(--foam-dim); }
+  .clock-time { font-size: 1.9rem; line-height: 1.2; color: var(--sparkle); margin: 0.2rem 0 !important; font-variant-numeric: tabular-nums; }
+  .clock-time.next { color: var(--prismana); }
+  .clock-foot { font-size: var(--t-xs); }
+  .actions { display: flex; gap: 0.9rem; flex-wrap: wrap; }
+
+  @media (max-width: 900px) {
+    .hero { min-height: auto; align-items: end; }
+    /* No celular a cena ocupa só o topo, e o texto vem logo abaixo dela. */
+    .scene { height: min(88vw, 480px); bottom: auto; mask-image: linear-gradient(#000 75%, transparent); }
+    .hero-in { padding-top: min(80vw, 440px); }
+    .copy { max-width: none; }
+  }
+  @media (max-width: 480px) {
+    .clock { grid-template-columns: 1fr; }
+    .clock > div + div { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 1rem; }
+    .clock-time { font-size: 1.6rem; }
+  }
+</style>
+
+<script>
+  import { startLiveStatus } from '../scripts/live-status';
+  startLiveStatus();
+
+  const canvas = document.querySelector<HTMLCanvasElement>('.hero .scene');
+  const hasWebGL = (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } })();
+  if (canvas && hasWebGL) {
+    // Three.js só é baixado quando o hero existe e o navegador suporta WebGL 2.
+    import('../scripts/island').then(({ mountIsland }) => mountIsland(canvas)).catch((err: unknown) => {
+      canvas.remove();
+      console.warn('Cena 3D indisponível:', err);
+    });
+  }
+</script>

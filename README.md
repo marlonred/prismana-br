@@ -1,0 +1,29 @@
+# Idília BR
+
+Site de fã brasileiro de **Aniimo**, sem fins comerciais: eventos com horário de Brasília, Anidex, builds, tier list e guias, atualizado todo dia.
+
+Nome de trabalho. As regras oficiais não permitem "Aniimo" no nome do site sem permissão escrita (ver `docs/fontes.md`).
+
+## Rodar
+
+```
+npm install
+npm run dev        # http://localhost:4321/aniimo-meta/
+npm test           # lógica (Node 23+)
+npm run build      # gera dist/
+```
+
+## Dados
+
+- `src/data/events.json`: eventos, temporada e notícias, escritos em PT-BR a partir dos anúncios oficiais (`npm run collect:steam` baixa o texto bruto para `tools/cache/`).
+- `src/data/wiki-creatures.json`: gerado por `npm run collect:wiki` a partir da Aniimo Wiki (Fandom, CC BY-SA).
+- `src/data/creatures.manual.json`: dados conferidos em prints do jogo; têm prioridade sobre a wiki.
+- `src/content/guias/*.md`: guias.
+
+Fontes permitidas e proibidas: `docs/fontes.md`. Design: `docs/superpowers/specs/2026-12-08-aniimo-meta-design.md`.
+
+## Publicar
+
+`tools/publish.ps1` roda os testes, gera o site, faz commit e push. O GitHub Actions publica no GitHub Pages.
+
+©Pawprint Interactive Entertainment Pte. Ltd.,fan-made, not official

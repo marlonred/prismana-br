@@ -1,0 +1,29 @@
+{
+  "name": "aniimo-meta",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "test": "node --test tests/*.test.mjs",
+    "collect:wiki": "node tools/collect-wiki.mjs",
+    "collect:steam": "node tools/collect-steam.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/lexend": "^5.3.1",
+    "@fontsource/lilita-one": "^5.3.1",
+    "@fontsource/pixelify-sans": "^5.3.1",
+    "astro": "^7.4.14",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.187.0",
+    "sharp": "^0.35.6"
+  },
+  "private": true
+}

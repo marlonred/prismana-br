@@ -1,0 +1,47 @@
+---
+import Base from '../../layouts/Base.astro';
+import EventTimeline from '../../components/EventTimeline.astro';
+import { events, buildTime, dataUpdated, season } from '../../lib/data';
+import { sortForDisplay, statusOf, formatBrt, STATUS_LABEL } from '../../lib/events';
+import { url } from '../../config';
+
+const list = sortForDisplay(events, buildTime);
+---
+<Base title="Eventos" description="Eventos de Aniimo com datas no horário de Brasília: o que está acontecendo, o que vem e o que acabou.">
+  <section class="section wrap">
+    <h1>Eventos</h1>
+    <p class="lede">Datas convertidas para o horário de Brasília a partir do servidor Americas. Fonte: anúncios oficiais. Última revisão em <span class="pixel">{formatBrt(`${dataUpdated}T12:00:00-03:00`, false)}</span>.</p>
+
+    <EventTimeline events={events} now={buildTime} />
+
+    <ol class="list">
+      {list.map((e) => (
+        <li class="item" data-ev-start={e.start ?? ''} data-ev-end={e.end ?? ''}>
+          <a href={url(`eventos/${e.slug}/`)} class="item-link">
+            <span class="status" data-status-label data-s={statusOf(e, buildTime)}>{STATUS_LABEL[statusOf(e, buildTime)]}</span>
+            <span class="t">{e.title}</span>
+            <span class="d pixel">{e.start ? formatBrt(e.start, false) : 'aberto'} a {e.end ? formatBrt(e.end, false) : 'a anunciar'}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+    <p class="muted small">A Temporada {season.next.number} ({season.next.name}) ainda não tem calendário completo publicado. Os eventos dela entram aqui assim que forem anunciados.</p>
+  </section>
+</Base>
+
+<style>
+  .lede { color: var(--foam-dim); }
+  .list { list-style: none; padding: 0; margin: 2rem 0 1rem; display: grid; gap: 0.5rem; }
+  .item-link { display: grid; grid-template-columns: 8.5rem 1fr auto; gap: 1rem; align-items: center; padding: 1rem 1.2rem; border-radius: 14px; background: rgb(38 43 99 / 0.55); color: var(--foam); text-decoration: none; border: 1px solid transparent; }
+  .item-link:hover { border-color: var(--line); background: var(--mist); }
+  .status { justify-self: start; }
+  .item[data-s='encerrado'] .t { color: var(--foam-dim); }
+  .d { color: var(--foam-dim); font-size: var(--t-sm); }
+  .small { font-size: var(--t-sm); }
+  @media (max-width: 640px) { .item-link { grid-template-columns: 1fr; gap: 0.35rem; } }
+</style>
+
+<script>
+  import { startLiveStatus } from '../../scripts/live-status';
+  startLiveStatus();
+</script>

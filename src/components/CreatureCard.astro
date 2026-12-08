@@ -1,0 +1,99 @@
+---
+// Carta colecionável da Anidex. Inclina em 3D com o mouse (src/scripts/tilt.ts) e ganha
+// brilho holográfico quando a criatura tem variante Sparkling registrada.
+import PixelIcon from './PixelIcon.astro';
+import { type Creature, displayName, serial, elementPt, rolePt, elementColor, completeness, foldText } from '../lib/creatures';
+import { url } from '../config';
+
+interface Props { creature: Creature; size?: 'md' | 'lg'; link?: boolean; holo?: boolean }
+const { creature: c, size = 'md', link = true, holo = false } = Astro.props;
+const art = c.forms.find((f) => f.img)?.img ?? null;
+const pct = Math.round(completeness(c) * 100);
+const Tag = link ? 'a' : 'div';
+---
+<Tag
+  class:list={['card', size, { holo: holo || c.sparkling }]}
+  href={link ? url(`anidex/${c.slug}/`) : undefined}
+  style={`--el:${elementColor(c.element)}`}
+  data-tilt
+  data-name={foldText(`${displayName(c)} ${c.nameEn}`)}
+  data-element={c.element ?? ''}
+  data-role={c.role ?? ''}
+>
+  <div class="card-in">
+    <div class="art">
+      {art
+        ? <img src={url(art)} alt={displayName(c)} loading="lazy" decoding="async" width="300" height="420" />
+        : <div class="glyph"><PixelIcon element={c.element} size={size === 'lg' ? 150 : 96} /></div>}
+    </div>
+    <div class="meta">
+      <span class="num pixel">#{serial(c.number)}</span>
+      <h3>{displayName(c)}</h3>
+      <div class="tags">
+        {c.element && <span class="chip" data-el><span class="dot"></span>{elementPt(c.element)}</span>}
+        {c.role && <span class="chip">{rolePt(c.role)}</span>}
+      </div>
+    </div>
+    <div class="ficha" title={`Ficha ${pct}% completa`}><span style={`width:${pct}%`}></span></div>
+    <i class="shine" aria-hidden="true"></i>
+  </div>
+</Tag>
+
+<style>
+  .card {
+    --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 50%;
+    display: block; color: inherit; text-decoration: none; perspective: 900px;
+  }
+  .card[hidden] { display: none; }
+  .card-in {
+    position: relative; aspect-ratio: 5 / 7; padding: 0.7rem; overflow: hidden;
+    /* cantos chanfrados, como as molduras de interface do jogo */
+    clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px);
+    background:
+      radial-gradient(90% 60% at 50% 32%, color-mix(in srgb, var(--el) 42%, transparent), transparent 70%),
+      linear-gradient(165deg, var(--mist-hi), var(--sky-deep));
+    transform: rotateX(var(--ry)) rotateY(var(--rx));
+    transform-style: preserve-3d;
+    transition: transform 0.25s ease-out;
+    display: grid; grid-template-rows: 1fr auto;
+  }
+  .card-in::before {
+    content: ''; position: absolute; inset: 5px; pointer-events: none;
+    clip-path: inherit; border: 2px solid color-mix(in srgb, var(--el) 55%, transparent);
+  }
+  .card:hover .card-in, .card:focus-visible .card-in { transition: transform 0.06s linear; }
+  .card:focus-visible { outline: none; }
+  .card:focus-visible .card-in { box-shadow: inset 0 0 0 3px var(--sparkle); }
+  .art { display: grid; place-items: center; min-height: 0; }
+  .art img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 12px 18px rgb(0 0 0 / 0.35)); transform: translateZ(30px); }
+  .glyph { filter: drop-shadow(0 0 22px color-mix(in srgb, var(--el) 60%, transparent)); opacity: 0.92; transform: translateZ(24px); }
+  .meta { position: relative; z-index: 1; }
+  .num { color: var(--foam-dim); font-size: var(--t-sm); }
+  h3 { margin: 0.1rem 0 0.45rem; font-size: 1.35rem; }
+  .lg h3 { font-size: var(--t-xl); }
+  .tags { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+  .tags .chip { font-size: var(--t-xs); }
+  .ficha { position: absolute; left: 14px; right: 14px; bottom: 9px; height: 3px; background: rgb(243 238 255 / 0.12); border-radius: 3px; overflow: hidden; }
+  .ficha span { display: block; height: 100%; background: var(--breeze); }
+  .shine { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.3s;
+    background: radial-gradient(40% 35% at var(--mx) var(--my), rgb(255 255 255 / 0.22), transparent 70%); }
+  .card:hover .shine { opacity: 1; }
+
+  /* Sparkling: moldura holográfica que muda com o ângulo */
+  .holo .card-in::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: color-dodge; opacity: 0.55;
+    background:
+      repeating-linear-gradient(115deg, #ff8acb 0%, #ffd36e 8%, #7be0c3 16%, #6ec3ff 24%, #b49cff 32%, #ff8acb 40%),
+      repeating-linear-gradient(25deg, rgb(255 255 255 / 0.15) 0 2px, transparent 2px 7px);
+    background-size: 300% 300%, 100% 100%;
+    background-position: var(--mx) var(--my), 0 0;
+  }
+  .holo .card-in::before { border-color: var(--sparkle); }
+
+  @media (prefers-reduced-motion: reduce) { .card-in { transform: none !important; } }
+</style>
+
+<script>
+  import { bindTilt } from '../scripts/tilt';
+  bindTilt();
+</script>

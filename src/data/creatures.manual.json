@@ -1,0 +1,4 @@
+{
+  "_sobre": "Dados conferidos em prints do jogo. Têm prioridade sobre wiki-creatures.json. Chave = slug (nome em inglês, minúsculo, com hífen).",
+  "creatures": {}
+}

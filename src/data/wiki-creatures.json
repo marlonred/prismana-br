@@ -1,0 +1,814 @@
+{
+  "generated": "2026-12-08T14:31:25.371Z",
+  "source": "aniimo.fandom.com (CC BY-SA)",
+  "creatures": [
+    {
+      "slug": "emberpup",
+      "nameEn": "Emberpup",
+      "number": 1,
+      "element": "Fire",
+      "role": "DPS",
+      "stage": "Lumin",
+      "region": "Breezy Plains",
+      "mobility": "Hustle",
+      "trait": "Scorching Flames",
+      "skills": [
+        "Fire Bolt",
+        "Fire Kick",
+        "Pebble Kick (Highland Form Exclusive)"
+      ],
+      "habitats": [
+        "Nimbus Fields",
+        "Mistwoods",
+        "The Argent Strait",
+        "Echoback Landing",
+        "Beast Fang Ridge"
+      ],
+      "forms": [
+        {
+          "key": "basic",
+          "label": "Forma Básica",
+          "img": null
+        },
+        {
+          "key": "highland",
+          "label": "Forma de Planalto",
+          "img": null
+        },
+        {
+          "key": "timberline",
+          "label": "Forma Arbórea",
+          "img": null
+        }
+      ],
+      "wikiUrl": "https://aniimo.fandom.com/wiki/Emberpup"
+    },
+    {
+      "slug": "flameruff",
+      "nameEn": "Flameruff",
+      "number": 2,
+      "element": "Fire",
+      "role": null,
+      "stage": null,
+      "region": null,
+      "mobility": null,
+      "trait": null,
+      "skills": [],
+      "habitats": [],
+      "forms": [
+        {
+          "key": "basic",
+          "label": "Forma Básica",
+          "img": null
+        },
+        {
+          "key": "highland",
+          "label": "Forma de Planalto",
+          "img": null
+        },
+        {
+          "key": "timberline",
+          "label": "Forma Arbórea",
+          "img": null
+        }
+      ],
+      "wikiUrl": "https://aniimo.fandom.com/wiki/Flameruff"
+    },
+    {
+      "slug": "scorchhowl",
+      "nameEn": "Scorchhowl",
+      "number": 3,
+      "element": "Fire",
+      "role": null,
+      "stage": null,
+      "region": null,
+      "mobility": null,
+      "trait": null,
+      "skills": [],
+      "habitats": [],
+      "forms": [
+        {
+          "key": "basic",
+          "label": "Forma Básica",
+          "img": null
+        },
+        {
+          "key": "highland",
+          "label": "Forma de Planalto",
+          "img": null
+        },
+        {
+          "key": "thunderstorm",
+          "label": "Forma de Tempestade",
+          "img": null
+        },
+        {
+          "key": "timberline",
+          "label": "Forma Arbórea",
+          "img": null
+        },
+        {
+          "key": "prismana",
+          "label": "Prismana",
+          "img": null
+        }
+      ],
+      "wikiUrl": "https://aniimo.fandom.com/wiki/Scorchhowl"
+    },
+    {
+      "slug": "celestis",
+      "nameEn": "Celestis",
+      "number": 4,
+      "element": "Dark",
+      "role": "DPS",
+      "stage": "Lumin",
+      "region": "Breezy Plains",
+      "mobility": null,
+      "trait": null,
+      "skills": [],
+      "habitats": [],
+      "forms": [
+        {
+          "key": "basic",
+          "label": "Forma Básica",
+          "img": null
+        }
+      ],
+      "wikiUrl": "https://aniimo.fandom.com/wiki/Celestis"
+    },
+    {
+      "slug": "stellarys",
+      "nameEn": "Stellarys",
+      "number": 5,
+      "element": "Dark",
+      "role": null,
+      "stage": null,
+      "region": null,
+      "mobility": null,
+      "trait": null,
+      "skills": [],
+      "habitats": [],
+      "forms": [
+        {
+          "key": "basic",
+          "label": "Forma Básica",
+          "img": null
+        },
+        {
+          "key": "rainfall",
+          "label": "Forma de Chuva",
+          "img": null
+        },
+        {
+          "key": "prismana",
+          "label": "Prismana",
+          "img": null
+        }
+      ],
+      "wikiUrl": "https://aniimo.fandom.com/wiki/Stellarys"
+    },
+    {
+      "slug": "budclaw",
+      "nameEn": "Budclaw",
+      "number": 6,
+      "element": "Earth",
+      "role": null,
+      "stage": null,
+      "region": null,
+      "mobility": null,
+      "trait": null,
+      "skills": [],
+      "habitats": [],
+      "forms": [],
+      "wikiUrl": "https://aniimo.fandom.com/wiki/Budclaw"
+    },
+    {
+      "slug": "skippy",
+      "nameEn": "Skippy",
+      "number": 9,
+      "element": "Water",
+      "role": null,
+      "stage": null,
+      "region": null,
+      "mobility": null,
+      "trait": null,
+      "skills": [],
+      "habitats": [],
+      "forms": [],
+      "wikiUrl": "https://aniimo.fandom.com/wiki/Skippy"
+    },
+    {
+      "slug": "iris",
+      "nameEn": "Iris",
+      "number": 11,
+      "element": "Grass",
+      "role": "DPS",
+      "stage": "Lumin",
+      "region": "Breezy Plains",
+      "mobility": null,
+      "trait": null,
+      "skills": [],
+      "habitats": [
+        "Sea of Flowers"
+      ],
+      "forms": [
+        {
+          "key": "basic",
+          "label": "Forma Básica",
+          "img": null
+        },
+        {
+          "key": "forest",
+          "label": "Forma de Floresta",
+          "img": null
+        },
+        {
+          "key": "grassland",
+          "label": "Forma de Campina",
+          "img": null
+        },
+        {
+          "key": "highland",
+          "label": "Forma de Planalto",
+          "img": null
+        },
+        {
+          "key": "plateau",
+          "label": "Forma de Platô",
+          "img": null
+        },
+        {
+          "key": "timberline",
+          "label": "Forma Arbórea",
+          "img": null
+        },
+        {
+          "key": "prismana",
+          "label": "Prismana",
+          "img": null
+        }
+      ],
+      "wikiUrl": "https://aniimo.fandom.com/wiki/Iris"
+    },
+    {
+      "slug": "tuckin",
+      "nameEn": "Tuckin",
+      "number": 22,
+      "element": "Grass",
+      "role": "BREAK",
+      "stage": "Nova",
+      "region": "Breezy Plains",
+      "mobility": null,
+      "trait": null,
+      "skills": [],
+      "habitats": [],
+      "forms": [
+        {
+          "key": "basic",
+          "label": "Forma Básica",
+          "img": null
+        },
+        {
+          "key": "mountain",
+          "label": "Forma de Montanha",
+          "img": null
+        }
+      ],
+      "wikiUrl": "https://aniimo.fandom.com/wiki/Tuckin"
+    },
+    {
+      "slug": "shelly",
+      "nameEn": "Shelly",
+      "number": 34,
+      "element": "Water",
+      "role": "DPS",
+      "stage": "Lumin",
+      "region": "Breezy Plains",
+      "mobility": null,
+      "trait": null,
+      "skills": [],
+      "habitats": [],
+      "forms": [
+        {
+          "key": "basic",
+          "label": "Forma Básica",
+          "img": null
+        }
+      ],
+      "wikiUrl": "https://aniimo.fandom.com/wiki/Shelly"
+    },
+    {
+      "slug": "sheldon",
+      "nameEn": "Sheldon",
+      "number": 35,
+      "element": "Water",
+      "role": "DPS",
+      "stage": "Lumin",
+      "region": "Breezy Plains",
+      "mobility": null,
+      "trait": null,
+      "skills": [],
+      "habitats": [],
+      "forms": [
+        {
+          "key": "basic",
+          "label": "Forma Básica",
+          "img": null
+        }
+      ],
+      "wikiUrl": "https://aniimo.fandom.com/wiki/Sheldon"
+    },
+    {
+      "slug": "sherro",
+      "nameEn": "Sherro",
+      "number": 36,
+      "element": "Water",
+      "role": null,
+      "stage": null,
+      "region": null,
+      "mobility": null,
+      "trait": null,
+      "skills": [],
+      "habitats": [],
+      "forms": [
+        {
+          "key": "basic",
+          "label": "Forma Básica",
+          "img": null
+        },
+        {
+          "key": "thunderstorm",
+          "label": "Forma de Tempestade",
+          "img": null
+        },
+        {
+          "key": "prismana",
+          "label": "Prismana",
+          "img": null
+        }
+      ],
+      "wikiUrl": "https://aniimo.fandom.com/wiki/Sherro"
+    },
+    {
+      "slug": "pebbling",
+      "nameEn": "Pebbling",
+      "number": 37,
+      "element": "Earth",
+      "role": null,
+      "stage": null,
+      "region": null,
+      "mobility": null,
+      "trait": null,
+      "skills": [],
+      "habitats": [],
+      "forms": [],
+      "wikiUrl": "https://aniimo.fandom.com/wiki/Pebbling"
+    },
+    {
+      "slug": "geodeback",
+      "nameEn": "Geodeback",
+      "number": 38,
+      "element": "Earth",
+      "role": null,
+      "stage": null,
+      "region": null,
+      "mobility": null,
+      "trait": null,
+      "skills": [],
+      "habitats": [],
+      "forms": [],
+      "wikiUrl": "https://aniimo.fandom.com/wiki/Geodeback"
+    },
+    {
+      "slug": "minespine",
+      "nameEn": "Minespine",
+      "number": 39,
+      "element": "Earth",
+      "role": null,
+      "stage": null,
+      "region": null,
+      "mobility": null,
+      "trait": null,
+      "skills": [],
+      "habitats": [],
+      "forms": [],
+      "wikiUrl": "https://aniimo.fandom.com/wiki/Minespine"
+    },
+    {
+      "slug": "nimbi",
+      "nameEn": "Nimbi",
+      "number": 50,
+      "element": "Wind",
+      "role": null,
+      "stage": null,
+      "region": null,
+      "mobility": null,
+      "trait": null,
+      "skills": [],
+      "habitats": [],
+      "forms": [],
+      "wikiUrl": "https://aniimo.fandom.com/wiki/Nimbi"
+    },
+    {
+      "slug": "besauce",
+      "nameEn": "Besauce",
+      "number": null,
+      "element": null,
+      "role": null,
+      "stage": null,
+      "region": null,
+      "mobility": null,
+      "trait": null,
+      "skills": [],
+      "habitats": [],
+      "forms": [
+        {
+          "key": "basic",
+          "label": "Forma Básica",
+          "img": null
+        }
+      ],
+      "wikiUrl": null
+    },
+    {
+      "slug": "chirpi",
+      "nameEn": "Chirpi",
+      "number": null,
+      "element": null,
+      "role": null,
+      "stage": null,
+      "region": null,
+      "mobility": null,
+      "trait": null,
+      "skills": [],
+      "habitats": [],
+      "forms": [
+        {
+          "key": "basic",
+          "label": "Forma Básica",
+          "img": null
+        },
+        {
+          "key": "beach",
+          "label": "Forma de Praia",
+          "img": null
+        },
+        {
+          "key": "highland",
+          "label": "Forma de Planalto",
+          "img": null
+        }
+      ],
+      "wikiUrl": null
+    },
+    {
+      "slug": "cornet",
+      "nameEn": "Cornet",
+      "number": null,
+      "element": null,
+      "role": null,
+      "stage": null,
+      "region": null,
+      "mobility": null,
+      "trait": null,
+      "skills": [],
+      "habitats": [],
+      "forms": [
+        {
+          "key": "basic",
+          "label": "Forma Básica",
+          "img": null
+        },
+        {
+          "key": "beach",
+          "label": "Forma de Praia",
+          "img": null
+        },
+        {
+          "key": "highland",
+          "label": "Forma de Planalto",
+          "img": null
+        },
+        {
+          "key": "prismana",
+          "label": "Prismana",
+          "img": null
+        }
+      ],
+      "wikiUrl": null
+    },
+    {
+      "slug": "helion",
+      "nameEn": "Helion",
+      "number": null,
+      "element": null,
+      "role": null,
+      "stage": null,
+      "region": null,
+      "mobility": null,
+      "trait": null,
+      "skills": [],
+      "habitats": [],
+      "forms": [
+        {
+          "key": "basic",
+          "label": "Forma Básica",
+          "img": null
+        }
+      ],
+      "wikiUrl": null
+    },
+    {
+      "slug": "helmut",
+      "nameEn": "Helmut",
+      "number": null,
+      "element": null,
+      "role": null,
+      "stage": null,
+      "region": null,
+      "mobility": null,
+      "trait": null,
+      "skills": [],
+      "habitats": [],
+      "forms": [],
+      "wikiUrl": "https://aniimo.fandom.com/wiki/Helmut"
+    },
+    {
+      "slug": "hexxin",
+      "nameEn": "Hexxin",
+      "number": null,
+      "element": "Grass",
+      "role": null,
+      "stage": null,
+      "region": null,
+      "mobility": null,
+      "trait": null,
+      "skills": [],
+      "habitats": [],
+      "forms": [],
+      "wikiUrl": "https://aniimo.fandom.com/wiki/Hexxin"
+    },
+    {
+      "slug": "hummin",
+      "nameEn": "Hummin",
+      "number": null,
+      "element": "Grass",
+      "role": "BREAK",
+      "stage": "Lumin",
+      "region": "Breezy Plains",
+      "mobility": null,
+      "trait": null,
+      "skills": [],
+      "habitats": [
+        "Nimbus Fields (Basic Form)",
+        "The Mistwoods (Basic Form)",
+        "The Argent Strait (Basic Form)",
+        "Forest of Falling Stars (Basic Form)",
+        "Blitzwood (Basic Form)",
+        "Sea of Flowers (Mountain Form)",
+        "Berylline Vale (Mountain Form)"
+      ],
+      "forms": [
+        {
+          "key": "basic",
+          "label": "Forma Básica",
+          "img": null
+        },
+        {
+          "key": "mountain",
+          "label": "Forma de Montanha",
+          "img": null
+        }
+      ],
+      "wikiUrl": "https://aniimo.fandom.com/wiki/Hummin"
+    },
+    {
+      "slug": "inferlupa",
+      "nameEn": "Inferlupa",
+      "number": null,
+      "element": null,
+      "role": null,
+      "stage": null,
+      "region": null,
+      "mobility": null,
+      "trait": null,
+      "skills": [],
+      "habitats": [],
+      "forms": [
+        {
+          "key": "basic",
+          "label": "Forma Básica",
+          "img": null
+        },
+        {
+          "key": "prismana",
+          "label": "Prismana",
+          "img": null
+        }
+      ],
+      "wikiUrl": null
+    },
+    {
+      "slug": "lunara",
+      "nameEn": "Lunara",
+      "number": null,
+      "element": null,
+      "role": null,
+      "stage": null,
+      "region": null,
+      "mobility": null,
+      "trait": null,
+      "skills": [],
+      "habitats": [],
+      "forms": [
+        {
+          "key": "basic",
+          "label": "Forma Básica",
+          "img": null
+        }
+      ],
+      "wikiUrl": null
+    },
+    {
+      "slug": "panpanta",
+      "nameEn": "Panpanta",
+      "number": null,
+      "element": null,
+      "role": null,
+      "stage": null,
+      "region": null,
+      "mobility": null,
+      "trait": null,
+      "skills": [],
+      "habitats": [],
+      "forms": [
+        {
+          "key": "basic",
+          "label": "Forma Básica",
+          "img": null
+        },
+        {
+          "key": "nighttime",
+          "label": "Forma Noturna",
+          "img": null
+        },
+        {
+          "key": "prismana",
+          "label": "Prismana",
+          "img": null
+        }
+      ],
+      "wikiUrl": null
+    },
+    {
+      "slug": "sparkelf",
+      "nameEn": "Sparkelf",
+      "number": null,
+      "element": null,
+      "role": null,
+      "stage": null,
+      "region": null,
+      "mobility": null,
+      "trait": null,
+      "skills": [],
+      "habitats": [],
+      "forms": [
+        {
+          "key": "basic",
+          "label": "Forma Básica",
+          "img": null
+        },
+        {
+          "key": "prismana",
+          "label": "Prismana",
+          "img": null
+        }
+      ],
+      "wikiUrl": null
+    },
+    {
+      "slug": "sugarslime",
+      "nameEn": "Sugarslime",
+      "number": null,
+      "element": null,
+      "role": null,
+      "stage": null,
+      "region": null,
+      "mobility": null,
+      "trait": null,
+      "skills": [],
+      "habitats": [],
+      "forms": [
+        {
+          "key": "basic",
+          "label": "Forma Básica",
+          "img": null
+        }
+      ],
+      "wikiUrl": null
+    },
+    {
+      "slug": "susuta",
+      "nameEn": "Susuta",
+      "number": null,
+      "element": null,
+      "role": null,
+      "stage": null,
+      "region": null,
+      "mobility": null,
+      "trait": null,
+      "skills": [],
+      "habitats": [],
+      "forms": [
+        {
+          "key": "basic",
+          "label": "Forma Básica",
+          "img": null
+        },
+        {
+          "key": "nighttime",
+          "label": "Forma Noturna",
+          "img": null
+        }
+      ],
+      "wikiUrl": null
+    },
+    {
+      "slug": "tromber",
+      "nameEn": "Tromber",
+      "number": null,
+      "element": null,
+      "role": null,
+      "stage": null,
+      "region": null,
+      "mobility": null,
+      "trait": null,
+      "skills": [],
+      "habitats": [],
+      "forms": [
+        {
+          "key": "basic",
+          "label": "Forma Básica",
+          "img": null
+        },
+        {
+          "key": "beach",
+          "label": "Forma de Praia",
+          "img": null
+        },
+        {
+          "key": "highland",
+          "label": "Forma de Planalto",
+          "img": null
+        }
+      ],
+      "wikiUrl": null
+    },
+    {
+      "slug": "tubster",
+      "nameEn": "Tubster",
+      "number": null,
+      "element": null,
+      "role": null,
+      "stage": null,
+      "region": null,
+      "mobility": null,
+      "trait": null,
+      "skills": [],
+      "habitats": [],
+      "forms": [
+        {
+          "key": "basic",
+          "label": "Forma Básica",
+          "img": null
+        },
+        {
+          "key": "beach",
+          "label": "Forma de Praia",
+          "img": null
+        },
+        {
+          "key": "highland",
+          "label": "Forma de Planalto",
+          "img": null
+        }
+      ],
+      "wikiUrl": null
+    },
+    {
+      "slug": "wisptis",
+      "nameEn": "Wisptis",
+      "number": null,
+      "element": null,
+      "role": null,
+      "stage": null,
+      "region": null,
+      "mobility": null,
+      "trait": null,
+      "skills": [],
+      "habitats": [],
+      "forms": [],
+      "wikiUrl": "https://aniimo.fandom.com/wiki/Wisptis"
+    }
+  ]
+}
