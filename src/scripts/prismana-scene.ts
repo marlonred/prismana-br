@@ -292,7 +292,7 @@ export function mountPrismanaScene(canvas: HTMLCanvasElement, list: ShowcaseAnii
   const envTarget = pmrem.fromScene(new RoomEnvironment(), 0.04);
   scene.environment = envTarget.texture;
   const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
-  const camBase = new THREE.Vector3(0, 4.6, small ? 14 : 11.5);
+  const camBase = new THREE.Vector3(0, 4.6, small ? 14 : 12.5);
   camera.position.copy(camBase);
   const key = new THREE.DirectionalLight(0xfff0d0, 1.6);
   key.position.set(4, 7, 6);
@@ -353,9 +353,10 @@ export function mountPrismanaScene(canvas: HTMLCanvasElement, list: ShowcaseAnii
     const halfWidth = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camBase.z * camera.aspect;
     const wide = w > 900;
     stage.position.x = wide ? halfWidth * 0.52 : 0;
-    stage.scale.setScalar(wide ? THREE.MathUtils.clamp(halfWidth / 7.5, 0.8, 1.1) : 1);
+    // A altura visível não muda com a largura da janela: a escala nunca passa de 1, senão a carta sai pelo topo.
+    stage.scale.setScalar(wide ? THREE.MathUtils.clamp(halfWidth / 7.5, 0.8, 1) : 1);
     (motes.material as THREE.ShaderMaterial).uniforms.uScale.value = renderer.getPixelRatio() * (h / 700);
-    view.lookY = wide ? 1.5 : 2.2;
+    view.lookY = wide ? 2 : 2.2;
     camera.updateProjectionMatrix();
   };
 
