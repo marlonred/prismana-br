@@ -1,4 +1,6 @@
-name: Publicar no GitHub Pages
+# O site mora no Cloudflare Pages (prismana-br.pages.dev, publicado pelo próprio Cloudflare a cada push).
+# Este workflow mantém o endereço antigo do GitHub Pages servindo só páginas que redirecionam para lá.
+name: Redirecionar GitHub Pages para o Cloudflare
 
 on:
   push:
@@ -26,9 +28,10 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+      - run: node tools/build-redirects.mjs dist dist-redirect https://prismana-br.pages.dev /prismana-br
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: dist
+          path: dist-redirect
 
   deploy:
     needs: build

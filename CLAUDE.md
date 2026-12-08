@@ -1,6 +1,6 @@
 # Prismana BR (repositório prismana-br; pasta local aniimo-meta)
 
-Site de fã brasileiro de Aniimo em Astro (estático), publicado no GitHub Pages, em português (raiz) e inglês (`/en/`). Responda ao usuário em português do Brasil.
+Site de fã brasileiro de Aniimo em Astro (estático), publicado no Cloudflare Pages (`prismana-br.pages.dev`), em português (raiz) e inglês (`/en/`). Responda ao usuário em português do Brasil.
 
 ## Regras que não se negociam
 
@@ -43,4 +43,4 @@ Site de fã brasileiro de Aniimo em Astro (estático), publicado no GitHub Pages
 - `src/lib/`: lógica pura (testada em `tests/`). `src/lib/data.ts` é o único ponto que lê os JSON.
 - `src/components/`: Hero (carta Prismana 3D, `src/scripts/prismana-scene.ts`), CreatureCard (carta com arte oficial, inclinação 3D e holográfico na forma Prismana), TypeBadge (ícones oficiais de elemento/função), ServerClock, EventTimeline.
 - `src/views/`: início, anidex, ficha, eventos, evento, tier-list, builds, guias, guia (servidas por `src/pages/` e `src/pages/en/`).
-- Base do site: `/prismana-br/` no GitHub Pages e `/` no Cloudflare Pages (`prismana-br.pages.dev`), escolhido pelas variáveis `SITE_URL` e `SITE_BASE` no build (`astro.config.mjs`). Links internos sempre com `url()` de `src/config.ts`; nos guias em Markdown, escreva `/anidex/x/` sem o base (o plugin `src/lib/base-links.ts` acrescenta).
+- Base do site: `/` no Cloudflare Pages (`prismana-br.pages.dev`, o site de verdade) e `/prismana-br/` no build padrão, que o GitHub Actions transforma em páginas que redirecionam o endereço antigo para o Cloudflare (`tools/build-redirects.mjs`). O base é escolhido pelas variáveis `SITE_URL` e `SITE_BASE` no build (`astro.config.mjs`). Links internos sempre com `url()` de `src/config.ts`; nos guias em Markdown, escreva `/anidex/x/` sem o base (o plugin `src/lib/base-links.ts` acrescenta).

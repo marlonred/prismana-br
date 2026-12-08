@@ -18,4 +18,4 @@ git commit -q -m $Message
 git push -q origin main
 if ($LASTEXITCODE -ne 0) { Write-Output 'ERRO: falha no git push (rode "gh auth login" se for autenticação).'; exit 1 }
 Write-Output ("Publicado: " + ($changes -join ', '))
-Write-Output 'O GitHub Pages atualiza em 1-2 minutos depois do push.'
+Write-Output 'O Cloudflare Pages (prismana-br.pages.dev) atualiza em 1-2 minutos depois do push.'

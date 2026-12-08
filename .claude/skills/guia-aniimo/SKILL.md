@@ -65,7 +65,7 @@ Tamanho: de 300 a 900 palavras. Sem emoji e sem "neste guia você vai aprender".
 
 1. `npm test` e `npm run build`: os dois precisam passar (o build valida o frontmatter).
 2. Releia procurando frase copiada, número sem fonte e nome de Aniimo que não existe em `src/data/creatures.json`.
-3. Publique: `powershell -ExecutionPolicy Bypass -File tools\publish.ps1 -Message "guia: <título>"`. O GitHub Pages atualiza em 1 a 2 minutos.
+3. Publique: `powershell -ExecutionPolicy Bypass -File tools\publish.ps1 -Message "guia: <título>"`. O site (prismana-br.pages.dev) atualiza em 1 a 2 minutos.
 
 ## Relatório
 

@@ -24,7 +24,7 @@ Fontes permitidas e proibidas: `docs/fontes.md`. Design: `docs/superpowers/specs
 
 ## Publicar
 
-`tools/publish.ps1` roda os testes, gera o site, faz commit e push. O GitHub Actions publica no GitHub Pages.
+`tools/publish.ps1` roda os testes, gera o site, faz commit e push. O Cloudflare Pages publica o site em `prismana-br.pages.dev`. O GitHub Actions mantém o endereço antigo (`marlonred.github.io/prismana-br/`) servindo só páginas que redirecionam para o mesmo caminho no Cloudflare (`tools/build-redirects.mjs`).
 
 ### Cloudflare Pages (`prismana-br.pages.dev`)
 
