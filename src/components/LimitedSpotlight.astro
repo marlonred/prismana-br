@@ -1,0 +1,59 @@
+---
+// Destaque da Prismana limitada da semana (ou da próxima), com contagem regressiva.
+// Usado na home e no topo de /prismanas-limitadas/. O status e a contagem são corrigidos no navegador
+// por src/scripts/live-status.ts; a fase em si muda no build diário.
+import PrismanaTile from './PrismanaTile.astro';
+import { buildTime, limited, limitedName } from '../lib/data';
+import { spotlight } from '../lib/limited';
+import { href, langOf, formatDate, STATUS_TEXT, tr } from '../i18n';
+
+interface Props { more?: boolean }
+const { more = false } = Astro.props;
+const lang = langOf(Astro.url.pathname);
+const s = spotlight(limited.rotation.phases, buildTime);
+const T = {
+  pt: {
+    kicker: 'Prismana limitada', where: (a: string) => `Aparece em ${a}.`, and: ' e ',
+    until: 'Até', from: 'A partir de', ends: 'Termina em', starts: 'Começa em', brt: '(Brasília)',
+    more: 'Ver todas as Prismanas limitadas', prismana: 'Prismana',
+  },
+  en: {
+    kicker: 'Limited Prismana', where: (a: string) => `Shows up in ${a}.`, and: ' and ',
+    until: 'Until', from: 'From', ends: 'Ends in', starts: 'Starts in', brt: '(Brasília time)',
+    more: 'See every limited Prismana', prismana: 'Prismana',
+  },
+}[lang];
+const live = s?.status === 'ativo';
+const names = s ? s.phase.aniimo.map(limitedName) : [];
+const title = s ? (s.phase.label ? tr(s.phase, 'label', lang) : `${T.prismana} ${names.join(', ')}`) : '';
+const target = s ? (live ? s.phase.end : s.phase.start) : '';
+---
+{s && (
+  <article class="spot panel" data-ev-start={s.phase.start} data-ev-end={s.phase.end}>
+    <div class:list={['spot-art', { many: s.phase.aniimo.length > 1 }]}>
+      {s.phase.aniimo.map((slug) => <PrismanaTile slug={slug} size={s.phase.aniimo.length > 1 ? 'sm' : 'lg'} eager />)}
+    </div>
+    <div class="spot-text">
+      <p class="kicker"><span class="status" data-status-label data-s={s.status}>{STATUS_TEXT[lang][s.status]}</span> {T.kicker}</p>
+      <h3>{title}</h3>
+      <p class="spot-where">{s.phase.note ? tr(s.phase, 'note', lang) : T.where(s.phase.where.join(T.and))}</p>
+      <p class="spot-when tnum">{live ? T.until : T.from} {formatDate(live ? s.phase.end : s.phase.start, lang)} {T.brt}</p>
+      <p class="spot-count"><span class="muted">{live ? T.ends : T.starts}</span> <strong class="tnum" data-countdown={target}></strong></p>
+      {more && <a class="btn ghost" href={href(lang, 'prismanas-limitadas/')}>{T.more}</a>}
+    </div>
+  </article>
+)}
+
+<style>
+  .spot { display: grid; grid-template-columns: minmax(0, 15rem) 1fr; gap: clamp(1.2rem, 3vw, 2.2rem); align-items: center; padding: clamp(1.1rem, 3vw, 1.8rem); position: relative; overflow: hidden; }
+  .spot::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, #ffd36e, #ffb3e6, #9ce8ff, #b49cff); }
+  .spot-art.many { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.6rem; }
+  .kicker { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 0.4rem; font-size: var(--t-sm); color: var(--foam-dim); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+  .spot h3 { margin: 0 0 0.5rem; font-size: var(--t-xl); }
+  .spot-where { margin: 0 0 0.3rem; }
+  .spot-when { margin: 0 0 0.3rem; color: var(--sparkle); font-size: var(--t-sm); }
+  .spot-count { margin: 0 0 1rem; font-size: var(--t-md); }
+  .spot-count strong { color: var(--breeze); }
+  .spot-text > :last-child { margin-bottom: 0; }
+  @media (max-width: 640px) { .spot { grid-template-columns: 1fr; } .spot-art { max-width: 15rem; } }
+</style>

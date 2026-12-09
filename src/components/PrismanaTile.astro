@@ -1,0 +1,53 @@
+---
+// Card de uma Prismana limitada: arte num fundo claro com moldura holográfica, igual para todas,
+// venha a arte da Anidex (Wiki oficial) ou do recorte da prévia oficial. Leva à ficha quando ela existe.
+import { url } from '../config';
+import { creatureBySlug, limitedArt, limitedName } from '../lib/data';
+import { href, langOf } from '../i18n';
+
+interface Props { slug: string; size?: 'sm' | 'md' | 'lg'; eager?: boolean }
+const { slug, size = 'md', eager = false } = Astro.props;
+const lang = langOf(Astro.url.pathname);
+const name = limitedName(slug);
+const art = limitedArt(slug);
+const creature = creatureBySlug(slug);
+// Recorte da prévia (fundo claro, sem transparência): bordas esfumadas para fundir com o card.
+const isCrop = art !== null && art.startsWith('img/limited/');
+const link = creature ? href(lang, `anidex/${slug}/`) : null;
+const alt = lang === 'en' ? `${name}, Prismana form` : `${name}, forma Prismana`;
+const Tag = link ? 'a' : 'div';
+---
+<Tag class:list={['tile', size]} href={link ?? undefined}>
+  <div class="tile-art">
+    {art && <img class:list={{ crop: isCrop }} src={url(art)} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />}
+  </div>
+  <p class="tile-name"><span>Prismana</span> {name}</p>
+</Tag>
+
+<style>
+  .tile {
+    --ring: linear-gradient(135deg, #ffd36e, #ffb3e6 35%, #9ce8ff 65%, #b49cff);
+    display: grid; grid-template-rows: 1fr auto; gap: 3px; text-decoration: none; color: var(--foam);
+    border-radius: 18px; padding: 3px; background: var(--ring); box-shadow: 0 10px 24px rgb(0 0 0 / 0.3);
+    transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s;
+  }
+  a.tile:hover { transform: translateY(-3px); box-shadow: 0 16px 30px rgb(0 0 0 / 0.38); }
+  a.tile:focus-visible { outline: 3px solid var(--breeze); outline-offset: 3px; }
+  .tile-art {
+    aspect-ratio: 1; border-radius: 15px 15px 6px 6px; overflow: hidden; display: grid; place-items: center;
+    background: radial-gradient(circle at 50% 35%, #ffffff 0%, #eaf5fd 55%, #cfe6f8 100%);
+  }
+  .tile-art img { width: 100%; height: 100%; object-fit: contain; }
+  .tile-art img.crop {
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 58%, transparent 74%);
+    mask-image: radial-gradient(ellipse at center, #000 58%, transparent 74%);
+  }
+  .tile-name {
+    margin: 0; padding: 0.35rem 0.7rem 0.55rem; border-radius: 6px 6px 15px 15px; background: var(--sky-deep);
+    font-family: var(--font-display); font-weight: 700; font-size: var(--t-md); line-height: 1.15;
+  }
+  .tile-name span { display: block; font-size: var(--t-xs); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--prismana); }
+  .sm .tile-name { font-size: var(--t-sm); padding: 0.3rem 0.55rem 0.45rem; }
+  .lg .tile-name { font-size: var(--t-lg); }
+  @media (prefers-reduced-motion: reduce) { .tile, a.tile:hover { transition: none; transform: none; } }
+</style>

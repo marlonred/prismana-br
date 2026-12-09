@@ -6,7 +6,7 @@ export type Lang = 'pt' | 'en';
 export const LANGS: Lang[] = ['pt', 'en'];
 
 /** Seções com nome diferente em cada idioma (o resto do caminho é igual). */
-const SEGMENTS: [pt: string, en: string][] = [['eventos', 'events'], ['guias', 'guides']];
+const SEGMENTS: [pt: string, en: string][] = [['eventos', 'events'], ['guias', 'guides'], ['prismanas-limitadas', 'limited-prismana']];
 
 const base = (): string => import.meta.env.BASE_URL.replace(/\/$/, '');
 
@@ -116,7 +116,7 @@ export const LAYOUT = {
     skip: 'Pular para o conteúdo',
     home: 'página inicial',
     sections: 'Seções',
-    nav: [['', 'Hoje'], ['anidex/', 'Anidex'], ['eventos/', 'Eventos'], ['tier-list/', 'Tier list'], ['builds/', 'Builds'], ['guias/', 'Guias']] as [string, string][],
+    nav: [['', 'Hoje'], ['anidex/', 'Anidex'], ['eventos/', 'Eventos'], ['prismanas-limitadas/', 'Limitadas'], ['tier-list/', 'Tier list'], ['builds/', 'Builds'], ['guias/', 'Guias']] as [string, string][],
     about: 'Site de fã brasileiro, sem fins comerciais e sem ligação com a Pawprint Studio ou a FunPlus. Confira decisões importantes no jogo e nos canais oficiais.',
     sources: 'Fontes: anúncios oficiais na Steam e no site oficial; dados de criaturas da Wiki oficial de Aniimo; guias e tier lists da comunidade, com crédito em cada página; prints enviados pela comunidade.',
     switchLabel: 'Read this page in English',
@@ -129,7 +129,7 @@ export const LAYOUT = {
     skip: 'Skip to content',
     home: 'home page',
     sections: 'Sections',
-    nav: [['', 'Today'], ['anidex/', 'Anidex'], ['eventos/', 'Events'], ['tier-list/', 'Tier list'], ['builds/', 'Builds'], ['guias/', 'Guides']] as [string, string][],
+    nav: [['', 'Today'], ['anidex/', 'Anidex'], ['eventos/', 'Events'], ['prismanas-limitadas/', 'Limited'], ['tier-list/', 'Tier list'], ['builds/', 'Builds'], ['guias/', 'Guides']] as [string, string][],
     about: 'A Brazilian fan site, non-commercial and not affiliated with Pawprint Studio or FunPlus. Double-check important decisions in the game and on official channels.',
     sources: 'Sources: official announcements on Steam and the official site; creature data from the official Aniimo Wiki; community guides and tier lists, credited on each page; screenshots sent by the community.',
     switchLabel: 'Ler esta página em português',

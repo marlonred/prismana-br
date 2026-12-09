@@ -6,7 +6,9 @@ import tierData from '../data/tierlist.json';
 import buildsData from '../data/builds.json';
 import itemsData from '../data/items.json';
 import prismanaData from '../data/prismana.json';
-import { type Creature, applyManual, hasContent } from './creatures';
+import limitedData from '../data/prismana-limited.json';
+import { type Creature, applyManual, hasContent, prismanaArt } from './creatures';
+import type { LimitedFile } from './limited';
 import type { GameEvent } from './events';
 import { type TierSource, consensus } from './tierlist';
 import { type Obtain, type PrismanaFile, obtainFor } from './prismana';
@@ -105,3 +107,16 @@ const prismanaFile = prismanaData as unknown as PrismanaFile;
 export const prismanaObtain = (slug: string): Obtain | null => obtainFor(slug, prismanaFile);
 /** Caminhos que valem para qualquer Prismana (Fluxo, clima, Orbe), com a fonte resolvida. */
 export const prismanaWays = prismanaFile.general.map((g) => ({ ...g, source: prismanaFile.sources[g.source] }));
+
+// Prismanas por tempo limitado (página /prismanas-limitadas/ e destaque na home).
+export const limited = limitedData as unknown as LimitedFile;
+const bySlug = new Map(creatures.map((c) => [c.slug, c]));
+/** Aniimo da Anidex pelo slug (undefined se a Wiki ainda não publicou). */
+export const creatureBySlug = (slug: string): Creature | undefined => bySlug.get(slug);
+/** Nome em inglês: o da Anidex; sem ficha ainda, o slug com inicial maiúscula. */
+export const limitedName = (slug: string): string => bySlug.get(slug)?.name ?? slug.charAt(0).toUpperCase() + slug.slice(1);
+/** Arte da forma Prismana: a da Anidex quando a Wiki publicar; até lá, o recorte da prévia oficial. */
+export function limitedArt(slug: string): string | null {
+  const c = bySlug.get(slug);
+  return (c && prismanaArt(c)) ?? limited.art[slug] ?? null;
+}

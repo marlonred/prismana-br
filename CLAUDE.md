@@ -20,6 +20,7 @@ Site de fã brasileiro de Aniimo em Astro (estático), publicado no Cloudflare P
 - **Builds:** `src/data/builds.json` (times e dicas em PT-BR, com fonte). `novo: true` = time com Aniimo das atualizações recentes (aparece numa seção própria no topo).
 - **Itens:** `src/data/items.json`: item transportado indicado para cada Aniimo Nova (build do jogo) e alternativas da comunidade; aparece na ficha da Anidex.
 - **Prismana:** `src/data/prismana.json`: como obter a forma Prismana de cada Aniimo (janela na ficha). Teste em `tests/prismana.test.mjs` exige registro para toda Prismana da Anidex: Aniimo novo com Prismana precisa de entrada aqui. Exclusivas de temporada levam `seasonal: true`.
+- **Prismanas limitadas:** `src/data/prismana-limited.json` alimenta `/prismanas-limitadas/` (EN `/en/limited-prismana/`) e o destaque da home: fases do evento rotativo, as da temporada (passe e conquista) e o ovo de presente. Artes das formas que a Wiki ainda não publicou ficam em `public/img/limited/` (recortes da prévia oficial no aniimo.com); quando a Anidex tiver a forma Prismana, a página usa a arte dela sozinha. Temporada nova = trocar as fases, `season`, `gift` e as artes.
 - **Eventos:** `src/data/events.json`, a partir de `npm run collect:steam` (anúncios oficiais na Steam).
 - **Guias:** use a skill `guia-aniimo` (`.claude/skills/guia-aniimo/SKILL.md`). Legendas do YouTube com `python -m yt_dlp` (instalado).
 

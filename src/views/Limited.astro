@@ -1,0 +1,198 @@
+---
+// Prismanas por tempo limitado: o rodízio semanal do evento, as da temporada (passe e conquista)
+// e o ovo de presente com as exclusivas da Temporada 1. Dados em src/data/prismana-limited.json.
+import Base from '../layouts/Base.astro';
+import LimitedSpotlight from '../components/LimitedSpotlight.astro';
+import PrismanaTile from '../components/PrismanaTile.astro';
+import CreatureCard from '../components/CreatureCard.astro';
+import { buildTime, creatureBySlug, limited, limitedName } from '../lib/data';
+import { statusOf } from '../lib/events';
+import { rotationAniimo, windowsFor } from '../lib/limited';
+import { href, langOf, formatDate, formatDay, STATUS_TEXT, tr } from '../i18n';
+
+const lang = langOf(Astro.url.pathname);
+const { rotation, season, gift, sources } = limited;
+const lineup = rotationAniimo(rotation.phases);
+const giftCards = gift.options.map(creatureBySlug).filter((c) => c !== undefined);
+const srcUrl = (id: string) => (lang === 'en' ? sources[id].urlEn ?? sources[id].url : sources[id].url);
+const range = (p: { start: string; end: string }) => `${formatDate(p.start, lang)} – ${formatDate(p.end, lang)}`;
+const T = {
+  pt: {
+    title: 'Prismanas limitadas',
+    desc: 'Quais Prismanas de Aniimo estão por tempo limitado, como e onde pegar cada uma e até quando, com horários de Brasília.',
+    lede: 'Formas Prismana que só dá para pegar numa janela de tempo. Horários de Brasília, pelo servidor das Américas. Revisado em',
+    now: 'Agora',
+    rotTitle: 'Rodízio semanal: Abundância Arterial', req: 'Requisito:', tip: 'Dica:', event: 'Ver o evento completo',
+    lineup: 'As quatro sazonais', week: 'Semana',
+    schedule: 'Calendário', none: 'sem Prismana sazonal',
+    seasonTitle: 'Da temporada: passe e conquista', period: 'Período', paid: 'Edição Avançada é paga', free: 'Grátis',
+    giftTitle: 'Presente de fim de ano', mail: 'No correio a partir de', options: 'As opções do ovo',
+    notes: 'Observações', sources: 'Fontes', art: 'Artes das Prismanas novas: recortes da prévia oficial da Pawprint. Quando a Wiki oficial publicar essas formas, a página passa a usar as artes da Anidex.',
+  },
+  en: {
+    title: 'Limited Prismana',
+    desc: 'Which Aniimo Prismana forms are time-limited, how and where to get each one and until when, in Brasília time (UTC-3).',
+    lede: 'Prismana forms you can only get within a time window. Times in Brasília time (UTC-3), for the Americas server. Reviewed on',
+    now: 'Right now',
+    rotTitle: 'Weekly rotation: Vein Abundance', req: 'Requirement:', tip: 'Tip:', event: 'See the full event',
+    lineup: 'The four seasonal forms', week: 'Week',
+    schedule: 'Schedule', none: 'no seasonal Prismana',
+    seasonTitle: 'Season rewards: pass and achievement', period: 'Period', paid: 'Advanced Edition is paid', free: 'Free',
+    giftTitle: 'Year-end gift', mail: 'In your mail from', options: 'The egg options',
+    notes: 'Notes', sources: 'Sources', art: 'Art for the new Prismana: crops from Pawprint\'s official preview. Once the official Wiki publishes these forms, the page switches to the Anidex art.',
+  },
+}[lang];
+---
+<Base title={T.title} description={T.desc}>
+  <section class="section wrap" aria-labelledby="agora">
+    <h1>{T.title}</h1>
+    <p class="lede">{T.lede} <span class="tnum">{formatDay(limited.updated, lang)}</span>.</p>
+    <h2 id="agora" class="sr-only">{T.now}</h2>
+    <LimitedSpotlight />
+  </section>
+
+  <section class="section wrap" aria-labelledby="rodizio">
+    <div class="section-head">
+      <h2 id="rodizio">{T.rotTitle}</h2>
+      <a href={href(lang, `eventos/${rotation.eventSlug}/`)}>{T.event}</a>
+    </div>
+    <div class="how panel">
+      <p>{tr(rotation, 'how', lang)}</p>
+      <p class="small"><strong>{T.req}</strong> {tr(rotation, 'requirement', lang)}. <strong>{T.tip}</strong> {tr(rotation, 'tip', lang)}</p>
+    </div>
+
+    <h3 class="sub">{T.lineup}</h3>
+    <ul class="lineup">
+      {lineup.map((slug) => (
+        <li>
+          <PrismanaTile slug={slug} />
+          <dl class="windows tnum">
+            {windowsFor(slug, rotation.phases).map((w) => (
+              <div data-ev-start={w.start} data-ev-end={w.end} data-s={statusOf(w, buildTime)}>
+                <dt>{w.label ? tr(w, 'label', lang) : T.week}</dt>
+                <dd>{range(w)}</dd>
+                {w.where.length > 0 && <dd class="muted">{w.where.join(' · ')}</dd>}
+              </div>
+            ))}
+          </dl>
+        </li>
+      ))}
+    </ul>
+
+    <h3 class="sub">{T.schedule}</h3>
+    <ol class="sched">
+      {rotation.phases.map((p) => (
+        <li class="row" data-ev-start={p.start} data-ev-end={p.end} data-s={statusOf(p, buildTime)}>
+          <span class="status" data-status-label data-s={statusOf(p, buildTime)}>{STATUS_TEXT[lang][statusOf(p, buildTime)]}</span>
+          <span class="d tnum">{range(p)}</span>
+          <span class="who">{p.label && <strong>{tr(p, 'label', lang)}: </strong>}{p.aniimo.length ? p.aniimo.map(limitedName).join(', ') : T.none}</span>
+          <span class="where">{p.where.length ? p.where.join(' · ') : tr(p, 'note', lang)}</span>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="section wrap" aria-labelledby="temporada">
+    <h2 id="temporada">{T.seasonTitle}</h2>
+    <div class="season">
+      {season.map((s) => (
+        <article class="srow panel" data-ev-start={s.start} data-ev-end={s.end}>
+          <PrismanaTile slug={s.slug} size="lg" />
+          <div>
+            <p class="kicker"><span class="status" data-status-label data-s={statusOf(s, buildTime)}>{STATUS_TEXT[lang][statusOf(s, buildTime)]}</span> {tr(s, 'label', lang)}</p>
+            <h3>Prismana {s.name}</h3>
+            <p class="when tnum">{T.period}: {range(s)}</p>
+            <p>{tr(s, 'how', lang)}</p>
+            <span class:list={['cost', s.paid ? 'paid' : 'free']}>{s.paid ? T.paid : T.free}</span>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="presente">
+    <h2 id="presente">{T.giftTitle}</h2>
+    <div class="gift panel">
+      <h3>{tr(gift, 'title', lang)}</h3>
+      <p class="when tnum">{T.mail} {formatDate(gift.date, lang)}</p>
+      <p>{tr(gift, 'text', lang)}</p>
+      <h4>{T.options}</h4>
+      <div class="gift-grid">
+        {giftCards.map((c) => <CreatureCard creature={c} form="prismana" />)}
+      </div>
+      <p class="small muted">{tr(gift, 'optionsNote', lang)}</p>
+    </div>
+  </section>
+
+  <section class="section wrap small" aria-labelledby="notas">
+    <h2 id="notas" class="h-small">{T.notes}</h2>
+    <ul class="notes">
+      <li>{tr(rotation, 'servers', lang)}</li>
+      <li>{tr(rotation, 'endNote', lang)}</li>
+      <li>{T.art}</li>
+    </ul>
+    <p>{T.sources}:{' '}
+      {Object.keys(sources).map((id, i) => (
+        <>{i > 0 && ' · '}<a href={srcUrl(id)} target="_blank" rel="noopener">{tr(sources[id], 'name', lang)}</a></>
+      ))}
+    </p>
+  </section>
+</Base>
+
+<style>
+  .lede { color: var(--foam-dim); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .small { font-size: var(--t-sm); }
+  .how { padding: 1.1rem 1.3rem; }
+  .how p { margin: 0 0 0.6rem; }
+  .how p:last-child { margin: 0; color: var(--foam-dim); }
+  .sub { margin: 2rem 0 1rem; font-size: var(--t-lg); }
+
+  .lineup { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.1rem; }
+  .windows { margin: 0.75rem 0 0; display: grid; gap: 0.5rem; font-size: var(--t-sm); }
+  .windows > div { padding: 0.5rem 0.7rem; border-radius: 10px; background: rgb(38 43 99 / 0.55); border-left: 3px solid var(--prismana); }
+  .windows > div[data-s='ativo'] { border-left-color: var(--breeze); }
+  .windows > div[data-s='encerrado'] { opacity: 0.55; }
+  .windows dt { font-weight: 700; color: var(--foam); }
+  .windows dd { margin: 0; }
+
+  .sched { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.45rem; }
+  .row { display: grid; grid-template-columns: 8.5rem 13rem 1fr 1.2fr; gap: 1rem; align-items: center; padding: 0.8rem 1.1rem; border-radius: 14px; background: rgb(38 43 99 / 0.55); font-size: var(--t-sm); }
+  .row .status { justify-self: start; }
+  .row .d, .row .where { color: var(--foam-dim); }
+  .row[data-s='encerrado'] { opacity: 0.6; }
+
+  .season { display: grid; gap: 1.1rem; }
+  .srow { display: grid; grid-template-columns: 13rem 1fr; gap: clamp(1rem, 3vw, 2rem); align-items: center; padding: clamp(1rem, 3vw, 1.6rem); }
+  .srow h3 { margin: 0 0 0.3rem; font-size: var(--t-xl); }
+  .srow p { margin: 0 0 0.6rem; }
+  .kicker { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 0.4rem; font-size: var(--t-sm); color: var(--foam-dim); font-weight: 600; }
+  .when { color: var(--sparkle); font-size: var(--t-sm); }
+  .cost { display: inline-block; font-size: var(--t-xs); font-weight: 700; padding: 0.2rem 0.7rem; border-radius: 999px; }
+  .cost.paid { background: var(--sparkle); color: #3b2a00; }
+  .cost.free { background: var(--breeze); color: var(--sky-deep); }
+
+  .gift { padding: clamp(1.1rem, 3vw, 1.8rem); }
+  .gift h3 { margin: 0 0 0.3rem; font-size: var(--t-xl); }
+  .gift h4 { margin: 1.4rem 0 1rem; font-size: var(--t-md); }
+  .gift-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+
+  .h-small { font-size: var(--t-lg); }
+  .notes { padding-left: 1.2rem; color: var(--foam-dim); display: grid; gap: 0.4rem; }
+
+  @media (max-width: 900px) {
+    .lineup, .gift-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .row { grid-template-columns: 8rem 1fr; }
+    .row .who, .row .where { grid-column: 1 / -1; }
+  }
+  @media (max-width: 560px) {
+    .srow { grid-template-columns: 1fr; }
+    .srow :global(.tile) { max-width: 14rem; }
+    .row { grid-template-columns: 1fr; gap: 0.3rem; }
+  }
+</style>
+
+<script>
+  import { startLiveStatus } from '../scripts/live-status';
+  startLiveStatus();
+</script>

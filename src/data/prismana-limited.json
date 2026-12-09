@@ -1,0 +1,67 @@
+{
+  "_sobre": "Prismanas por tempo limitado (página /prismanas-limitadas/). Horários ISO do servidor das Américas (UTC-4); o site mostra em Brasília. Datas do aviso oficial de atualização; a prévia oficial (slides) dá a área da fase sem Prismana, as opções do ovo de presente e as artes. Artes em public/img/limited/ são recortes da prévia oficial: quando a Wiki publicar a forma Prismana na Anidex, a página usa a arte da Anidex no lugar. Textos nossos em PT-BR com o par ...En.",
+  "updated": "2026-12-09",
+  "sources": {
+    "notice": { "name": "Aviso oficial de atualização (aniimo.com, 08/12)", "nameEn": "Official update notice (aniimo.com, Dec 8)", "url": "https://www.aniimo.com/pt/newslist/detail/100390", "urlEn": "https://www.aniimo.com/newslist/detail/100386", "updated": "2026-12-08" },
+    "preview": { "name": "Prévia oficial da Temporada 2 (aniimo.com e Instagram, 03/12)", "nameEn": "Official Season 2 preview (aniimo.com and Instagram, Dec 3)", "url": "https://www.aniimo.com/newslist/detail/100372", "updated": "2026-12-03" }
+  },
+  "rotation": {
+    "eventSlug": "abundancia-arterial",
+    "requirement": "Estudante II",
+    "requirementEn": "Student II",
+    "how": "Durante o evento Abundância Arterial, cada semana uma Prismana exclusiva da temporada aparece em duas áreas: uma nas Ilhas Sussurrantes e outra em Breezy Plains. Nutra o ecossistema da área (Nutrir na Bloom, capturar o Wild Surge e liberar a energia) até o Fluxo Prismana chamar a forma da semana.",
+    "howEn": "During the Vein Abundance event, each week one season-exclusive Prismana shows up in two areas: one in the Whisperwake Isles and one in the Breezy Plains. Nurture the area's ecosystem (Nurture at the Bloom, catch the Wild Surge and release the energy) until Prismana Flow brings out that week's form.",
+    "tip": "Nos fins de semana, as 3 primeiras vezes que você usa Nutrir na área do evento têm chance bem maior de Aniimo Nova, e colher Frutas de Veio lá rende 50% a mais de Energia Prismática.",
+    "tipEn": "On weekends, the first 3 times you use Nurture in the event area have a much higher chance of Nova Aniimo, and harvesting Veinfruit there gives 50% more Prismatic Energy.",
+    "servers": "Cada fase vira às 05:00 de segunda em Brasília no servidor das Américas (04:00 do servidor). Na Europa vira à 01:00 de Brasília; na Ásia-Pacífico, às 17:00 de domingo.",
+    "serversEn": "Each phase switches on Monday at 05:00 Brasília time (UTC-3) on the Americas server (04:00 server time). In Europe it switches at 01:00 Brasília time; in Asia-Pacific, at 17:00 on Sunday.",
+    "endNote": "A arte da prévia oficial estende o Carnaval Prismana até 20/01, mas o aviso de atualização, publicado depois, fecha o evento em 18/01 às 04:59 de Brasília. Seguimos o aviso.",
+    "endNoteEn": "The official preview art runs the Prismana Carnival to Jan 20, but the update notice, published later, closes the event on Jan 18 at 04:59 Brasília time (UTC-3). We follow the notice.",
+    "source": "notice",
+    "phases": [
+      { "start": "2026-12-11T04:00:00-04:00", "end": "2026-12-14T03:59:00-04:00", "aniimo": [], "where": ["Tidehaze Isle", "Forest of Falling Stars"], "label": "Aquecimento", "labelEn": "Warm-up", "note": "Ainda sem Prismana sazonal: só o bônus de Aniimo Nova e de Energia Prismática nessas áreas.", "noteEn": "No seasonal Prismana yet: only the Nova Aniimo and Prismatic Energy bonus in these areas." },
+      { "start": "2026-12-14T04:00:00-04:00", "end": "2026-12-21T03:59:00-04:00", "aniimo": ["scrubbit"], "where": ["Rosy Mirelands", "Nimbus Fields"] },
+      { "start": "2026-12-21T04:00:00-04:00", "end": "2026-12-28T03:59:00-04:00", "aniimo": ["jartillary"], "where": ["Tidehaze Isle", "Zephyrus Landbridge"] },
+      { "start": "2026-12-28T04:00:00-04:00", "end": "2027-01-04T03:59:00-04:00", "aniimo": ["stashix"], "where": ["Sunset Shoals", "Argent Strait"] },
+      { "start": "2027-01-04T04:00:00-04:00", "end": "2027-01-11T03:59:00-04:00", "aniimo": ["stromp"], "where": ["Frostbound Reaches", "Beast Fang Ridge"] },
+      { "start": "2027-01-11T04:00:00-04:00", "end": "2027-01-18T03:59:00-04:00", "aniimo": ["scrubbit", "jartillary", "stashix", "stromp"], "where": [], "label": "Carnaval Prismana", "labelEn": "Prismana Carnival", "note": "Última chance: as quatro aparecem ao mesmo tempo, cada uma nas áreas da sua semana.", "noteEn": "Last chance: all four show up at once, each in the areas of its own week." }
+    ]
+  },
+  "season": [
+    {
+      "slug": "frostwingel", "name": "Frostwingel",
+      "start": "2026-12-10T03:00:00-04:00", "end": "2027-01-20T19:59:00-04:00",
+      "label": "Manual do Companheiro (passe)", "labelEn": "Companion Handbook (season pass)",
+      "how": "Suba o nível do Manual do Companheiro da Parte I completando as missões semanais e da temporada. O Manual traz Frostwingel e a forma Prismana; a edição Avançada (paga) entrega 1 Frostwingel Prismana com Potencial Perfeito, a Alma de Frostwingel para evoluir e mais espaço no armazém.",
+      "howEn": "Level up the Part I Companion Handbook by finishing weekly and season quests. The Handbook features Frostwingel and its Prismana form; the paid Advanced Edition gives 1 Prismana Frostwingel with Perfect Potential, a Frostwingel Soul to evolve it and extra storage.",
+      "paid": true, "source": "notice"
+    },
+    {
+      "slug": "malevsera", "name": "Malevsera",
+      "start": "2026-12-10T03:00:00-04:00", "end": "2027-01-20T19:59:00-04:00",
+      "label": "Conquista da Temporada", "labelEn": "Season Achievement",
+      "how": "A Conquista da Temporada entra numa fase nova, e o Aniimo exclusivo dela é Malevsera Prismana, Quebra de Gelo que fica mais forte conforme perde PV. Vá cumprindo os objetivos da página de Conquistas até o fim da Parte I.",
+      "howEn": "Season Achievement enters a new phase, and its exclusive Aniimo is Prismana Malevsera, an Ice Breaker that grows stronger as it loses HP. Work through the objectives on the Achievement page before Part I ends.",
+      "paid": false, "source": "notice"
+    }
+  ],
+  "gift": {
+    "date": "2026-12-10T03:00:00-04:00",
+    "title": "Ovo Prismana à sua escolha (exclusivas da Temporada 1)",
+    "titleEn": "Prismana Egg of your choice (Season 1 exclusives)",
+    "text": "Presente de fim de ano: entre no jogo depois da atualização e pegue no correio o Ovo Prismana Personalizado da Temporada 1, junto com 1 Cubo Cintilante, 10 Essências de Veio e 10 Bilhetes Lightweave. É o primeiro de três correios (10, 11 e 12/12) e a chance de pegar uma Prismana que saiu do jogo com o fim da Temporada 1.",
+    "textEn": "Year-end gift: log in after the update and grab the Season 1 Custom Prismana Egg from your mail, along with 1 Sparkling Cube, 10 Vein Essence and 10 Lightweave Tickets. It is the first of three mails (Dec 10, 11 and 12) and your chance at a Prismana that left the game when Season 1 ended.",
+    "optionsNote": "A arte oficial mostra oito opções; identificamos cada uma comparando com as artes da Wiki. Confira a lista dentro do jogo antes de escolher. A prévia não diz até quando o correio fica disponível.",
+    "optionsNoteEn": "The official art shows eight options; we matched each one against the Wiki art. Check the list in the game before you pick. The preview does not say how long the mail stays available.",
+    "options": ["inferlupa", "melloblum", "glynsera", "waleetle", "pouchwisp", "glameep", "royalby", "jeburst"],
+    "source": "preview"
+  },
+  "art": {
+    "scrubbit": "img/limited/scrubbit.webp",
+    "jartillary": "img/limited/jartillary.webp",
+    "stashix": "img/limited/stashix.webp",
+    "stromp": "img/limited/stromp.webp",
+    "frostwingel": "img/limited/frostwingel.webp",
+    "malevsera": "img/limited/malevsera.webp"
+  }
+}

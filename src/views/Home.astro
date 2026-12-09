@@ -4,6 +4,7 @@ import Hero from '../components/Hero.astro';
 import EventTimeline from '../components/EventTimeline.astro';
 import CreatureCard from '../components/CreatureCard.astro';
 import ServerClock from '../components/ServerClock.astro';
+import LimitedSpotlight from '../components/LimitedSpotlight.astro';
 import { creatures, events, news, patch, OFFICIAL_NEWS, buildTime, dataUpdated, tierEntries } from '../lib/data';
 import { sortForDisplay, statusOf } from '../lib/events';
 import { href, langOf, formatDay, periodText, STATUS_TEXT, tr, trList } from '../i18n';
@@ -18,7 +19,7 @@ const lang = langOf(Astro.url.pathname);
 const newsOfficial = latestNews && ((lang === 'en' ? latestNews.officialUrlEn : undefined) ?? latestNews.officialUrl);
 const T = {
   pt: {
-    today: 'Hoje no jogo', updated: 'Atualizado em', devs: 'O que os devs prometeram',
+    today: 'Hoje no jogo', updated: 'Atualizado em', limited: 'Prismana por tempo limitado', limitedAll: 'Ver todas, com datas e locais', devs: 'O que os devs prometeram',
     newsNote: (title: string, d: string) => `${title}. Resumo nosso do anúncio de ${d}.`, officialRead: 'Ler no site oficial', officialCenter: 'Ver as notícias no site oficial',
     patch: 'Últimas notas de patch', published: 'Publicado em', applies: 'vale a partir de', patchFull: 'Ler as notas completas no site oficial',
     patchNote: 'Resumo nosso do aviso de atualização oficial.',
@@ -26,7 +27,7 @@ const T = {
     dexText: 'na Anidex, com as artes e os dados da Wiki oficial: formas, Prismana, atributos, habilidades e evolução.', dex: 'Abrir a Anidex',
   },
   en: {
-    today: 'Today in the game', updated: 'Updated on', devs: 'What the devs promised',
+    today: 'Today in the game', updated: 'Updated on', limited: 'Time-limited Prismana', limitedAll: 'See them all, with dates and areas', devs: 'What the devs promised',
     newsNote: (title: string, d: string) => `${title}. Our summary of the announcement from ${d}.`, officialRead: 'Read it on the official site', officialCenter: 'See the news on the official site',
     patch: 'Latest patch notes', published: 'Published on', applies: 'takes effect on', patchFull: 'Read the full notes on the official site',
     patchNote: 'Our summary of the official update notice.',
@@ -57,6 +58,14 @@ const T = {
     </div>
 
     <ServerClock />
+  </section>
+
+  <section class="section wrap" aria-labelledby="limitadas">
+    <div class="section-head">
+      <h2 id="limitadas">{T.limited}</h2>
+      <a href={href(lang, 'prismanas-limitadas/')}>{T.limitedAll}</a>
+    </div>
+    <LimitedSpotlight />
   </section>
 
   {latestNews && (

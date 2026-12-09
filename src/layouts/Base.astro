@@ -160,7 +160,7 @@ const ogImage = image ? new URL(url(image), Astro.site).href : undefined;
       padding: 0.45rem 0.5rem calc(0.45rem + env(safe-area-inset-bottom));
       gap: 0.2rem; justify-content: space-between;
     }
-    .tabbar a { flex: 1 1 0; min-width: 0; text-align: center; padding: 0.55rem 0.2rem; font-size: 0.78rem; }
+    .tabbar a { flex: 1 1 auto; min-width: 0; text-align: center; padding: 0.55rem 0.15rem; font-size: 0.78rem; white-space: nowrap; }
     .tabbar a[aria-current='page'] { color: var(--sky-deep); background: var(--breeze); }
   }
 </style>
