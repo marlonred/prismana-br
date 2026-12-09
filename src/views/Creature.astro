@@ -4,6 +4,7 @@ import TypeBadge from '../components/TypeBadge.astro';
 import { tierEntries, tierSources, teamsWith, tips, buildSources, findCreature, heldItemsFor, itemImgSource, prismanaObtain, prismanaWays, regionName } from '../lib/data';
 import { type Creature, type Ability, serial, elementColor, formPt, evolutionStages, STAT_LABELS, mainArt } from '../lib/creatures';
 import { url } from '../config';
+import { creatureSeo } from '../lib/seo';
 import { href, langOf, stageName, roleName, elementName, STAT_LABEL, formatDay, tr } from '../i18n';
 
 interface Props { c: Creature; prev: Creature | null; next: Creature | null }
@@ -21,7 +22,6 @@ const lang = langOf(Astro.url.pathname);
 const en = lang === 'en';
 const T = {
   pt: {
-    meta: (els: string, roles: string) => `${c.name} em Aniimo: ${els} · ${roles}. Atributos, habilidades, formas, evolução e onde encontrar.`,
     form: 'forma', forms: 'Formas', nav: 'Navegação', ptName: 'No jogo em português:', stage: 'Estágio', stats: 'Atributos',
     weight: (a: string, b: string) => `Peso: ${a} a ${b} kg`, both: 'macho e fêmea', male: 'só macho', female: 'só fêmea',
     inMeta: 'No meta', prForm: 'Forma Prismana', tierCons: 'Tier de consenso', partners: 'Combina com:', source: 'Fonte:', inTeams: 'Aparece nos times:',
@@ -39,7 +39,6 @@ const T = {
     ways: 'Outros caminhos para qualquer Prismana', in: 'em',
   },
   en: {
-    meta: (els: string, roles: string) => `${c.name} in Aniimo: ${els} · ${roles}. Stats, skills, forms, evolution and where to find it.`,
     form: 'form', forms: 'Forms', nav: 'Breadcrumb', ptName: 'Name in the Portuguese version:', stage: 'Stage', stats: 'Stats',
     weight: (a: string, b: string) => `Weight: ${a} to ${b} kg`, both: 'male and female', male: 'male only', female: 'female only',
     inMeta: 'In the meta', prForm: 'Prismana form', tierCons: 'Consensus tier', partners: 'Pairs well with:', source: 'Source:', inTeams: 'Appears in the teams:',
@@ -57,7 +56,14 @@ const T = {
     ways: 'Other routes for any Prismana', in: 'in',
   },
 }[lang];
-const description = T.meta(c.elements.map((e) => elementName(e, lang)).join('/'), c.roles.map((r) => roleName(r, lang)).join(', '));
+// Título e descrição nossos, com o nome do jogo em PT; o texto de lore da Wiki continua na página.
+const seo = creatureSeo({
+  name: c.name,
+  namePt: c.namePt,
+  elements: c.elements.map((e) => elementName(e, lang)),
+  roles: c.roles.map((r) => roleName(r, lang)),
+  prismana: c.forms.some((f) => f.key === 'prismana'),
+}, lang);
 const skillTitle = (s: Ability) => s.name;
 const skillDesc = (s: Ability & { descEn?: string | null }) => (en && s.descEn ? s.descEn : s.desc);
 const formName = (key: string, label: string) => (en ? label.replace(/\s*Form$/i, '') : formPt(key, label));
@@ -70,7 +76,7 @@ const link = (p: string) => href(lang, p);
 const wikiUrl = en ? c.wikiUrl.replace('wiki.aniimo.com/pt/', 'wiki.aniimo.com/') : c.wikiUrl;
 const num = (n: number) => n.toLocaleString(en ? 'en-US' : 'pt-BR');
 ---
-<Base title={c.name} description={(en ? c.descriptionEn : c.description) ?? description} image={mainArt(c) ?? undefined}>
+<Base title={seo.title} description={seo.description} image={mainArt(c) ?? undefined}>
   <article class="dex-page" style={`--el:${elementColor(c.elements[0])};--el2:${elementColor(c.elements[1] ?? c.elements[0])}`}>
     <section class="hero">
       <div class="wrap hero-grid">

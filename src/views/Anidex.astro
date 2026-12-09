@@ -15,6 +15,7 @@ const regionList = Object.entries(regions)
 const stages = [...new Set(creatures.map((c) => c.stage))].sort();
 const T = {
   pt: {
+    seoTitle: 'Anidex de Aniimo em português',
     desc: `Todos os ${creatures.length} Aniimo com arte oficial, formas, Prismana, atributos, habilidades e evolução, em português.`,
     lede: 'Todos os Aniimo com as artes e os dados da Wiki oficial. Passe o mouse para inclinar a carta, use o botão Prismana para virar a carta ou abra uma para ver formas, atributos, habilidades e evolução.',
     species: 'Espécies', forms: 'Formas', withPr: 'Com Prismana', filter: 'Filtrar Aniimo', searchLabel: 'Buscar por nome',
@@ -23,6 +24,7 @@ const T = {
     empty: 'Nenhum Aniimo com esses filtros. Limpe a busca ou escolha outro filtro.', credit: 'Artes, nomes e dados:', wiki: 'Wiki oficial de Aniimo',
   },
   en: {
+    seoTitle: 'Aniimo Anidex: every Aniimo',
     desc: `All ${creatures.length} Aniimo with official art, forms, Prismana, stats, skills and evolution.`,
     lede: 'Every Aniimo with art and data from the official Wiki. Hover to tilt a card, use the Prismana button to flip it, or open one to see forms, stats, skills and evolution.',
     species: 'Species', forms: 'Forms', withPr: 'With Prismana', filter: 'Filter Aniimo', searchLabel: 'Search by name',
@@ -32,7 +34,7 @@ const T = {
   },
 }[lang];
 ---
-<Base title="Anidex" description={T.desc}>
+<Base title={T.seoTitle} description={T.desc}>
   <section class="section wrap">
     <header class="intro">
       <div>

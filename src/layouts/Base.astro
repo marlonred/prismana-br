@@ -4,11 +4,23 @@ import '../styles/global.css';
 import { SITE_NAME, OFFICIAL_NOTICE, url } from '../config';
 import { LAYOUT, href, langOf, switchPath } from '../i18n';
 
-interface Props { title?: string; description?: string; image?: string }
+import { jsonLdText } from '../lib/seo';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Imagem de compartilhamento; sem ela, vai a arte padrão do site. */
+  image?: string;
+  /** "article" nos guias; o resto é "website". */
+  type?: 'website' | 'article';
+  /** Dados estruturados (schema.org) da página. */
+  jsonLd?: Record<string, unknown>;
+}
+const DEFAULT_OG_IMAGE = 'img/brand/og-default.jpg';
 const lang = langOf(Astro.url.pathname);
 const L = LAYOUT[lang];
 const other = lang === 'pt' ? 'en' : 'pt';
-const { title, description = L.tagline, image } = Astro.props;
+const { title, description = L.tagline, image = DEFAULT_OG_IMAGE, type = 'website', jsonLd } = Astro.props;
 const fullTitle = title ? `${title} | ${SITE_NAME}` : `${SITE_NAME}: ${L.homeTitle}`;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const here = Astro.url.pathname;
@@ -21,7 +33,7 @@ const canonical = new URL(here, Astro.site);
 const is404 = /\/404(\.html|\/)?$/.test(here);
 const switchHref = is404 ? href(other) : switchPath(here, other);
 const alt = { pt: new URL(switchPath(here, 'pt'), Astro.site).href, en: new URL(switchPath(here, 'en'), Astro.site).href };
-const ogImage = image ? new URL(url(image), Astro.site).href : undefined;
+const ogImage = new URL(url(image), Astro.site).href;
 ---
 <!doctype html>
 <html lang={L.htmlLang}>
@@ -38,13 +50,15 @@ const ogImage = image ? new URL(url(image), Astro.site).href : undefined;
     <link rel="icon" href={url('favicon-64.png')} type="image/png" sizes="64x64" />
     <link rel="apple-touch-icon" href={url('apple-touch-icon.png')} />
     <meta name="theme-color" content="#1b1f4b" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={canonical.href} />
     <meta property="og:locale" content={L.ogLocale} />
     <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    {ogImage && <meta property="og:image" content={ogImage} />}
-    <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {jsonLd && <script type="application/ld+json" set:html={jsonLdText(jsonLd)} />}
     <slot name="head" />
   </head>
   <body>

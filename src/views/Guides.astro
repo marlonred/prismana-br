@@ -5,8 +5,8 @@ import { href, langOf, formatDay } from '../i18n';
 
 const lang = langOf(Astro.url.pathname);
 const T = {
-  pt: { title: 'Guias', desc: 'Guias de Aniimo em português, com fonte e data de revisão.', lede: 'Explicações curtas e práticas, escritas em português a partir das fontes oficiais e da comunidade.', revised: 'Revisado em' },
-  en: { title: 'Guides', desc: 'Aniimo guides with sources and review dates.', lede: 'Short, practical explanations, written from official and community sources.', revised: 'Reviewed on' },
+  pt: { title: 'Guias', desc: 'Guias de Aniimo em português: como montar um time, como criar Aniimo e o que fazer na virada de temporada, com fonte e data de revisão.', lede: 'Explicações curtas e práticas, escritas em português a partir das fontes oficiais e da comunidade.', revised: 'Revisado em' },
+  en: { title: 'Guides', desc: 'Aniimo guides: how to build a team, how to build each Aniimo and what to do when the season changes, with sources and review dates.', lede: 'Short, practical explanations, written from official and community sources.', revised: 'Reviewed on' },
 }[lang];
 const guias = (await getCollection(lang === 'en' ? 'guides' : 'guias')).sort((a, b) => b.data.updated.getTime() - a.data.updated.getTime());
 ---

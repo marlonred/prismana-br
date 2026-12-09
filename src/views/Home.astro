@@ -7,7 +7,9 @@ import ServerClock from '../components/ServerClock.astro';
 import LimitedSpotlight from '../components/LimitedSpotlight.astro';
 import { creatures, events, news, patch, OFFICIAL_NEWS, buildTime, dataUpdated, tierEntries } from '../lib/data';
 import { sortForDisplay, statusOf } from '../lib/events';
-import { href, langOf, formatDay, periodText, STATUS_TEXT, tr, trList } from '../i18n';
+import { href, langOf, formatDay, periodText, STATUS_TEXT, tr, trList, LAYOUT } from '../i18n';
+import { websiteJsonLd } from '../lib/seo';
+import { SITE_NAME } from '../config';
 
 const featured = sortForDisplay(events, buildTime).filter((e) => statusOf(e, buildTime) !== 'encerrado');
 // Prévia da Anidex: os Aniimo do topo da tier list (forma básica), com arte oficial.
@@ -36,7 +38,7 @@ const T = {
   },
 }[lang];
 ---
-<Base>
+<Base jsonLd={websiteJsonLd({ name: SITE_NAME, url: new URL(href(lang), Astro.site).href, description: LAYOUT[lang].tagline, lang })}>
   <Hero />
 
   <section class="section wrap" aria-labelledby="hoje">

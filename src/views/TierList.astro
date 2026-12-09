@@ -11,6 +11,7 @@ const lang = langOf(Astro.url.pathname);
 const T = {
   pt: {
     tiers: ['Os mais fortes agora', 'Ótimos em quase todo time', 'Bons com o time certo', 'Situacionais ou de começo de jogo'],
+    seoTitle: 'Tier list de Aniimo',
     desc: 'Tier list de Aniimo em português: consenso de quatro fontes atualizadas, com a posição de cada fonte e a data.',
     lede: 'Média de quatro tier lists públicas. Cada fonte usa uma escala própria; convertemos todas para a mesma nota e mostramos onde cada uma colocou o Aniimo. Passe o mouse ou toque para ver os votos.',
     revised: 'Revisada em', note: 'As fontes são de outubro e novembro de 2026; a Temporada 2 pode mudar o meta.',
@@ -20,6 +21,7 @@ const T = {
   },
   en: {
     tiers: ['Strongest right now', 'Great in almost any team', 'Good with the right team', 'Situational or early game'],
+    seoTitle: 'Aniimo tier list',
     desc: 'Aniimo tier list: consensus of four up-to-date sources, with where each source placed every Aniimo and the date.',
     lede: 'The average of four public tier lists. Each source uses its own scale; we convert them all to one score and show where each source placed the Aniimo. Hover or tap to see the votes.',
     revised: 'Reviewed on', note: 'Sources are from October and November 2026; Season 2 may shift the meta.',
@@ -36,7 +38,7 @@ const thumb = (e: (typeof tierEntries)[number]) => {
   return headOf(e.creature);
 };
 ---
-<Base title="Tier list" description={T.desc}>
+<Base title={T.seoTitle} description={T.desc}>
   <section class="section wrap">
     <header class="intro">
       <h1>Tier list</h1>

@@ -2,6 +2,8 @@
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { href, langOf, formatDay } from '../i18n';
+import { articleJsonLd } from '../lib/seo';
+import { SITE_NAME } from '../config';
 
 import type { CollectionEntry } from 'astro:content';
 interface Props { g: CollectionEntry<'guias'> | CollectionEntry<'guides'> }
@@ -13,7 +15,15 @@ const T = {
   en: { nav: 'Breadcrumb', guides: 'Guides', revised: 'Reviewed on', sources: 'Sources:' },
 }[lang];
 ---
-<Base title={g.data.title} description={g.data.description}>
+<Base title={g.data.title} description={g.data.description} type="article" jsonLd={articleJsonLd({
+  headline: g.data.title,
+  description: g.data.description,
+  url: new URL(Astro.url.pathname, Astro.site).href,
+  dateModified: g.data.updated,
+  lang,
+  siteName: SITE_NAME,
+  siteUrl: new URL(href(lang), Astro.site).href,
+})}>
   <article class="section wrap guia">
     <nav class="crumbs" aria-label={T.nav}><a href={href(lang, 'guias/')}>{T.guides}</a></nav>
     <h1>{g.data.title}</h1>
