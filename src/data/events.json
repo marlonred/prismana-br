@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "server": "Americas (UTC-4). O site mostra tudo no horário de Brasília.",
   "serverEn": "Americas (UTC-4). The site shows every time in Brasília time (UTC-3).",
   "season": {
     "current": { "name": "Departure with the Wind", "namePt": "Partida com o Vento", "number": 1, "end": "2026-12-09T19:00:00-04:00" },
-    "next": { "name": "Echoes of the Singing Sea", "namePt": "Ecos do Mar Cantante", "namePtProvisional": true, "number": 2, "start": "2026-12-10T00:00:00-03:00", "timeNote": "após a manutenção de atualização", "timeNoteEn": "after the update maintenance" }
+    "next": { "name": "Echoes of the Singing Sea", "namePt": "Ecos do Mar que Canta", "number": 2, "part": 1, "start": "2026-12-10T03:00:00-04:00", "end": "2027-01-20T19:59:00-04:00", "timeNote": "fim previsto da manutenção; pode mudar conforme o andamento", "timeNoteEn": "planned end of maintenance; may change depending on progress" }
   },
   "items": [
     {
@@ -60,29 +60,147 @@
       "source": { "name": "Anúncio oficial na Steam (03/12)", "nameEn": "Official announcement on Steam (Dec 3)", "url": "https://store.steampowered.com/news/app/4126040" }
     },
     {
-      "slug": "temporada-2-ecos-do-mar-cantante",
-      "title": "Temporada 2: Ecos do Mar Cantante",
-      "titleEn": "Season 2: Echoes of the Singing Sea",
-      "kind": "temporada",
-      "start": "2026-12-10T00:00:00-03:00",
-      "end": null,
-      "timeNote": "após a manutenção de atualização",
-      "timeNoteEn": "after the update maintenance",
-      "summary": "A segunda temporada (Echoes of the Singing Sea) começa em 10/12 em todos os servidores, logo depois da manutenção. O nome em português é provisório até aparecer no jogo.",
-      "summaryEn": "The second season starts on Dec 10 on all servers, right after maintenance.",
+      "slug": "manutencao-temporada-2",
+      "title": "Manutenção da atualização da Temporada 2",
+      "titleEn": "Season 2 update maintenance",
+      "kind": "manutencao",
+      "start": "2026-12-09T19:00:00-04:00",
+      "end": "2026-12-10T03:00:00-04:00",
+      "timeNote": "a duração real pode mudar conforme o andamento",
+      "timeNoteEn": "the actual duration may change depending on progress",
+      "summary": "O jogo fica fora do ar das 20:00 de 9/12 às 04:00 de 10/12 (Brasília), no mesmo instante nos três servidores. Depois, reinicie o cliente para baixar a versão nova.",
+      "summaryEn": "The game is offline from Dec 9, 20:00 to Dec 10, 04:00 (Brasília time, UTC-3), at the same moment on all three servers. Afterwards, restart the client to get the new version.",
       "details": [
-        "Irisalis continua obtenível no novo evento Vow of Reunion, usando as Pétalas de Irisalis que você já tem.",
-        "Quem já abriu a Fenda e ainda não capturou Irisalis pode capturá-la durante o Vow of Reunion.",
-        "Quem tem a Aniipod Lendária de Irisalis ou a de Departure with the Wind sem usar continua podendo usá-la.",
-        "Estoques e limites de compra da Loja de Selos reiniciam com a atualização."
+        "Américas: 9/12 das 19:00 às 03:00 de 10/12 (UTC-4). Europa: 9/12 das 23:00 às 07:00 de 10/12 (UTC+0). Ásia-Pacífico: 10/12 das 07:00 às 15:00 (UTC+8).",
+        "Compensação: 500 de Cintilância (Glimmer) para quem se registrar antes da atualização da Temporada 3."
       ],
       "detailsEn": [
-        "Irisalis can still be obtained in the new Vow of Reunion event, using the Irisalis Petals you already have.",
-        "If you have already opened the Rift but have not caught Irisalis yet, you can catch her during Vow of Reunion.",
-        "If you have an unused Irisalis Legendary Aniipod or Departure with the Wind Legendary Aniipod, you can still use it.",
-        "Stamp Shop stock and purchase limits reset with the update."
+        "Americas: Dec 9, 19:00 to Dec 10, 03:00 (UTC-4). Europe: Dec 9, 23:00 to Dec 10, 07:00 (UTC+0). Asia-Pacific: Dec 10, 07:00 to 15:00 (UTC+8).",
+        "Compensation: 500 Glimmer for players who register before the Season 3 update."
       ],
-      "source": { "name": "Anúncio oficial na Steam (03/12)", "nameEn": "Official announcement on Steam (Dec 3)", "url": "https://store.steampowered.com/news/app/4126040" }
+      "source": { "name": "Aviso oficial de atualização (aniimo.com, 08/12)", "nameEn": "Official update notice (aniimo.com, Dec 8)", "url": "https://www.aniimo.com/pt/newslist/detail/100390", "urlEn": "https://www.aniimo.com/newslist/detail/100386" }
+    },
+    {
+      "slug": "temporada-2-ecos-do-mar-que-canta",
+      "title": "Temporada 2: Ecos do Mar que Canta, Parte I",
+      "titleEn": "Season 2: Echoes of the Singing Sea, Part I",
+      "kind": "temporada",
+      "start": "2026-12-10T03:00:00-04:00",
+      "end": "2027-01-20T19:59:00-04:00",
+      "timeNote": "começa no fim da manutenção",
+      "timeNoteEn": "starts when maintenance ends",
+      "summary": "A primeira parte da segunda temporada vai de 10/12 a 20/01 (até 20:59 de Brasília, no mesmo instante nos três servidores). Traz 69 Aniimo novos, quatro áreas nas Ilhas Sussurrantes e um passe novo com Frostwingel.",
+      "summaryEn": "The first part of the second season runs from Dec 10 to Jan 20 (until 20:59 Brasília time, at the same moment on all three servers). It brings 69 new Aniimo, four areas in the Whisperwake Isles and a new pass featuring Frostwingel.",
+      "details": [
+        "Manual do Companheiro (passe) com Frostwingel e Frostwingel Prismana; a edição Avançada dá a forma Prismana com Potencial Perfeito.",
+        "Conquista da Temporada entra numa fase nova, com Malevsera Prismana como Aniimo exclusivo.",
+        "Loja de Selos troca o estoque e ganha acessórios novos. O selo da temporada passa a ser o Selo Azure; cada Selo Windchaser que sobrar vira 2.000 Créditos pelo correio.",
+        "Jornada Lendária: Reencontro Lendário traz de volta partes de jornadas lendárias anteriores.",
+        "Pesquisa de Campo: Investigar a Anomalia fica fixa no jogo. Escolha uma área por semana (troca só no reset de segunda, 04:00 do servidor) para ganhar Fichas Lendárias; Aniimo Anormais capturados vêm com Potencial no mínimo Elite.",
+        "Evento de login Abertura do Mar que Canta, até o fim da Parte I: Cubos Cintilantes, Cristais Cintilantes, Ovos Cintilantes e Aniicápsulas Ultra.",
+        "No Lar, a temporada Ode Estrelagélida vai até o fim da Parte I, com móveis Starfrost Nights, o veículo Starfrost Journey e duas plantações novas (Frostpine e Baby Ginger). Exige motorhome nível 10."
+      ],
+      "detailsEn": [
+        "Companion Handbook (pass) featuring Frostwingel and Prismana Frostwingel; the Advanced Edition gives the Prismana form with Perfect Potential.",
+        "Season Achievement enters a new phase, with Prismana Malevsera as the exclusive Aniimo.",
+        "The Stamp Shop changes its stock and adds new accessories. The season stamp becomes the Azure Stamp; every leftover Windchaser Stamp becomes 2,000 Credits by mail.",
+        "Legendary Journey: A Legendary Reunion brings back parts of earlier legendary journeys.",
+        "Field Research: Investigate the Anomaly becomes permanent. Pick one area per week (you can only switch at the Monday reset, 04:00 server time) to earn Legendary Tokens; Abnormal Aniimo you catch come with at least Elite Potential.",
+        "Overture of Singing Sea login event, until the end of Part I: Sparkling Cubes, Sparkling Crystals, Sparkling Eggs and Aniipod Ultras.",
+        "At Home, the Starfrost Ode season runs until the end of Part I, with Starfrost Nights furniture, the Starfrost Journey vehicle and two new crops (Frostpine and Baby Ginger). Requires RV level 10."
+      ],
+      "source": { "name": "Aviso oficial de atualização (aniimo.com, 08/12)", "nameEn": "Official update notice (aniimo.com, Dec 8)", "url": "https://www.aniimo.com/pt/newslist/detail/100390", "urlEn": "https://www.aniimo.com/newslist/detail/100386" }
+    },
+    {
+      "slug": "abundancia-arterial",
+      "title": "Abundância Arterial: Prismana sazonais por semana",
+      "titleEn": "Vein Abundance: weekly seasonal Prismana",
+      "kind": "evento",
+      "start": "2026-12-11T04:00:00-04:00",
+      "end": "2027-01-18T03:59:00-04:00",
+      "servers": {
+        "eu": { "start": "2026-12-11T04:00:00+00:00", "end": "2027-01-18T03:59:00+00:00" },
+        "asia": { "start": "2026-12-11T04:00:00+08:00", "end": "2027-01-18T03:59:00+08:00" }
+      },
+      "summary": "Uma área por fase recebe mais Aniimo Nova e mais Energia Prismática, e quatro Prismana sazonais (Scrubbit, Jartillary, Stashix e Stromp) aparecem um por semana a partir de 14/12. Datas abaixo pelo servidor das Américas, em Brasília.",
+      "summaryEn": "One area per phase gets more Nova Aniimo and more Prismatic Energy, and four seasonal Prismana (Scrubbit, Jartillary, Stashix and Stromp) show up one per week starting Dec 14. Dates below are for the Americas server, in Brasília time (UTC-3).",
+      "details": [
+        "Nos fins de semana, as 3 primeiras vezes que você usa Nutrir na área do evento têm chance bem maior de Aniimo Nova; colher Frutas de Veio lá rende 50% a mais de Energia Prismática.",
+        "14/12 a 21/12: Scrubbit Prismana em Rosy Mirelands e Nimbus Fields.",
+        "21/12 a 28/12: Jartillary Prismana em Tidehaze Isle e Zephyrus Landbridge.",
+        "28/12 a 04/01: Stashix Prismana em Sunset Shoals e Argent Strait.",
+        "04/01 a 11/01: Stromp Prismana em Frostbound Reaches e Beast Fang Ridge.",
+        "11/01 a 18/01: os quatro aparecem nas suas áreas ao mesmo tempo.",
+        "Cada fase vira às 05:00 de segunda em Brasília no servidor das Américas (04:00 do servidor). Na Europa vira à 01:00 de Brasília; na Ásia-Pacífico, às 17:00 de domingo.",
+        "Requisito: Estudante II."
+      ],
+      "detailsEn": [
+        "On weekends, the first 3 times you use Nurture in the event area have a much higher chance of Nova Aniimo; harvesting Veinfruit there gives 50% more Prismatic Energy.",
+        "Dec 14 to Dec 21: Prismana Scrubbit in Rosy Mirelands and Nimbus Fields.",
+        "Dec 21 to Dec 28: Prismana Jartillary on Tidehaze Isle and at Zephyrus Landbridge.",
+        "Dec 28 to Jan 4: Prismana Stashix in Sunset Shoals and Argent Strait.",
+        "Jan 4 to Jan 11: Prismana Stromp in Frostbound Reaches and Beast Fang Ridge.",
+        "Jan 11 to Jan 18: all four show up in their areas at the same time.",
+        "Each phase switches on Monday at 05:00 Brasília time on the Americas server (04:00 server time). In Europe it switches at 01:00 Brasília time; in Asia-Pacific, at 17:00 on Sunday.",
+        "Requirement: Student II."
+      ],
+      "source": { "name": "Aviso oficial de atualização (aniimo.com, 08/12)", "nameEn": "Official update notice (aniimo.com, Dec 8)", "url": "https://www.aniimo.com/pt/newslist/detail/100390", "urlEn": "https://www.aniimo.com/newslist/detail/100386" }
+    },
+    {
+      "slug": "tempestra-lendaria",
+      "title": "Tempestra, nova Aniimo Lendária",
+      "titleEn": "Tempestra, a new Legendary Aniimo",
+      "kind": "evento",
+      "start": "2026-12-18T10:00:00-04:00",
+      "end": "2027-03-04T07:59:00-04:00",
+      "servers": {
+        "eu": { "start": "2026-12-18T10:00:00+00:00", "end": "2027-03-04T07:59:00+00:00" },
+        "asia": { "start": "2026-12-18T10:00:00+08:00", "end": "2027-03-04T07:59:00+08:00" }
+      },
+      "summary": "A Jornada Lendária da temporada começa em 18/12 às 11:00 de Brasília (servidor das Américas). Junte Ecos do Mar, com limite semanal, para fabricar a Aniicápsula Lendária de Tempestra e abrir a Fenda dela.",
+      "summaryEn": "The season's Legendary Journey starts on Dec 18 at 11:00 Brasília time (Americas server). Collect Echoes of the Sea, which have a weekly cap, to craft Tempestra's Legendary Aniipod and open her Rift.",
+      "details": [
+        "Depois de fabricar a Aniicápsula de Tempestra, gaste mais Ecos do Mar numa segunda Aniicápsula (Echoes of the Singing Sea): a captura é garantida, Cintilante, com Potencial Inato Perfeito e o efeito exclusivo da temporada.",
+        "Com Tempestra no time você libera a Transmog exclusiva dela.",
+        "Início em outros servidores: Europa às 07:00 de 18/12 e Ásia-Pacífico às 23:00 de 17/12, em Brasília. Fim: 4/3 às 08:59 (Américas), 04:59 (Europa) e 20:59 de 3/3 (Ásia-Pacífico), em Brasília.",
+        "Requisito: Estudante I."
+      ],
+      "detailsEn": [
+        "After crafting Tempestra's Aniipod, spend more Echoes of the Sea on a second Aniipod (Echoes of the Singing Sea): the catch is guaranteed, Sparkling, with Perfect Innate Potential and the season's exclusive effect.",
+        "With Tempestra as your companion, you unlock her exclusive Transmog.",
+        "Start on other servers: Europe at 07:00 on Dec 18 and Asia-Pacific at 23:00 on Dec 17, Brasília time. End: Mar 4 at 08:59 (Americas), 04:59 (Europe) and Mar 3 at 20:59 (Asia-Pacific), Brasília time.",
+        "Requirement: Student I."
+      ],
+      "source": { "name": "Aviso oficial de atualização (aniimo.com, 08/12)", "nameEn": "Official update notice (aniimo.com, Dec 8)", "url": "https://www.aniimo.com/pt/newslist/detail/100390", "urlEn": "https://www.aniimo.com/newslist/detail/100386" }
+    },
+    {
+      "slug": "desejos-estrelagelidos",
+      "title": "Desejos Estrelagélidos: Aniimo com traje de festa",
+      "titleEn": "Starfrost Wishes: festive Aniimo",
+      "kind": "evento",
+      "start": "2026-12-18T10:00:00-04:00",
+      "end": "2027-01-20T19:59:00-04:00",
+      "servers": {
+        "eu": { "start": "2026-12-18T10:00:00+00:00", "end": "2027-01-20T23:59:00+00:00" },
+        "asia": { "start": "2026-12-18T10:00:00+08:00", "end": "2027-01-21T07:59:00+08:00" }
+      },
+      "summary": "Evento de fim de ano de 18/12 a 20/01. Todo dia abre um local diferente com um tipo de Aniimo em traje festivo para capturar e trocar por Flores Estrelagélidas.",
+      "summaryEn": "Year-end event from Dec 18 to Jan 20. Every day a different spot opens with one kind of festively dressed Aniimo to catch and turn into Starfrost Flowers.",
+      "details": [
+        "O local do dia abre às 04:00 do servidor (05:00 de Brasília nas Américas) e aparece na tela do evento. Capturar Aniimo festivos ou pegar Ovos festivos dá Flores Estrelagélidas, com limite diário.",
+        "A primeira captura de cada Aniimo festivo preenche a Crônica Estrelagélida, que tem recompensas por marco.",
+        "Tarefas do evento dão Pontos de Celebração, com prêmios pela sua soma e pela soma do servidor inteiro.",
+        "Fim no mesmo instante nos três servidores: 20/01 às 20:59 de Brasília. Início às 11:00 de 18/12 nas Américas, 07:00 na Europa e 23:00 de 17/12 na Ásia-Pacífico (Brasília).",
+        "Requisito: Estudante I."
+      ],
+      "detailsEn": [
+        "The spot of the day opens at 04:00 server time (05:00 Brasília time on Americas) and shows on the event screen. Catching festive Aniimo or picking up festive Eggs gives Starfrost Flowers, with a daily cap.",
+        "Your first catch of each festive Aniimo fills the Starfrost Chronicle, which has milestone rewards.",
+        "Event tasks give Celebration Points, with prizes for your own total and for the whole server's total.",
+        "It ends at the same moment on all three servers: Jan 20 at 20:59 Brasília time. It starts at 11:00 on Dec 18 on Americas, 07:00 on Europe and 23:00 on Dec 17 on Asia-Pacific (Brasília time).",
+        "Requirement: Student I."
+      ],
+      "source": { "name": "Aviso oficial de atualização (aniimo.com, 08/12)", "nameEn": "Official update notice (aniimo.com, Dec 8)", "url": "https://www.aniimo.com/pt/newslist/detail/100390", "urlEn": "https://www.aniimo.com/newslist/detail/100386" }
     }
   ],
   "patch": {
