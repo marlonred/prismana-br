@@ -13,6 +13,7 @@ test('todo item do catálogo tem grupo válido, nomes e textos nos dois idiomas'
     assert.ok(ITEM_GROUPS.includes(it.group), `${k}: grupo "${it.group}"`);
     for (const f of ['name', 'namePt', 'base', 'baseEn', 'effect', 'effectEn']) assert.ok(it[f], `${k}: falta ${f}`);
     if (it.obtain) assert.ok(it.obtainEn, `${k}: falta obtainEn`);
+    if (it.rarity) for (const r of ['rare', 'epic', 'legendary']) assert.match(it.rarity[r] ?? '', /^\+\d+(\.\d+)?%?$/, `${k}: raridade ${r}`);
   }
 });
 

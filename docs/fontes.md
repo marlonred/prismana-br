@@ -28,7 +28,7 @@ As [Aniimo Derivative Works Guidelines](https://www.aniimo.com/aniimo-derivative
 | AniimoData (aniimodata.com) | ícones dos itens transportados (arte do jogo, ©Pawprint) | `public/img/items/`, com crédito na ficha. Os Termos só proíbem republicar os textos e tabelas deles e coleta pesada; baixe só os ícones que a ficha usa, com pausa. A GameWith também tem os ícones, mas os Termos dela proíbem copiar conteúdo |
 | Wiki oficial, aviso de fim da Temporada 1 na Steam, GAMES.GG, GameWith, AniimoVerse, Crit Pick | como obter cada forma Prismana | `src/data/prismana.json` (habitat e "Season 1 Keepsakes" vêm da Wiki; o resto, com fonte e data) |
 | Vídeos do YouTube | guias, tier list, builds, dicas | skill `guia-aniimo` (título, descrição, capítulos e legenda via yt-dlp), com crédito e data |
-| Prints do jogo enviados por você | Sparkling e o que a wiki não mostra | `src/data/creatures.manual.json` |
+| Prints do jogo enviados por você | Sparkling e o que a wiki não mostra; ícones e números dos itens da Temporada 2 | `src/data/creatures.manual.json`, `public/img/items/`, `src/data/items.json` |
 
 Canais do YouTube acompanhados: PK Doomy, Glowbugs TV, Lex e AniimoSync (citados pela tier list do aniimoguide.com), menaceFT (times por Aniimo), ZakkuVerse (sistemas de progressão) e Iamabunny (itens). Acrescente aqui os que você quiser priorizar.
 

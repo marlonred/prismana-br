@@ -8,6 +8,8 @@ export type ItemGroup = (typeof ITEM_GROUPS)[number];
 export interface CatalogItem {
   name: string; namePt: string; group: ItemGroup;
   base: string; baseEn?: string; season?: number;
+  /** Bônus do efeito base em cada raridade (ex.: "+5%"), quando conhecido. */
+  rarity?: { rare: string; epic: string; legendary: string };
   effect: string; effectEn?: string; obtain?: string; obtainEn?: string; img?: string;
 }
 interface Pick { items: string[]; source: string }

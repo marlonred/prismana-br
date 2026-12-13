@@ -39,6 +39,7 @@ const T = {
     game: 'indicado pelo jogo', community: 'indicado pela comunidade', more: (n: number) => `ver mais ${n}`,
     legend: 'Borda dourada: build recomendada pelo jogo. Sem borda: indicação da comunidade.',
     noIcon: 'Ícone ainda não publicado',
+    byRarity: 'Bônus por raridade', rarities: { rare: 'Raro', epic: 'Épico', legendary: 'Lendário' },
     notes: 'Fontes', srcText: 'Efeitos resumidos com nossas palavras a partir de',
   },
   en: {
@@ -64,6 +65,7 @@ const T = {
     game: 'game\'s pick', community: 'community pick', more: (n: number) => `${n} more`,
     legend: 'Gold ring: the game\'s recommended build. No ring: community pick.',
     noIcon: 'Icon not published yet',
+    byRarity: 'Bonus by rarity', rarities: { rare: 'Rare', epic: 'Epic', legendary: 'Legendary' },
     notes: 'Sources', srcText: 'Effects summarised in our own words from',
   },
 }[lang];
@@ -124,6 +126,11 @@ const srcs = SRC_IDS.filter((id) => itemSources[id]).map((id) => ({ ...itemSourc
                 </div>
               </header>
               <p class="base"><span>{T.base}</span> {tr(it, 'base', lang)}</p>
+              {it.rarity && (
+                <ul class="rarity tnum" aria-label={T.byRarity}>
+                  {(['rare', 'epic', 'legendary'] as const).map((r) => <li data-r={r}><span>{T.rarities[r]}</span> {it.rarity![r]}</li>)}
+                </ul>
+              )}
               <p class="effect">{tr(it, 'effect', lang)}</p>
               {it.obtain && <p class="obtain"><strong>{T.obtain}:</strong> {tr(it, 'obtain', lang)}</p>}
               <div class="users">
@@ -221,6 +228,12 @@ const srcs = SRC_IDS.filter((id) => itemSources[id]).map((id) => ({ ...itemSourc
   .base { margin: 0; font-size: var(--t-sm); color: var(--sparkle); }
   .base span { color: var(--foam-dim); }
   .base span::after { content: ':'; }
+  .rarity { list-style: none; margin: -0.2rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem; font-size: 0.78rem; }
+  .rarity li { padding: 0.12rem 0.55rem; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--rc) 55%, transparent); background: color-mix(in srgb, var(--rc) 16%, transparent); }
+  .rarity li span { color: var(--foam-dim); font-weight: 500; }
+  .rarity [data-r='rare'] { --rc: #6fb6ff; }
+  .rarity [data-r='epic'] { --rc: #b98cff; }
+  .rarity [data-r='legendary'] { --rc: #ffc85a; }
   .effect { margin: 0; }
   .obtain { margin: 0; font-size: var(--t-sm); color: var(--foam-dim); }
   .obtain strong { color: var(--foam); }
