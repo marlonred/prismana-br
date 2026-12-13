@@ -27,6 +27,14 @@ const T = {
       'Um item Lendário no nível 15 pode virar contrato e aprimorar a habilidade central do Aniimo.',
       'Na ficha de cada Aniimo da Anidex aparece o item que o jogo recomenda e as alternativas da comunidade.',
     ],
+    whereTitle: 'Onde conseguir itens',
+    where: [
+      ['Alfas', 'Cada Alfa de item derruba até três itens fixos e Núcleos de Item. Cada item abaixo diz qual Alfa o dá. Dá para voltar e enfrentar de novo.'],
+      ['Raridade pelo seu título', 'O que cai depende do título do jogador: até Student II, só Raro; de Student III a Wayfarer II, 75% Raro e 25% Épico; de Wayfarer III em diante, 80% Épico e 20% Lendário.'],
+      ['Baús', 'Baús espalhados pelo mundo também podem ter qualquer item transportado.'],
+      ['Pacotes', 'O Pacote de Itens do Destino (Holo-Shop, 400 Pontos de Treino) sorteia um de quatro itens. No marco de 90 pontos do Treino de Elite vem um Pacote Avançado para escolher um entre quatro itens Lendários.'],
+      ['Conferir no jogo', 'Guia do Instituto > Desafio Aniimo > Desafio Alfa (Item Transportado) mostra cada Alfa e o que ele dá. Os itens só podem ser equipados a partir do título Student III.'],
+    ] as [string, string][],
     groups: {
       dano: ['Dano', 'Para DPS: mais ATQ, crítico, Ultimate ou ataque básico.'],
       quebra: ['Quebra', 'Enchem a barra de quebra mais rápido.'],
@@ -54,6 +62,14 @@ const T = {
       'A Legendary item at level 15 can be bound by contract to enhance the Aniimo\'s core skill.',
       'Each Aniimo\'s page in the Anidex shows the item the game recommends and the community alternatives.',
     ],
+    whereTitle: 'Where to get items',
+    where: [
+      ['Alphas', 'Each held-item Alpha drops up to three fixed items plus Held Item Cores. Every item below says which Alpha gives it. You can come back and fight them again.'],
+      ['Rarity by your title', 'What drops depends on your player title: up to Student II, Rare only; Student III to Wayfarer II, 75% Rare and 25% Epic; Wayfarer III onwards, 80% Epic and 20% Legendary.'],
+      ['Chests', 'Chests around the world can also hold any held item.'],
+      ['Packs', 'The Destiny Held Item Pack (Holo-Shop, 400 Training Points) rolls one of four items. The 90-point Elite Training milestone gives an Advanced Held Item Pack to pick one of four Legendary items.'],
+      ['Check in game', 'Institute Guide > Aniimo Challenge > Alpha Challenge (Held Item) shows each Alpha and what it drops. Held items unlock at the Student III title.'],
+    ] as [string, string][],
     groups: {
       dano: ['Damage', 'For DPS: more ATK, crits, Ultimate or basic attack damage.'],
       quebra: ['Break', 'Fill the break bar faster.'],
@@ -73,7 +89,7 @@ const T = {
 }[lang];
 const total = Object.keys(itemCatalog).length;
 // Fontes que dizem o que o item faz ou quem usa (as de times específicos ficam na ficha).
-const SRC_IDS = ['jogo-aniimoguide', 'aniimoguide-itens', 'lumgg-itens', 'aniimo-guide-itens', 'thegamer-itens', 'iamabunny-yt', 'allthingshow', 'gamewith-itens'];
+const SRC_IDS = ['jogo-aniimoguide', 'aniimoguide-itens', 'lumgg-itens', 'aniimo-guide-itens', 'thegamer-itens', 'allthings-alfas', 'allthings-raridade', 'dailyaniimo-jabster', 'metaforge-pacote', 'gamerant-itens', 'iamabunny-yt', 'allthingshow', 'gamewith-itens'];
 const srcs = SRC_IDS.filter((id) => itemSources[id]).map((id) => ({ ...itemSources[id], url: itemSources[id].url.replace('/aniidex/<slug>', '/aniidex') }));
 ---
 <Base title={T.title} description={T.desc}>
@@ -95,6 +111,15 @@ const srcs = SRC_IDS.filter((id) => itemSources[id]).map((id) => ({ ...itemSourc
           </a>
         ))}
       </nav>
+    </div>
+  </section>
+
+  <section class="wrap where-wrap" aria-labelledby="onde">
+    <div class="where panel">
+      <h2 id="onde" class="h-small">{T.whereTitle}</h2>
+      <dl>
+        {T.where.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}
+      </dl>
     </div>
   </section>
 
@@ -134,7 +159,7 @@ const srcs = SRC_IDS.filter((id) => itemSources[id]).map((id) => ({ ...itemSourc
                 </ul>
               )}
               <p class="effect">{tr(it, 'effect', lang)}</p>
-              {it.obtain && <p class="obtain"><strong>{T.obtain}:</strong> {tr(it, 'obtain', lang)}</p>}
+              {it.obtain && <div class="obtain"><p class="obtain-t">{T.obtain}</p><p>{tr(it, 'obtain', lang)}</p></div>}
               <div class="users">
                 <h4>{T.users} {users.length > 0 && <span class="tnum muted">({users.length})</span>}</h4>
                 {users.length === 0 ? <p class="muted none">{T.none}</p> : (
@@ -238,8 +263,14 @@ const srcs = SRC_IDS.filter((id) => itemSources[id]).map((id) => ({ ...itemSourc
   .rarity [data-r='epic'] { --rc: #b98cff; }
   .rarity [data-r='legendary'] { --rc: #ffc85a; }
   .effect { margin: 0; font-size: 1.12rem; line-height: 1.55; }
-  .obtain { margin: 0; font-size: var(--t-md); color: var(--foam-dim); }
-  .obtain strong { color: var(--foam); }
+  .obtain { padding: 0.7rem 0.9rem; border-radius: 14px; background: rgb(243 238 255 / 0.05); border: 1px solid var(--line); }
+  .obtain p { margin: 0; font-size: var(--t-sm); color: var(--foam-dim); line-height: 1.5; }
+  .obtain .obtain-t { margin-bottom: 0.25rem; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--breeze); }
+  .where-wrap { padding-bottom: 1rem; }
+  .where h2 { margin: 0 0 0.9rem; }
+  .where dl { margin: 0; display: grid; gap: 0.9rem 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+  .where dt { font-weight: 700; margin-bottom: 0.2rem; }
+  .where dd { margin: 0; color: var(--foam-dim); font-size: var(--t-sm); line-height: 1.5; }
   .users { margin-top: auto; padding-top: 0.6rem; border-top: 1px solid var(--line); }
   .users h4 { margin: 0 0 0.6rem; font-size: var(--t-md); font-weight: 600; }
   .none { margin: 0; font-size: var(--t-sm); }
