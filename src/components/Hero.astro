@@ -18,7 +18,7 @@ const T = {
     group: 'Virada de temporada',
     ends: part ? `A Parte ${part} da Temporada ${current.number} termina em` : `A Temporada ${current.number} termina em`,
     brt: 'horário de Brasília',
-    next: next ? `Temporada ${next.number}: ${next.namePt}` : '', checklist: 'O que fazer antes de virar', dex: 'Abrir a Anidex',
+    next: next ? `Temporada ${next.number}: ${next.namePt}` : '', checklist: 'Temporada 2: o que fazer primeiro', dex: 'Abrir a Anidex',
     kicker: 'Forma Prismana', cta: 'ver na Anidex',
   },
   en: {
@@ -28,7 +28,7 @@ const T = {
     group: 'Season change',
     ends: part ? `Season ${current.number} Part ${part} ends in` : `Season ${current.number} ends in`,
     brt: 'Brasília time (UTC-3)',
-    next: next ? `Season ${next.number}: ${next.name}` : '', checklist: 'What to do before the reset', dex: 'Open the Anidex',
+    next: next ? `Season ${next.number}: ${next.name}` : '', checklist: 'Season 2: what to do first', dex: 'Open the Anidex',
     kicker: 'Prismana form', cta: 'see it in the Anidex',
   },
 }[lang];
@@ -77,7 +77,7 @@ const first = showcase[0];
       </div>
 
       <div class="actions">
-        <a class="btn" href={href(lang, 'guias/checklist-virada-de-temporada/')}>{T.checklist}</a>
+        <a class="btn" href={href(lang, 'guias/temporada-2-primeiros-passos/')}>{T.checklist}</a>
         <a class="btn ghost" href={href(lang, 'anidex/')}>{T.dex}</a>
       </div>
     </div>
