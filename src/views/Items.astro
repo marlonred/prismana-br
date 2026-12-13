@@ -118,7 +118,7 @@ const srcs = SRC_IDS.filter((id) => itemSources[id]).map((id) => ({ ...itemSourc
               <header class="card-head">
                 <span class="pic">
                   {it.img
-                    ? <img src={url(it.img)} alt="" width="72" height="72" loading="lazy" decoding="async" />
+                    ? <img src={url(it.img)} alt="" width="100" height="100" loading="lazy" decoding="async" />
                     : <span class="pic-empty" title={T.noIcon} aria-hidden="true">{it.name.charAt(0)}</span>}
                 </span>
                 <div>
@@ -144,7 +144,7 @@ const srcs = SRC_IDS.filter((id) => itemSources[id]).map((id) => ({ ...itemSourc
                       return (
                         <li class:list={{ extra: i >= SHOW }}>
                           <a href={href(lang, `anidex/${u.slug}/`)} class:list={['face', { game: u.byGame }]} title={`${u.creature.name} · ${u.byGame ? T.game : T.community}`}>
-                            {art && <img src={url(art)} alt={u.creature.name} width="44" height="44" loading="lazy" decoding="async" />}
+                            {art && <img src={url(art)} alt={u.creature.name} width="56" height="56" loading="lazy" decoding="async" />}
                           </a>
                         </li>
                       );
@@ -208,46 +208,46 @@ const srcs = SRC_IDS.filter((id) => itemSources[id]).map((id) => ({ ...itemSourc
   .group-head { margin-bottom: 1.25rem; }
   .group-head h2 { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 0.3rem; scroll-margin-top: calc(var(--nav-h) + 1rem); }
   .group-head p { margin: 0; }
-  .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); }
+  .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); }
 
-  .card { display: flex; flex-direction: column; gap: 0.6rem; scroll-margin-top: calc(var(--nav-h) + 1rem); }
+  .card { display: flex; flex-direction: column; gap: 0.8rem; scroll-margin-top: calc(var(--nav-h) + 1rem); }
   .card:target { box-shadow: 0 0 0 2px var(--breeze); }
   .card.fresh { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--prismana) 55%, transparent); }
-  .card-head { display: flex; gap: 0.9rem; align-items: center; }
-  .card-head h3 { margin: 0; font-family: var(--font-body); font-weight: 700; font-size: var(--t-lg); line-height: 1.2; }
-  .alt-name { margin: 0.15rem 0 0; font-size: var(--t-sm); }
+  .card-head { display: flex; gap: 1.1rem; align-items: center; }
+  .card-head h3 { margin: 0; font-family: var(--font-body); font-weight: 700; font-size: 1.5rem; line-height: 1.2; }
+  .alt-name { margin: 0.2rem 0 0; font-size: var(--t-md); }
   .pic {
-    flex: none; width: 72px; height: 72px; display: grid; place-items: center; border-radius: 18px;
+    flex: none; width: 108px; height: 108px; display: grid; place-items: center; border-radius: 24px;
     border: 1px solid color-mix(in srgb, var(--sparkle) 40%, transparent);
     background: radial-gradient(circle at 50% 40%, rgb(255 211 110 / 0.2), rgb(255 211 110 / 0.02) 70%);
   }
-  .pic img { width: 62px; height: 62px; object-fit: contain; filter: drop-shadow(0 4px 8px rgb(0 0 0 / 0.35)); }
-  .pic-empty { font-family: var(--font-display); font-weight: 700; font-size: 1.8rem; color: var(--sparkle); opacity: 0.75; }
+  .pic img { width: 92px; height: 92px; object-fit: contain; filter: drop-shadow(0 4px 8px rgb(0 0 0 / 0.35)); }
+  .pic-empty { font-family: var(--font-display); font-weight: 700; font-size: 2.6rem; color: var(--sparkle); opacity: 0.75; }
   .season {
     display: inline-block; margin-bottom: 0.25rem; padding: 0.1rem 0.55rem; border-radius: 999px; font-size: 0.72rem; font-weight: 700;
     letter-spacing: 0.04em; text-transform: uppercase; color: #2a1640;
     background: linear-gradient(135deg, #ffd36e, #ffb3e6 45%, #9ce8ff);
   }
-  .base { margin: 0; font-size: var(--t-sm); color: var(--sparkle); }
+  .base { margin: 0; font-size: var(--t-md); color: var(--sparkle); }
   .base span { color: var(--foam-dim); }
   .base span::after { content: ':'; }
-  .rarity { list-style: none; margin: -0.2rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem; font-size: 0.78rem; }
+  .rarity { list-style: none; margin: -0.2rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; font-size: 0.88rem; }
   .rarity li { padding: 0.12rem 0.55rem; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--rc) 55%, transparent); background: color-mix(in srgb, var(--rc) 16%, transparent); }
   .rarity li span { color: var(--foam-dim); font-weight: 500; }
   .rarity [data-r='rare'] { --rc: #6fb6ff; }
   .rarity [data-r='epic'] { --rc: #b98cff; }
   .rarity [data-r='legendary'] { --rc: #ffc85a; }
-  .effect { margin: 0; }
-  .obtain { margin: 0; font-size: var(--t-sm); color: var(--foam-dim); }
+  .effect { margin: 0; font-size: 1.12rem; line-height: 1.55; }
+  .obtain { margin: 0; font-size: var(--t-md); color: var(--foam-dim); }
   .obtain strong { color: var(--foam); }
   .users { margin-top: auto; padding-top: 0.6rem; border-top: 1px solid var(--line); }
-  .users h4 { margin: 0 0 0.5rem; font-size: var(--t-sm); font-weight: 600; }
+  .users h4 { margin: 0 0 0.6rem; font-size: var(--t-md); font-weight: 600; }
   .none { margin: 0; font-size: var(--t-sm); }
-  .faces { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+  .faces { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
   .faces li.extra { display: none; }
   .faces.open li.extra { display: block; }
   .face {
-    display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; overflow: hidden;
+    display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; overflow: hidden;
     background: radial-gradient(circle at 50% 35%, #ffffff 0%, #eaf5fd 60%, #cfe6f8 100%);
     box-shadow: 0 0 0 2px rgb(243 238 255 / 0.18); transition: transform 0.15s;
   }
@@ -256,7 +256,7 @@ const srcs = SRC_IDS.filter((id) => itemSources[id]).map((id) => ({ ...itemSourc
   .face:focus-visible { outline: 3px solid var(--breeze); outline-offset: 2px; }
   .face img { width: 100%; height: 100%; object-fit: contain; }
   .more {
-    font: inherit; font-size: var(--t-sm); color: var(--foam); cursor: pointer; padding: 0.35rem 0.7rem; border-radius: 999px;
+    font: inherit; font-size: var(--t-md); color: var(--foam); cursor: pointer; padding: 0.45rem 0.85rem; border-radius: 999px;
     border: 1px solid var(--line); background: rgb(243 238 255 / 0.06);
   }
   .more:hover { background: rgb(243 238 255 / 0.14); }
