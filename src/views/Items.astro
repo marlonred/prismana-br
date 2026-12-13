@@ -1,0 +1,252 @@
+---
+// Itens transportados (Held Items): todos os itens do catálogo, agrupados por função, com efeito,
+// como obter (quando se sabe) e os Aniimo que usam cada um. Dados em src/data/items.json.
+import Base from '../layouts/Base.astro';
+import TypeBadge from '../components/TypeBadge.astro';
+import { url } from '../config';
+import { itemCatalog, itemGroups, itemUsersOf, itemSources, itemImgSource, itemsUpdated } from '../lib/data';
+import { mainArt } from '../lib/creatures';
+import type { ItemGroup } from '../lib/items';
+import { href, langOf, formatDay, tr } from '../i18n';
+
+const lang = langOf(Astro.url.pathname);
+const en = lang === 'en';
+/** Quantos Aniimo aparecem antes do "ver todos". */
+const SHOW = 10;
+/** Função do jogo que cada grupo atende (ícone ao lado do título). */
+const GROUP_ROLES: Record<ItemGroup, string[]> = { dano: ['dps'], quebra: ['break'], energia: ['support', 'regen'], cura: ['heal'], defesa: [] };
+const T = {
+  pt: {
+    title: 'Itens transportados',
+    desc: 'Todos os itens transportados de Aniimo: o que cada um faz, como conseguir e quais Aniimo usam, segundo a build do jogo e a comunidade.',
+    lede: 'O que cada item transportado faz e quem deve carregar. Revisado em',
+    howTitle: 'Como funcionam',
+    how: [
+      'Cada Aniimo carrega um item só. Ele vale enquanto o Aniimo está em campo.',
+      'O item tem um efeito base e fica mais forte quando é melhorado.',
+      'Um item Lendário no nível 15 pode virar contrato e aprimorar a habilidade central do Aniimo.',
+      'Na ficha de cada Aniimo da Anidex aparece o item que o jogo recomenda e as alternativas da comunidade.',
+    ],
+    groups: {
+      dano: ['Dano', 'Para DPS: mais ATQ, crítico, Ultimate ou ataque básico.'],
+      quebra: ['Quebra', 'Enchem a barra de quebra mais rápido.'],
+      energia: ['Energia', 'Para Suporte e Regen: mais REGEN e energia de volta.'],
+      cura: ['Cura', 'Para quem cura o time.'],
+      defesa: ['Defesa', 'Para quem fica na linha de frente: escudo e dano a partir do PV.'],
+    } as Record<ItemGroup, [string, string]>,
+    jump: 'Ir para', items: (n: number) => (n === 1 ? '1 item' : `${n} itens`),
+    base: 'Efeito base', obtain: 'Como obter', s2: 'Temporada', users: 'Quem usa', none: 'Nenhum Aniimo Nova com este item nas fontes que seguimos.',
+    game: 'indicado pelo jogo', community: 'indicado pela comunidade', more: (n: number) => `ver mais ${n}`,
+    legend: 'Borda dourada: build recomendada pelo jogo. Sem borda: indicação da comunidade.',
+    noIcon: 'Ícone ainda não publicado',
+    notes: 'Fontes', srcText: 'Efeitos resumidos com nossas palavras a partir de',
+  },
+  en: {
+    title: 'Held items',
+    desc: 'Every Aniimo held item: what each one does, how to get it and which Aniimo use it, from the game\'s build and the community.',
+    lede: 'What each held item does and who should hold it. Reviewed on',
+    howTitle: 'How they work',
+    how: [
+      'Each Aniimo holds a single item. It works while that Aniimo is deployed.',
+      'Every item has a base effect and gets stronger when upgraded.',
+      'A Legendary item at level 15 can be bound by contract to enhance the Aniimo\'s core skill.',
+      'Each Aniimo\'s page in the Anidex shows the item the game recommends and the community alternatives.',
+    ],
+    groups: {
+      dano: ['Damage', 'For DPS: more ATK, crits, Ultimate or basic attack damage.'],
+      quebra: ['Break', 'Fill the break bar faster.'],
+      energia: ['Energy', 'For Support and Regen: more REGEN and energy back.'],
+      cura: ['Healing', 'For the team\'s healer.'],
+      defesa: ['Defense', 'For front-liners: shields and damage based on HP.'],
+    } as Record<ItemGroup, [string, string]>,
+    jump: 'Jump to', items: (n: number) => (n === 1 ? '1 item' : `${n} items`),
+    base: 'Base effect', obtain: 'How to get', s2: 'Season', users: 'Who uses it', none: 'No Nova Aniimo holds this item in the sources we follow.',
+    game: 'game\'s pick', community: 'community pick', more: (n: number) => `${n} more`,
+    legend: 'Gold ring: the game\'s recommended build. No ring: community pick.',
+    noIcon: 'Icon not published yet',
+    notes: 'Sources', srcText: 'Effects summarised in our own words from',
+  },
+}[lang];
+const total = Object.keys(itemCatalog).length;
+// Fontes que dizem o que o item faz ou quem usa (as de times específicos ficam na ficha).
+const SRC_IDS = ['jogo-aniimoguide', 'aniimoguide-itens', 'iamabunny-yt', 'allthingshow', 'gamewith-itens'];
+const srcs = SRC_IDS.filter((id) => itemSources[id]).map((id) => ({ ...itemSources[id], url: itemSources[id].url.replace('/aniidex/<slug>', '/aniidex') }));
+---
+<Base title={T.title} description={T.desc}>
+  <section class="section wrap top" aria-labelledby="titulo">
+    <h1 id="titulo">{T.title}</h1>
+    <p class="lede">{T.lede} <span class="tnum">{formatDay(itemsUpdated, lang)}</span> · {T.items(total)}.</p>
+
+    <div class="intro">
+      <div class="how panel">
+        <h2 class="h-small">{T.howTitle}</h2>
+        <ul>{T.how.map((t) => <li>{t}</li>)}</ul>
+      </div>
+      <nav class="jump" aria-label={T.jump}>
+        {itemGroups.map((g) => (
+          <a href={`#${g.group}`} class="jump-link">
+            <span class="jump-icons">{GROUP_ROLES[g.group].map((r) => <TypeBadge kind="role" value={r} size={22} />)}</span>
+            <span class="jump-name">{T.groups[g.group][0]}</span>
+            <span class="jump-n tnum">{g.keys.length}</span>
+          </a>
+        ))}
+      </nav>
+    </div>
+  </section>
+
+  {itemGroups.map((g) => (
+    <section class="wrap group" aria-labelledby={g.group}>
+      <div class="group-head">
+        <h2 id={g.group}>
+          {GROUP_ROLES[g.group].map((r) => <TypeBadge kind="role" value={r} size={28} />)}
+          {T.groups[g.group][0]}
+        </h2>
+        <p class="muted">{T.groups[g.group][1]}</p>
+      </div>
+      <div class="grid">
+        {g.keys.map((key) => {
+          const it = { key, ...itemCatalog[key] };
+          const users = itemUsersOf(key);
+          const title = en ? it.name : it.namePt;
+          const alt = en ? it.namePt : it.name;
+          return (
+            <article class:list={['card panel', { fresh: it.season }]} id={`item-${key}`}>
+              <header class="card-head">
+                <span class="pic">
+                  {it.img
+                    ? <img src={url(it.img)} alt="" width="72" height="72" loading="lazy" decoding="async" />
+                    : <span class="pic-empty" title={T.noIcon} aria-hidden="true">{it.name.charAt(0)}</span>}
+                </span>
+                <div>
+                  {it.season && <span class="season">{T.s2} {it.season}</span>}
+                  <h3>{title}</h3>
+                  {alt !== title && <p class="alt-name muted">{alt}</p>}
+                </div>
+              </header>
+              <p class="base"><span>{T.base}</span> {tr(it, 'base', lang)}</p>
+              <p class="effect">{tr(it, 'effect', lang)}</p>
+              {it.obtain && <p class="obtain"><strong>{T.obtain}:</strong> {tr(it, 'obtain', lang)}</p>}
+              <div class="users">
+                <h4>{T.users} {users.length > 0 && <span class="tnum muted">({users.length})</span>}</h4>
+                {users.length === 0 ? <p class="muted none">{T.none}</p> : (
+                  <ul class="faces">
+                    {users.map((u, i) => {
+                      const art = mainArt(u.creature);
+                      return (
+                        <li class:list={{ extra: i >= SHOW }}>
+                          <a href={href(lang, `anidex/${u.slug}/`)} class:list={['face', { game: u.byGame }]} title={`${u.creature.name} · ${u.byGame ? T.game : T.community}`}>
+                            {art && <img src={url(art)} alt={u.creature.name} width="44" height="44" loading="lazy" decoding="async" />}
+                          </a>
+                        </li>
+                      );
+                    })}
+                    {users.length > SHOW && (
+                      <li class="more-li"><button type="button" class="more" data-more>{T.more(users.length - SHOW)}</button></li>
+                    )}
+                  </ul>
+                )}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  ))}
+
+  <section class="section wrap small" aria-labelledby="fontes">
+    <h2 id="fontes" class="h-small">{T.notes}</h2>
+    <p class="muted">{T.legend}</p>
+    <p>{T.srcText}{' '}
+      {srcs.map((s, i) => (
+        <>{i > 0 && ' · '}<a href={s.url}>{tr(s, 'name', lang)}</a> ({formatDay(s.updated, lang)})</>
+      ))}.
+    </p>
+    <p><a href={itemImgSource.url}>{tr(itemImgSource, 'name', lang)}</a>.</p>
+  </section>
+</Base>
+
+<script>
+  // "Ver mais": mostra os Aniimo escondidos daquele item.
+  document.querySelectorAll<HTMLButtonElement>('[data-more]').forEach((b) =>
+    b.addEventListener('click', () => {
+      b.closest('.faces')?.classList.add('open');
+      b.parentElement?.remove();
+    }),
+  );
+</script>
+
+<style>
+  .top { padding-bottom: 1.5rem; }
+  .lede { color: var(--foam-dim); }
+  .small { font-size: var(--t-sm); }
+  .intro { display: grid; grid-template-columns: 1.4fr 1fr; gap: 1.25rem; margin-top: 1.5rem; align-items: start; }
+  .how h2, .h-small { font-size: var(--t-lg); }
+  .how h2 { margin: 0 0 0.6rem; }
+  .how ul { margin: 0; padding-left: 1.1rem; color: var(--foam-dim); display: grid; gap: 0.35rem; }
+  .jump { display: grid; gap: 0.5rem; }
+  .jump-link {
+    display: flex; align-items: center; gap: 0.7rem; padding: 0.65rem 0.9rem; border-radius: 14px;
+    border: 1px solid var(--line); background: rgb(243 238 255 / 0.04); color: var(--foam); text-decoration: none;
+    transition: background 0.15s, transform 0.15s;
+  }
+  .jump-link:hover { background: rgb(243 238 255 / 0.1); transform: translateX(3px); }
+  .jump-icons { display: inline-flex; gap: 0.25rem; min-width: 48px; }
+  .jump-name { font-weight: 600; }
+  .jump-n { margin-left: auto; color: var(--foam-dim); }
+
+  .group { padding-block: 2rem; scroll-margin-top: calc(var(--nav-h) + 1rem); }
+  .group-head { margin-bottom: 1.25rem; }
+  .group-head h2 { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 0.3rem; scroll-margin-top: calc(var(--nav-h) + 1rem); }
+  .group-head p { margin: 0; }
+  .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); }
+
+  .card { display: flex; flex-direction: column; gap: 0.6rem; scroll-margin-top: calc(var(--nav-h) + 1rem); }
+  .card:target { box-shadow: 0 0 0 2px var(--breeze); }
+  .card.fresh { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--prismana) 55%, transparent); }
+  .card-head { display: flex; gap: 0.9rem; align-items: center; }
+  .card-head h3 { margin: 0; font-family: var(--font-body); font-weight: 700; font-size: var(--t-lg); line-height: 1.2; }
+  .alt-name { margin: 0.15rem 0 0; font-size: var(--t-sm); }
+  .pic {
+    flex: none; width: 72px; height: 72px; display: grid; place-items: center; border-radius: 18px;
+    border: 1px solid color-mix(in srgb, var(--sparkle) 40%, transparent);
+    background: radial-gradient(circle at 50% 40%, rgb(255 211 110 / 0.2), rgb(255 211 110 / 0.02) 70%);
+  }
+  .pic img { width: 62px; height: 62px; object-fit: contain; filter: drop-shadow(0 4px 8px rgb(0 0 0 / 0.35)); }
+  .pic-empty { font-family: var(--font-display); font-weight: 700; font-size: 1.8rem; color: var(--sparkle); opacity: 0.75; }
+  .season {
+    display: inline-block; margin-bottom: 0.25rem; padding: 0.1rem 0.55rem; border-radius: 999px; font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 0.04em; text-transform: uppercase; color: #2a1640;
+    background: linear-gradient(135deg, #ffd36e, #ffb3e6 45%, #9ce8ff);
+  }
+  .base { margin: 0; font-size: var(--t-sm); color: var(--sparkle); }
+  .base span { color: var(--foam-dim); }
+  .base span::after { content: ':'; }
+  .effect { margin: 0; }
+  .obtain { margin: 0; font-size: var(--t-sm); color: var(--foam-dim); }
+  .obtain strong { color: var(--foam); }
+  .users { margin-top: auto; padding-top: 0.6rem; border-top: 1px solid var(--line); }
+  .users h4 { margin: 0 0 0.5rem; font-size: var(--t-sm); font-weight: 600; }
+  .none { margin: 0; font-size: var(--t-sm); }
+  .faces { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+  .faces li.extra { display: none; }
+  .faces.open li.extra { display: block; }
+  .face {
+    display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; overflow: hidden;
+    background: radial-gradient(circle at 50% 35%, #ffffff 0%, #eaf5fd 60%, #cfe6f8 100%);
+    box-shadow: 0 0 0 2px rgb(243 238 255 / 0.18); transition: transform 0.15s;
+  }
+  .face.game { box-shadow: 0 0 0 2px var(--sparkle); }
+  .face:hover { transform: translateY(-2px) scale(1.06); }
+  .face:focus-visible { outline: 3px solid var(--breeze); outline-offset: 2px; }
+  .face img { width: 100%; height: 100%; object-fit: contain; }
+  .more {
+    font: inherit; font-size: var(--t-sm); color: var(--foam); cursor: pointer; padding: 0.35rem 0.7rem; border-radius: 999px;
+    border: 1px solid var(--line); background: rgb(243 238 255 / 0.06);
+  }
+  .more:hover { background: rgb(243 238 255 / 0.14); }
+
+  @media (max-width: 820px) {
+    .intro { grid-template-columns: 1fr; }
+    .jump { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  }
+</style>

@@ -18,7 +18,7 @@ Site de fã brasileiro de Aniimo em Astro (estático), publicado no Cloudflare P
 - Correções vistas no jogo (ex.: Sparkling) vão em `src/data/creatures.manual.json`, chave = slug; vencem o oficial campo a campo.
 - **Tier list:** `src/data/tierlist.json` guarda a posição de cada fonte na escala dela; `src/lib/tierlist.ts` calcula o consenso. Ao atualizar uma fonte, mude os nomes nos tiers, o `updated` dela e o `updated` geral. Fonte nova precisa de `scale` com nota para cada rótulo.
 - **Builds:** `src/data/builds.json` (times e dicas em PT-BR, com fonte). `novo: true` = time com Aniimo das atualizações recentes (aparece numa seção própria no topo).
-- **Itens:** `src/data/items.json`: item transportado indicado para cada Aniimo Nova (build do jogo) e alternativas da comunidade; aparece na ficha da Anidex.
+- **Itens:** `src/data/items.json`: `catalog` com todos os itens transportados (grupo `dano|quebra|energia|cura|defesa`, efeito, `obtain` quando se sabe, `season` se for novo), item indicado para cada Aniimo Nova (build do jogo) e alternativas da comunidade. Alimenta `/itens/` (EN `/en/items/`), com quem usa cada item, e a ficha da Anidex. Item novo precisa de `group` e dos `...En` (teste em `tests/items.test.mjs`); ícone em `public/img/items/`.
 - **Prismana:** `src/data/prismana.json`: como obter a forma Prismana de cada Aniimo (janela na ficha). Teste em `tests/prismana.test.mjs` exige registro para toda Prismana da Anidex: Aniimo novo com Prismana precisa de entrada aqui. Exclusivas de temporada levam `seasonal: true`.
 - **Prismanas limitadas:** `src/data/prismana-limited.json` alimenta `/prismanas-limitadas/` (EN `/en/limited-prismana/`) e o destaque da home: fases do evento rotativo, as da temporada (passe e conquista) e o ovo de presente. Artes das formas que a Wiki ainda não publicou ficam em `public/img/limited/` (recortes da prévia oficial no aniimo.com); quando a Anidex tiver a forma Prismana, a página usa a arte dela sozinha. Temporada nova = trocar as fases, `season`, `gift` e as artes.
 - **Eventos:** `src/data/events.json`, a partir de `npm run collect:steam` (anúncios oficiais na Steam).
@@ -26,7 +26,7 @@ Site de fã brasileiro de Aniimo em Astro (estático), publicado no Cloudflare P
 
 ## Versão em inglês
 
-- Cada página é uma view em `src/views/` que descobre o idioma pelo endereço (`langOf` de `src/i18n/index.ts`); `src/pages/` (PT) e `src/pages/en/` (EN) só a chamam. Links internos com `href(lang, 'caminho-em-pt/')`, que troca `eventos`→`events` e `guias`→`guides`.
+- Cada página é uma view em `src/views/` que descobre o idioma pelo endereço (`langOf` de `src/i18n/index.ts`); `src/pages/` (PT) e `src/pages/en/` (EN) só a chamam. Links internos com `href(lang, 'caminho-em-pt/')`, que troca `eventos`→`events`, `guias`→`guides`, `prismanas-limitadas`→`limited-prismana` e `itens`→`items`.
 - Textos de dados em inglês ficam ao lado do original com o sufixo `En` (`whyEn`, `textEn`, `nameEn`, `summaryEn`, `detailsEn`, `noteEn`, `effectEn`, `methodEn`...); `tr(obj, 'campo', lang)` escolhe. Sem `...En`, o inglês mostra o texto em PT: **ao acrescentar ou mudar texto em builds, itens, eventos ou tier list, escreva também o `...En`.**
 - Guias em inglês: `src/content/guides-en/<mesmo-nome>.md` (mesmo slug do PT). Guia novo ou atualizado sai nos dois idiomas.
 - Rótulos EN: Fire, Water, Grass, Rock, Ice, Electric, Wind, Dark, Light; DPS, Breaker, Support, Healer, Regen; HP, ATK, BREAK, P.DEF, M.DEF, REGEN. Horários continuam em Brasília, escritos "Brasília time (UTC-3)".
@@ -44,5 +44,5 @@ Site de fã brasileiro de Aniimo em Astro (estático), publicado no Cloudflare P
 
 - `src/lib/`: lógica pura (testada em `tests/`). `src/lib/data.ts` é o único ponto que lê os JSON.
 - `src/components/`: Hero (carta Prismana 3D, `src/scripts/prismana-scene.ts`), CreatureCard (carta com arte oficial, inclinação 3D e holográfico na forma Prismana), TypeBadge (ícones oficiais de elemento/função), ServerClock, EventTimeline.
-- `src/views/`: início, anidex, ficha, eventos, evento, tier-list, builds, guias, guia (servidas por `src/pages/` e `src/pages/en/`).
+- `src/views/`: início, anidex, ficha, eventos, evento, tier-list, builds, itens, guias, guia (servidas por `src/pages/` e `src/pages/en/`).
 - Base do site: `/` no Cloudflare Pages (`prismana-br.pages.dev`, o site de verdade) e `/prismana-br/` no build padrão, que o GitHub Actions transforma em páginas que redirecionam o endereço antigo para o Cloudflare (`tools/build-redirects.mjs`). O base é escolhido pelas variáveis `SITE_URL` e `SITE_BASE` no build (`astro.config.mjs`). Links internos sempre com `url()` de `src/config.ts`; nos guias em Markdown, escreva `/anidex/x/` sem o base (o plugin `src/lib/base-links.ts` acrescenta).

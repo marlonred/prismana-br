@@ -11,6 +11,7 @@ import { type Creature, applyManual, hasContent, prismanaArt } from './creatures
 import type { LimitedFile } from './limited';
 import type { GameEvent } from './events';
 import { type TierSource, consensus } from './tierlist';
+import { type ItemsCatalogFile, groupItems, itemUsers } from './items';
 import { type Obtain, type PrismanaFile, obtainFor } from './prismana';
 
 // Os iniciais (Helion e Lunara) não têm região na wiki oficial: agrupados como "Iniciais".
@@ -32,6 +33,7 @@ export const creatures: Creature[] = (creaturesData.creatures as unknown as Crea
 export const dexGenerated = creaturesData.generated;
 
 const byName = new Map(creatures.map((c) => [c.name.toLowerCase(), c]));
+const bySlugEarly = new Map(creatures.map((c) => [c.slug, c]));
 /** Acha a criatura pelo nome em inglês (aceita "Nome@prismana"). */
 export const findCreature = (name: string): Creature | undefined => byName.get(name.split('@')[0].toLowerCase());
 
@@ -75,7 +77,7 @@ export const teamsWith = (name: string) => teams.filter((t) => t.members.some((m
 export const buildTime = new Date();
 
 // Itens transportados (Held Items) indicados para os Aniimo Nova: build do jogo + alternativas da comunidade.
-export interface HeldItem { key: string; name: string; namePt: string; base: string; effect: string; img?: string }
+export interface HeldItem { key: string; name: string; namePt: string; base: string; effect: string; img?: string; obtain?: string; obtainEn?: string; season?: number }
 export interface ItemSource { name: string; url: string; updated: string }
 export interface ItemPick { items: (HeldItem & { baseEn?: string; effectEn?: string })[]; note?: string; noteEn?: string; source: ItemSource & { nameEn?: string } }
 type ItemsFile = {
@@ -99,6 +101,19 @@ const pick = (slug: string, p: { items: string[]; note?: string; noteEn?: string
     source: { ...src, url: src.url.replace('<slug>', slug) },
   };
 };
+// Catálogo completo para /itens/ (EN /en/items/): grupos e, para cada item, os Aniimo que o usam.
+export const itemCatalog = itemsFile.catalog as unknown as ItemsCatalogFile['catalog'];
+export const itemGroups = groupItems(itemsFile as unknown as ItemsCatalogFile);
+const usersByItem = itemUsers(itemsFile as unknown as ItemsCatalogFile);
+/** Aniimo que usam o item (com a ficha resolvida), build do jogo primeiro. */
+export const itemUsersOf = (key: string) =>
+  (usersByItem.get(key) ?? []).flatMap((u) => {
+    const c = bySlugEarly.get(u.slug);
+    return c ? [{ ...u, creature: c }] : [];
+  });
+/** Fontes do arquivo de itens que a página cita (indicações e efeitos). */
+export const itemSources = itemsFile.sources;
+
 /**
  * Item recomendado e alternativas para um Aniimo; null se não houver registro.
  * Sem build do jogo (Aniimo recente), a primeira indicação da comunidade vira o item principal

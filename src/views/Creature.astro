@@ -26,6 +26,7 @@ const T = {
     weight: (a: string, b: string) => `Peso: ${a} a ${b} kg`, both: 'macho e fêmea', male: 'só macho', female: 'só fêmea',
     inMeta: 'No meta', prForm: 'Forma Prismana', tierCons: 'Tier de consenso', partners: 'Combina com:', source: 'Fonte:', inTeams: 'Aparece nos times:',
     item: 'Item recomendado', byGame: 'Indicado pelo jogo', gameOpt: 'Opção do jogo', byCommunity: 'Indicado pela comunidade', base: 'Efeito base:', alt: 'Alternativa:', or: ' ou ',
+    itemObtain: 'Como obter:', allItems: 'Ver todos os itens e o que fazem',
     itemFoot: 'Cada Aniimo equipa um item só; o item Lendário no nível 15 pode virar contrato e aprimorar a habilidade central.',
     skills: 'Habilidades', power: 'Poder', cost: 'Custo', ep: 'PE', free: 'grátis', trait: 'Traço e ataque básico', mobility: 'Mobilidade',
     evo: 'Evolução', where: 'Onde encontrar', dataFrom: 'Dados, nomes e artes:', page: `página de ${c.name} na Wiki oficial`,
@@ -43,6 +44,7 @@ const T = {
     weight: (a: string, b: string) => `Weight: ${a} to ${b} kg`, both: 'male and female', male: 'male only', female: 'female only',
     inMeta: 'In the meta', prForm: 'Prismana form', tierCons: 'Consensus tier', partners: 'Pairs well with:', source: 'Source:', inTeams: 'Appears in the teams:',
     item: 'Recommended held item', byGame: "Game's pick", gameOpt: 'Game option', byCommunity: 'Community pick', base: 'Base effect:', alt: 'Alternative:', or: ' or ',
+    itemObtain: 'How to get:', allItems: 'See every item and what it does',
     itemFoot: 'Each Aniimo holds one item; a Legendary item at level 15 can be bound by contract to enhance the core skill.',
     skills: 'Skills', power: 'Power', cost: 'Cost', ep: 'EP', free: 'free', trait: 'Trait and basic attack', mobility: 'Mobility',
     evo: 'Evolution', where: 'Where to find', dataFrom: 'Data, names and art:', page: `${c.name} page on the official Wiki`,
@@ -196,6 +198,7 @@ const num = (n: number) => n.toLocaleString(en ? 'en-US' : 'pt-BR');
                   </div>
                 </div>
                 <p>{tr(it, 'effect', lang)}</p>
+                {it.obtain && <p class="small"><strong>{T.itemObtain}</strong> {tr(it, 'obtain', lang)}</p>}
               </div>
             ))}
           </div>
@@ -211,7 +214,7 @@ const num = (n: number) => n.toLocaleString(en ? 'en-US' : 'pt-BR');
               ))}
             </ul>
           )}
-          <p class="src small">{T.source} <a href={held.main.source.url}>{tr(held.main.source, 'name', lang)}</a>, {fmtDate(held.main.source.updated)}. {T.itemFoot} <a href={itemImgSource.url}>{tr(itemImgSource, 'name', lang)}</a>.</p>
+          <p class="src small">{T.source} <a href={held.main.source.url}>{tr(held.main.source, 'name', lang)}</a>, {fmtDate(held.main.source.updated)}. {T.itemFoot} <a href={itemImgSource.url}>{tr(itemImgSource, 'name', lang)}</a>. <a href={href(lang, 'itens/')}>{T.allItems}</a></p>
         </section>
       )}
 
