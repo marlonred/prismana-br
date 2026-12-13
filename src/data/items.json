@@ -1,7 +1,7 @@
 {
   "_sobre": "Itens transportados (Held Items). 'catalog' = todos os itens, com grupo (dano, quebra, energia, cura, defesa), efeito e, quando conhecido, como obter; alimenta /itens/ (EN /en/items/) e a ficha. 'nova' = build recomendada pelo próprio jogo; 'alternatives' = o que a comunidade usa. Textos nossos em PT-BR, com fonte e data. Cada Aniimo equipa um item só.",
   "updated": "2026-12-13",
-  "imgSource": { "name": "Ícones dos itens: arte do jogo (©Pawprint), obtida na AniimoData e em prints enviados pela comunidade", "nameEn": "Item icons: game art (©Pawprint), obtained from AniimoData and community screenshots", "url": "https://aniimodata.com/equipment.html", "updated": "2026-12-08" },
+  "imgSource": { "name": "Ícones dos itens: arte do jogo (©Pawprint), de prints enviados pela comunidade", "nameEn": "Item icons: game art (©Pawprint), from community screenshots", "url": "https://www.aniimo.com/", "updated": "2026-12-13" },
   "sources": {
     "jogo-aniimoguide": { "name": "Build recomendada pelo jogo (conferida no Aniimo Guide)", "nameEn": "Recommended build from the game (checked on Aniimo Guide)", "url": "https://aniimoguide.com/aniidex/<slug>", "updated": "2026-10-29" },
     "iamabunny-yt": { "name": "Iamabunny no YouTube: BEST Held Items For EVERY Aniimo!", "nameEn": "Iamabunny on YouTube: BEST Held Items For EVERY Aniimo!", "url": "https://www.youtube.com/watch?v=RWP13LubIIg", "updated": "2026-10-01" },
