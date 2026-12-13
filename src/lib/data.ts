@@ -59,7 +59,12 @@ export const dataUpdated = eventsData.updated;
 
 export const tierSources = tierData.sources as TierSource[];
 export const tierUpdated = tierData.updated;
-export const tierEntries = consensus(tierSources).map((e) => ({ ...e, creature: findCreature(e.name) }));
+/** Nomes que as fontes usam e não são ficha própria: a transformação da Ultimate dos iniciais. */
+const TIER_FORM_OF: Record<string, string> = { soleon: 'Helion', fennelun: 'Lunara' };
+export const tierEntries = consensus(tierSources).map((e) => {
+  const formOf = TIER_FORM_OF[e.name.toLowerCase()];
+  return { ...e, formOf, creature: findCreature(formOf ?? e.name) };
+});
 
 export type BuildSourceId = keyof typeof buildsData.sources;
 export const buildSources = buildsData.sources;
