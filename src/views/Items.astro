@@ -32,7 +32,7 @@ const T = {
       quebra: ['Quebra', 'Enchem a barra de quebra mais rápido.'],
       energia: ['Energia', 'Para Suporte e Regen: mais REGEN e energia de volta.'],
       cura: ['Cura', 'Para quem cura o time.'],
-      defesa: ['Defesa', 'Para quem fica na linha de frente: escudo e dano a partir do PV.'],
+      defesa: ['Defesa e sobrevivência', 'Para quem fica na linha de frente ou passa muito tempo explorando: escudo, redução de dano, cura fora de luta e reviver.'],
     } as Record<ItemGroup, [string, string]>,
     jump: 'Ir para', items: (n: number) => (n === 1 ? '1 item' : `${n} itens`),
     base: 'Efeito base', obtain: 'Como obter', s2: 'Temporada', users: 'Quem usa', none: 'Nenhum Aniimo Nova com este item nas fontes que seguimos.',
@@ -41,6 +41,7 @@ const T = {
     noIcon: 'Ícone ainda não publicado',
     byRarity: 'Bônus por raridade', rarities: { rare: 'Raro', epic: 'Épico', legendary: 'Lendário' },
     notes: 'Fontes', srcText: 'Efeitos resumidos com nossas palavras a partir de',
+    disagree: 'As fontes da comunidade nem sempre batem no valor do efeito base por raridade; por isso só mostramos esses números quando conferidos no jogo. Na dúvida, vale o texto do item no jogo.',
   },
   en: {
     title: 'Held items',
@@ -58,7 +59,7 @@ const T = {
       quebra: ['Break', 'Fill the break bar faster.'],
       energia: ['Energy', 'For Support and Regen: more REGEN and energy back.'],
       cura: ['Healing', 'For the team\'s healer.'],
-      defesa: ['Defense', 'For front-liners: shields and damage based on HP.'],
+      defesa: ['Defense and survival', 'For front-liners or long exploring sessions: shields, damage reduction, out-of-combat healing and revives.'],
     } as Record<ItemGroup, [string, string]>,
     jump: 'Jump to', items: (n: number) => (n === 1 ? '1 item' : `${n} items`),
     base: 'Base effect', obtain: 'How to get', s2: 'Season', users: 'Who uses it', none: 'No Nova Aniimo holds this item in the sources we follow.',
@@ -67,11 +68,12 @@ const T = {
     noIcon: 'Icon not published yet',
     byRarity: 'Bonus by rarity', rarities: { rare: 'Rare', epic: 'Epic', legendary: 'Legendary' },
     notes: 'Sources', srcText: 'Effects summarised in our own words from',
+    disagree: 'Community sources don\'t always agree on base-effect values per rarity, so we only show those numbers once checked in game. When in doubt, the in-game item text wins.',
   },
 }[lang];
 const total = Object.keys(itemCatalog).length;
 // Fontes que dizem o que o item faz ou quem usa (as de times específicos ficam na ficha).
-const SRC_IDS = ['jogo-aniimoguide', 'aniimoguide-itens', 'iamabunny-yt', 'allthingshow', 'gamewith-itens'];
+const SRC_IDS = ['jogo-aniimoguide', 'aniimoguide-itens', 'lumgg-itens', 'aniimo-guide-itens', 'thegamer-itens', 'iamabunny-yt', 'allthingshow', 'gamewith-itens'];
 const srcs = SRC_IDS.filter((id) => itemSources[id]).map((id) => ({ ...itemSources[id], url: itemSources[id].url.replace('/aniidex/<slug>', '/aniidex') }));
 ---
 <Base title={T.title} description={T.desc}>
@@ -163,6 +165,7 @@ const srcs = SRC_IDS.filter((id) => itemSources[id]).map((id) => ({ ...itemSourc
   <section class="section wrap small" aria-labelledby="fontes">
     <h2 id="fontes" class="h-small">{T.notes}</h2>
     <p class="muted">{T.legend}</p>
+    <p class="muted">{T.disagree}</p>
     <p>{T.srcText}{' '}
       {srcs.map((s, i) => (
         <>{i > 0 && ' · '}<a href={s.url}>{tr(s, 'name', lang)}</a> ({formatDay(s.updated, lang)})</>
