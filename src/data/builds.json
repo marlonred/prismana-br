@@ -29,6 +29,24 @@
       "url": "https://www.youtube.com/watch?v=FmCDQjJD_Ow",
       "updated": "2026-12-12"
     },
+    "isacuri-gelo": {
+      "name": "Isacuri no YouTube",
+      "nameEn": "Isacuri on YouTube",
+      "url": "https://www.youtube.com/shorts/Jw2cWZmsHlg",
+      "updated": "2026-12-12"
+    },
+    "isacuri-vento": {
+      "name": "Isacuri no YouTube",
+      "nameEn": "Isacuri on YouTube",
+      "url": "https://www.youtube.com/shorts/bfX5azNvLhk",
+      "updated": "2026-12-09"
+    },
+    "isacuri-grama": {
+      "name": "Isacuri no YouTube",
+      "nameEn": "Isacuri on YouTube",
+      "url": "https://www.youtube.com/shorts/MbLj0ctCjnY",
+      "updated": "2026-12-08"
+    },
     "menaceft-gelo": {
       "name": "menaceFT no YouTube",
       "nameEn": "menaceFT on YouTube",
@@ -149,6 +167,35 @@
       "why": "Frostwingel, o Aniimo do passe da Temporada 2, marca o alvo com Gelo nos ataques básicos e detona essas marcas com as habilidades, ganhando escudo a cada detonação. Com o escudo ativo, o Wavwal com o traço \"Cold Current\" acelera a energia dos aliados de Gelo, e aí dá para usar a Explosão de Congelamento sem parar, ligando a Saraivada de Sincelos sempre que ela voltar. Sugartini (de preferência a Alfa) aumenta o dano de habilidade de Gelo, e Tromber soma dano crítico. Wavwal e Tromber não precisam usar a habilidade: estão no time pelos bônus. Itens segundo o vídeo: \"Waveguard Shield\" no Frostwingel, \"Ring of Tidal Surge\" no Wavwal e Presa Feroz no Sugartini e no Tromber. No Frostwingel, invista só em ATQ e REGEN.",
       "whyEn": "Frostwingel, the Season 2 pass Aniimo, marks the target with Ice through basic attacks and detonates those marks with skills, gaining a shield on every detonation. While he is shielded, a Wavwal with the \"Cold Current\" trait speeds up energy for Ice allies, so you can use Iceburst nonstop and fire Icicle Barrage whenever it comes back. Sugartini (ideally the Alpha) raises Ice skill damage, and Tromber adds crit damage. Wavwal and Tromber don't need to use their skills: they are there for the bonuses. Items according to the video: \"Waveguard Shield\" on Frostwingel, \"Ring of Tidal Surge\" on Wavwal and Ferocious Fang on Sugartini and Tromber. On Frostwingel, invest only in ATK and REGEN.",
       "source": "augiesaint-frostwingel",
+      "novo": true
+    },
+    {
+      "slug": "gelo-frostwingel-malevsera",
+      "name": "Gelo do Frostwingel com Malevsera",
+      "nameEn": "Frostwingel Ice with Malevsera",
+      "level": "fim de jogo",
+      "element": "ice",
+      "members": [
+        [
+          "Frostwingel",
+          "dps"
+        ],
+        [
+          "Malevsera",
+          "break"
+        ],
+        [
+          "Wavwal",
+          "regen"
+        ],
+        [
+          "Sugartini",
+          "support"
+        ]
+      ],
+      "why": "Mesmo núcleo do time acima, trocando o Tromber pela Malevsera, a Prismana da Conquista da Temporada 2. Ela é Quebra de Gelo, então o chefe fica quebrado mais vezes e o time inteiro continua aplicando Gelo. Itens mostrados no vídeo: \"Waveguard Shield\" no Frostwingel, \"Ring of Tidal Surge\" no Wavwal, Presa Feroz na Sugartini e óculos \"Riftbreaker Goggles\" na Malevsera. Atributo principal: ATQ no Frostwingel e na Sugartini, REGEN no Wavwal e QUEBRA na Malevsera.",
+      "whyEn": "Same core as the team above, swapping Tromber for Malevsera, the Season 2 Achievement Prismana. She is an Ice Breaker, so the boss gets broken more often while the whole team keeps applying Ice. Items shown in the video: \"Waveguard Shield\" on Frostwingel, \"Ring of Tidal Surge\" on Wavwal, Ferocious Fang on Sugartini and \"Riftbreaker Goggles\" on Malevsera. Main stat: ATK on Frostwingel and Sugartini, REGEN on Wavwal and BREAK on Malevsera.",
+      "source": "isacuri-gelo",
       "novo": true
     },
     {
@@ -411,6 +458,62 @@
       "whyEn": "An option if you don't have Jeburst: Piopiota boosts Water damage, Sherro creates puddles and adds Water pressure, and Glacy protects Gachapus while he keeps his bubble sequence going.",
       "source": "aniimoverse-gachapus",
       "novo": true
+    },
+    {
+      "slug": "vento-hypnyto-eklue",
+      "name": "Vento do Hypnyto com Eklue",
+      "nameEn": "Hypnyto Wind with Eklue",
+      "level": "fim de jogo",
+      "element": "wind",
+      "members": [
+        [
+          "Hypnyto",
+          "dps"
+        ],
+        [
+          "Mesmerowl",
+          "regen"
+        ],
+        [
+          "Tromber",
+          "support"
+        ],
+        [
+          "Eklue",
+          "support"
+        ]
+      ],
+      "why": "Hypnyto causa o dano, Mesmerowl segura a energia e dois Suportes de Vento somam bônus. É o time de Vento recomendado pelo jogo trocando o quebrador Helgon pelo Eklue, que tem forma Prismana nova na Temporada 2. Tromber e Eklue usam Presa Feroz com ATQ como atributo principal, porque os bônus que dão crescem com ATQ. Mesmerowl vai de Pena Espirituosa e REGEN. O item do Hypnyto no vídeo não deu para confirmar.",
+      "whyEn": "Hypnyto deals the damage, Mesmerowl keeps energy flowing and two Wind Supports add bonuses. It is the game's recommended Wind team with the Breaker Helgon swapped for Eklue, which got a new Prismana form in Season 2. Tromber and Eklue run Ferocious Fang with ATK as the main stat, since the buffs they give scale with ATK. Mesmerowl uses Spirited Feather and REGEN. We couldn't confirm Hypnyto's item from the video.",
+      "source": "isacuri-vento"
+    },
+    {
+      "slug": "grama-irisalis-crocobask",
+      "name": "Grama da Irisalis com Crocobask",
+      "nameEn": "Irisalis Grass with Crocobask",
+      "level": "fim de jogo",
+      "element": "grass",
+      "members": [
+        [
+          "Irisalis",
+          "dps"
+        ],
+        [
+          "Crocobask",
+          "support"
+        ],
+        [
+          "Leafy",
+          "regen"
+        ],
+        [
+          "Somniwing",
+          "regen"
+        ]
+      ],
+      "why": "Irisalis com o item novo da Temporada 2, \"Floral Rainbow Feather\", que aumenta o dano dos clones que ela cria. Crocobask entra como Suporte de Grama com Presa Feroz e ATQ, e Leafy e Somniwing, ambos com Pena Espirituosa e REGEN, mantêm a energia alta para ela usar habilidades sem parar.",
+      "whyEn": "Irisalis with the new Season 2 item \"Floral Rainbow Feather\", which boosts the damage of the clones she creates. Crocobask comes in as a Grass Support with Ferocious Fang and ATK, and Leafy and Somniwing, both on Spirited Feather and REGEN, keep her energy high so she can use skills nonstop.",
+      "source": "isacuri-grama"
     },
     {
       "slug": "relampago-explosivo",

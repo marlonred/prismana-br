@@ -25,7 +25,7 @@ const T = {
     form: 'forma', forms: 'Formas', nav: 'Navegação', ptName: 'No jogo em português:', stage: 'Estágio', stats: 'Atributos',
     weight: (a: string, b: string) => `Peso: ${a} a ${b} kg`, both: 'macho e fêmea', male: 'só macho', female: 'só fêmea',
     inMeta: 'No meta', prForm: 'Forma Prismana', tierCons: 'Tier de consenso', partners: 'Combina com:', source: 'Fonte:', inTeams: 'Aparece nos times:',
-    item: 'Item recomendado', byGame: 'Indicado pelo jogo', gameOpt: 'Opção do jogo', base: 'Efeito base:', alt: 'Alternativa:', or: ' ou ',
+    item: 'Item recomendado', byGame: 'Indicado pelo jogo', gameOpt: 'Opção do jogo', byCommunity: 'Indicado pela comunidade', base: 'Efeito base:', alt: 'Alternativa:', or: ' ou ',
     itemFoot: 'Cada Aniimo equipa um item só; o item Lendário no nível 15 pode virar contrato e aprimorar a habilidade central.',
     skills: 'Habilidades', power: 'Poder', cost: 'Custo', ep: 'PE', free: 'grátis', trait: 'Traço e ataque básico', mobility: 'Mobilidade',
     evo: 'Evolução', where: 'Onde encontrar', dataFrom: 'Dados, nomes e artes:', page: `página de ${c.name} na Wiki oficial`,
@@ -42,7 +42,7 @@ const T = {
     form: 'form', forms: 'Forms', nav: 'Breadcrumb', ptName: 'Name in the Portuguese version:', stage: 'Stage', stats: 'Stats',
     weight: (a: string, b: string) => `Weight: ${a} to ${b} kg`, both: 'male and female', male: 'male only', female: 'female only',
     inMeta: 'In the meta', prForm: 'Prismana form', tierCons: 'Consensus tier', partners: 'Pairs well with:', source: 'Source:', inTeams: 'Appears in the teams:',
-    item: 'Recommended held item', byGame: "Game's pick", gameOpt: 'Game option', base: 'Base effect:', alt: 'Alternative:', or: ' or ',
+    item: 'Recommended held item', byGame: "Game's pick", gameOpt: 'Game option', byCommunity: 'Community pick', base: 'Base effect:', alt: 'Alternative:', or: ' or ',
     itemFoot: 'Each Aniimo holds one item; a Legendary item at level 15 can be bound by contract to enhance the core skill.',
     skills: 'Skills', power: 'Power', cost: 'Cost', ep: 'EP', free: 'free', trait: 'Trait and basic attack', mobility: 'Mobility',
     evo: 'Evolution', where: 'Where to find', dataFrom: 'Data, names and art:', page: `${c.name} page on the official Wiki`,
@@ -187,7 +187,7 @@ const num = (n: number) => n.toLocaleString(en ? 'en-US' : 'pt-BR');
           <div class="items">
             {held.main.items.map((it, i) => (
               <div class:list={['item panel', { first: i === 0 }]}>
-                <span class="item-tag">{i === 0 ? T.byGame : T.gameOpt}</span>
+                <span class="item-tag">{!held.byGame ? T.byCommunity : i === 0 ? T.byGame : T.gameOpt}</span>
                 <div class="item-row">
                   {it.img && <span class="item-pic"><img src={url(it.img)} alt="" width="68" height="68" loading="lazy" /></span>}
                   <div>

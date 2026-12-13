@@ -99,11 +99,18 @@ const pick = (slug: string, p: { items: string[]; note?: string; noteEn?: string
     source: { ...src, url: src.url.replace('<slug>', slug) },
   };
 };
-/** Item recomendado (build do jogo) e alternativas para um Aniimo; null se não houver registro. */
-export function heldItemsFor(slug: string): { main: ItemPick; alternatives: ItemPick[] } | null {
-  const main = itemsFile.nova[slug];
-  if (!main) return null;
-  return { main: pick(slug, main), alternatives: (itemsFile.alternatives[slug] ?? []).map((a) => pick(slug, a)) };
+/**
+ * Item recomendado e alternativas para um Aniimo; null se não houver registro.
+ * Sem build do jogo (Aniimo recente), a primeira indicação da comunidade vira o item principal
+ * e `byGame` fica false, para a ficha dizer de onde veio a indicação.
+ */
+export function heldItemsFor(slug: string): { main: ItemPick; byGame: boolean; alternatives: ItemPick[] } | null {
+  const game = itemsFile.nova[slug];
+  const community = (itemsFile.alternatives[slug] ?? []).map((a) => pick(slug, a));
+  if (game) return { main: pick(slug, game), byGame: true, alternatives: community };
+  if (community.length === 0) return null;
+  const [first, ...rest] = community;
+  return { main: first, byGame: false, alternatives: rest };
 }
 
 // "Como obter" a forma Prismana (janela na ficha da Anidex).
