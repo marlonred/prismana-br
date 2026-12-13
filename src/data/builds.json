@@ -1,6 +1,6 @@
 {
   "_sobre": "Times e dicas resumidos em PT-BR (texto nosso) a partir de guias públicos, com fonte e data. Nomes de Aniimo em inglês. '@prismana' = forma Prismana. 'novo': time com Aniimo das atualizações recentes (Ilhas Sussurrantes e Lembranças da Temporada 1).",
-  "updated": "2026-12-08",
+  "updated": "2026-12-13",
   "sources": {
     "critpick": {
       "name": "Crit Pick",
@@ -22,6 +22,12 @@
       "nameEn": "menaceFT on YouTube",
       "url": "https://www.youtube.com/watch?v=GO8_BfbSMBo",
       "updated": "2026-11-20"
+    },
+    "augiesaint-frostwingel": {
+      "name": "Augiesaint no YouTube",
+      "nameEn": "Augiesaint on YouTube",
+      "url": "https://www.youtube.com/watch?v=FmCDQjJD_Ow",
+      "updated": "2026-12-12"
     },
     "menaceft-gelo": {
       "name": "menaceFT no YouTube",
@@ -114,6 +120,35 @@
       "why": "Versão para lutas longas e chefes que se movem muito: a habilidade principal do Fragrancier não gasta energia, e ele não depende de a ovelha do Dreaple acertar o alvo duas vezes.",
       "whyEn": "A version for long fights and bosses that move a lot: Fragrancier's main skill costs no energy, and he doesn't depend on Dreaple's sheep hitting the target twice.",
       "source": "menaceft-ekrim",
+      "novo": true
+    },
+    {
+      "slug": "gelo-frostwingel",
+      "name": "Gelo do Frostwingel",
+      "nameEn": "Frostwingel Ice",
+      "level": "fim de jogo",
+      "element": "ice",
+      "members": [
+        [
+          "Frostwingel",
+          "dps"
+        ],
+        [
+          "Wavwal",
+          "regen"
+        ],
+        [
+          "Sugartini",
+          "support"
+        ],
+        [
+          "Tromber",
+          "support"
+        ]
+      ],
+      "why": "Frostwingel, o Aniimo do passe da Temporada 2, marca o alvo com Gelo nos ataques básicos e detona essas marcas com as habilidades, ganhando escudo a cada detonação. Com o escudo ativo, o Wavwal com o traço \"Cold Current\" acelera a energia dos aliados de Gelo, e aí dá para usar a Explosão de Congelamento sem parar, ligando a Saraivada de Sincelos sempre que ela voltar. Sugartini (de preferência a Alfa) aumenta o dano de habilidade de Gelo, e Tromber soma dano crítico. Wavwal e Tromber não precisam usar a habilidade: estão no time pelos bônus. Itens segundo o vídeo: \"Waveguard Shield\" no Frostwingel, \"Ring of Tidal Surge\" no Wavwal e Presa Feroz no Sugartini e no Tromber. No Frostwingel, invista só em ATQ e REGEN.",
+      "whyEn": "Frostwingel, the Season 2 pass Aniimo, marks the target with Ice through basic attacks and detonates those marks with skills, gaining a shield on every detonation. While he is shielded, a Wavwal with the \"Cold Current\" trait speeds up energy for Ice allies, so you can use Iceburst nonstop and fire Icicle Barrage whenever it comes back. Sugartini (ideally the Alpha) raises Ice skill damage, and Tromber adds crit damage. Wavwal and Tromber don't need to use their skills: they are there for the bonuses. Items according to the video: \"Waveguard Shield\" on Frostwingel, \"Ring of Tidal Surge\" on Wavwal and Ferocious Fang on Sugartini and Tromber. On Frostwingel, invest only in ATK and REGEN.",
+      "source": "augiesaint-frostwingel",
       "novo": true
     },
     {

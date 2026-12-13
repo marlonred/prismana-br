@@ -146,3 +146,21 @@ export function parseDetail(data) {
     forms: (d.morphologyList || []).filter((m) => m.visible !== false).map((m) => ({ entryId: m.entryId, countryId: m.countryId, morphology: m.currentMorphology })),
   };
 }
+
+/**
+ * A wiki tira da lista as formas Prismana exclusivas de temporada quando a temporada acaba,
+ * mas elas continuam existindo no jogo (ovo de presente, retorno futuro). Mantém a forma
+ * Prismana da coleta anterior quando a nova não a traz e a arte salva ainda existe.
+ * Não altera as listas recebidas; devolve as espécies e os slugs mantidos.
+ */
+export function keepDroppedPrismana(previous, current, artExists) {
+  const before = new Map(previous.map((c) => [c.slug, c.forms?.find((f) => f.key === 'prismana')]));
+  const kept = [];
+  const creatures = current.map((c) => {
+    const old = before.get(c.slug);
+    if (!old?.img || c.forms.some((f) => f.key === 'prismana') || !artExists(old.img)) return c;
+    kept.push(c.slug);
+    return { ...c, forms: [...c.forms, old], hasPrismana: true };
+  });
+  return { creatures, kept };
+}

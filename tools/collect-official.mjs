@@ -4,10 +4,11 @@
 // As diretrizes oficiais permitem exibir imagens e dados do jogo em bancos de dados de fã (sem
 // oferecer download); o robots.txt da wiki libera o acesso. Pausa entre pedidos para não pesar.
 import { readFile, writeFile, mkdir, access, stat } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
-import { nuxtData, parseList, parseRegions, parseDetail, detailPath, formKey, slugify } from './lib/official.mjs';
+import { nuxtData, parseList, parseRegions, parseDetail, detailPath, formKey, slugify, keepDroppedPrismana } from './lib/official.mjs';
 
 const BASE = 'https://wiki.aniimo.com';
 const UA = 'Mozilla/5.0 (compatible; prismana-br-fansite/0.2; site de fã sem fins comerciais)';
@@ -150,9 +151,11 @@ async function buildSpecies(group, regions) {
   };
 }
 
-async function previousCount() {
-  try { return JSON.parse(await readFile(OUT, 'utf8')).creatures.length; } catch { return 0; }
+async function previousCreatures() {
+  try { return JSON.parse(await readFile(OUT, 'utf8')).creatures; } catch { return []; }
 }
+
+const artExistsSync = (rel) => existsSync(path.join(PUBLIC, rel));
 
 const REGION_ORDER = { 300001: 1, 300301: 2, 1000: 3, 0: 4 };
 
@@ -175,14 +178,16 @@ async function main() {
   }
   creatures.sort((a, b) => ((REGION_ORDER[a.dex.region] ?? 9) - (REGION_ORDER[b.dex.region] ?? 9)) || ((a.dex.no ?? 999) - (b.dex.no ?? 999)) || a.name.localeCompare(b.name));
 
-  const before = await previousCount();
-  console.log(JSON.stringify({ especies: creatures.length, formas: forms.length, antes: before, erros: errors }, null, 2));
-  if (errors.length > MAX_ERRORS || creatures.length < before) {
+  const previous = await previousCreatures();
+  const before = previous.length;
+  const { creatures: final, kept } = keepDroppedPrismana(previous, creatures, artExistsSync);
+  console.log(JSON.stringify({ especies: final.length, formas: forms.length, antes: before, prismanaMantidas: kept, erros: errors }, null, 2));
+  if (errors.length > MAX_ERRORS || final.length < before) {
     console.error('ERRO: coleta incompleta; creatures.json mantido como estava.');
     process.exitCode = 1;
     return;
   }
-  const payload = { generated: new Date().toISOString(), source: 'wiki.aniimo.com (Wiki oficial de Aniimo)', regions, regionsEn, creatures };
+  const payload = { generated: new Date().toISOString(), source: 'wiki.aniimo.com (Wiki oficial de Aniimo)', regions, regionsEn, creatures: final };
   await writeFile(OUT, JSON.stringify(payload, null, 1) + '\n');
 }
 

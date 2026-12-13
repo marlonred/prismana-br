@@ -1,10 +1,9 @@
 {
-  "updated": "2026-12-09",
+  "updated": "2026-12-13",
   "server": "Americas (UTC-4). O site mostra tudo no horário de Brasília.",
   "serverEn": "Americas (UTC-4). The site shows every time in Brasília time (UTC-3).",
   "season": {
-    "current": { "name": "Departure with the Wind", "namePt": "Partida com o Vento", "number": 1, "end": "2026-12-09T19:00:00-04:00" },
-    "next": { "name": "Echoes of the Singing Sea", "namePt": "Ecos do Mar que Canta", "number": 2, "part": 1, "start": "2026-12-10T03:00:00-04:00", "end": "2027-01-20T19:59:00-04:00", "timeNote": "fim previsto da manutenção; pode mudar conforme o andamento", "timeNoteEn": "planned end of maintenance; may change depending on progress" }
+    "current": { "name": "Echoes of the Singing Sea", "namePt": "Ecos do Mar que Canta", "number": 2, "part": 1, "start": "2026-12-10T03:00:00-04:00", "end": "2027-01-20T19:59:00-04:00" }
   },
   "items": [
     {
@@ -234,6 +233,28 @@
     ]
   },
   "news": [
+    {
+      "date": "2026-12-12",
+      "title": "Patch v1.2.4168523: correções da Temporada 2",
+      "titleEn": "Patch v1.2.4168523: Season 2 fixes",
+      "points": [
+        "Imunidade a dano da Malevsera volta a funcionar como deveria, e o limite de tentativas contra o Stromp Ômega passa a ser respeitado.",
+        "A Holobatalha da nova temporada agora libera as dificuldades certas conforme o seu melhor resultado anterior.",
+        "Missões travadas corrigidas: conversa com os três Jarley em \"Slumbering Treasure\", resgate do Stroop e progresso dos pilares de gelo no evento do Dewlop.",
+        "Habilidades de Fogo voltam a queimar as trepadeiras do labirinto do chefe Tuckin.",
+        "Caminhos de montanha mais leves nos Confins Gélidos e marcadores novos para cinco Aniimo a resgatar na missão principal do portão de gelo.",
+        "Colecionáveis da série \"Ocean Resonance\" valem bem mais."
+      ],
+      "pointsEn": [
+        "Malevsera's damage immunity works as intended again, and the attempt limit against Omega Stromp is now enforced.",
+        "The new season's Holo-Battle Sim now unlocks the right difficulties based on your best previous clear.",
+        "Stuck quests fixed: talking to the three Jarleys in \"Slumbering Treasure\", the Stroop rescue, and ice pillar progress in the Dewlop event.",
+        "Fire skills burn the vines in the Tuckin boss maze again.",
+        "Smoother mountain paths in Frostbound Reaches and new markers for five Aniimo to rescue in the main ice gate quest.",
+        "\"Ocean Resonance\" collectibles are worth much more."
+      ],
+      "source": { "name": "Patch notes oficiais (Steam, 12/12)", "nameEn": "Official patch notes (Steam, Dec 12)", "url": "https://store.steampowered.com/news/app/4126040" }
+    },
     {
       "date": "2026-12-04",
       "title": "Respostas dos devs: captura com potencial garantido e reset mais barato",

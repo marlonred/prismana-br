@@ -47,7 +47,12 @@ export interface PatchNotes {
 export const patch: PatchNotes | null = (eventsData as { patch?: PatchNotes }).patch ?? null;
 /** Central de notícias do site oficial, por idioma. */
 export const OFFICIAL_NEWS = { pt: 'https://www.aniimo.com/pt/newslist', en: 'https://www.aniimo.com/newslist' } as const;
-export const season = eventsData.season;
+export interface SeasonInfo {
+  name: string; namePt: string; number: number; part?: number;
+  start?: string; end: string; timeNote?: string; timeNoteEn?: string;
+}
+/** Temporada atual e, quando já anunciada, a próxima. */
+export const season = eventsData.season as { current: SeasonInfo; next?: SeasonInfo };
 export const dataUpdated = eventsData.updated;
 
 export const tierSources = tierData.sources as TierSource[];

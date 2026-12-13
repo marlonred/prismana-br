@@ -1,29 +1,34 @@
 ---
 // Hero da página inicial: a carta Prismana 3D ocupa o fundo (src/scripts/prismana-scene.ts);
 // o texto responde "o que está rolando".
-import events from '../data/events.json';
 import { href, langOf, formatDate, tr } from '../i18n';
-import { creatures } from '../lib/data';
+import { creatures, season } from '../lib/data';
 import { prismanaArt, elementColor } from '../lib/creatures';
 import { url } from '../config';
 
-const { current, next } = events.season;
+const { current, next } = season;
 const lang = langOf(Astro.url.pathname);
+const ROMAN = ['', 'I', 'II', 'III', 'IV'];
+const part = current.part ? ROMAN[current.part] ?? String(current.part) : '';
 const T = {
   pt: {
-    season: `Temporada ${current.number}: ${current.namePt}`,
+    season: `Temporada ${current.number}: ${current.namePt}${part ? `, Parte ${part}` : ''}`,
     title: 'Seu guia de Aniimo em português, atualizado todo dia',
     lede: 'Eventos, Anidex, builds e tier list reunidos de fontes oficiais e da comunidade, com a data de cada informação.',
-    group: 'Virada de temporada', ends: `A Temporada ${current.number} termina em`, brt: 'horário de Brasília',
-    next: `Temporada ${next.number}: ${next.namePt}`, checklist: 'O que fazer antes de virar', dex: 'Abrir a Anidex',
+    group: 'Virada de temporada',
+    ends: part ? `A Parte ${part} da Temporada ${current.number} termina em` : `A Temporada ${current.number} termina em`,
+    brt: 'horário de Brasília',
+    next: next ? `Temporada ${next.number}: ${next.namePt}` : '', checklist: 'O que fazer antes de virar', dex: 'Abrir a Anidex',
     kicker: 'Forma Prismana', cta: 'ver na Anidex',
   },
   en: {
-    season: `Season ${current.number}: ${current.name}`,
+    season: `Season ${current.number}: ${current.name}${part ? `, Part ${part}` : ''}`,
     title: 'Your Aniimo guide, updated every day',
     lede: 'Events, Anidex, builds and tier list gathered from official and community sources, with the date of every piece of information.',
-    group: 'Season change', ends: `Season ${current.number} ends in`, brt: 'Brasília time (UTC-3)',
-    next: `Season ${next.number}: ${next.name}`, checklist: 'What to do before the reset', dex: 'Open the Anidex',
+    group: 'Season change',
+    ends: part ? `Season ${current.number} Part ${part} ends in` : `Season ${current.number} ends in`,
+    brt: 'Brasília time (UTC-3)',
+    next: next ? `Season ${next.number}: ${next.name}` : '', checklist: 'What to do before the reset', dex: 'Open the Anidex',
     kicker: 'Prismana form', cta: 'see it in the Anidex',
   },
 }[lang];
@@ -62,11 +67,13 @@ const first = showcase[0];
           <p class="clock-time tnum" data-countdown={current.end}>{formatDate(current.end, lang)}</p>
           <p class="clock-foot muted">{formatDate(current.end, lang)}, {T.brt}</p>
         </div>
-        <div>
-          <p class="clock-label">{T.next}</p>
-          <p class="clock-time tnum next">{formatDate(next.start, lang, false)}</p>
-          <p class="clock-foot muted">{tr(next, 'timeNote', lang)}</p>
-        </div>
+        {next?.start && (
+          <div>
+            <p class="clock-label">{T.next}</p>
+            <p class="clock-time tnum next">{formatDate(next.start, lang, false)}</p>
+            <p class="clock-foot muted">{tr(next, 'timeNote', lang)}</p>
+          </div>
+        )}
       </div>
 
       <div class="actions">

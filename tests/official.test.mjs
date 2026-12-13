@@ -1,7 +1,39 @@
 // Leitor da wiki oficial: testa com um payload mínimo no mesmo formato "devalue" do Nuxt.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { unflatten, nuxtData, parseList, parseDetail, detailPath, formKey } from '../tools/lib/official.mjs';
+import { unflatten, nuxtData, parseList, parseDetail, detailPath, formKey, keepDroppedPrismana } from '../tools/lib/official.mjs';
+
+test('mantém a forma Prismana que a wiki deixou de listar quando a arte ainda existe', () => {
+  const prismana = { key: 'prismana', label: 'Prismana Form', img: 'img/aniimo/inferlupa/prismana.webp' };
+  const previous = [{ slug: 'inferlupa', forms: [{ key: 'basic', img: 'b.webp' }, prismana], hasPrismana: true }];
+  const current = [{ slug: 'inferlupa', forms: [{ key: 'basic', img: 'b2.webp' }], hasPrismana: false }];
+
+  const { creatures, kept } = keepDroppedPrismana(previous, current, () => true);
+
+  assert.deepEqual(creatures[0].forms.map((f) => f.key), ['basic', 'prismana']);
+  assert.equal(creatures[0].forms[0].img, 'b2.webp');
+  assert.equal(creatures[0].hasPrismana, true);
+  assert.deepEqual(kept, ['inferlupa']);
+  assert.equal(current[0].forms.length, 1, 'não altera a lista recebida');
+});
+
+test('não traz de volta a forma Prismana sem arte nem mexe em quem ainda a tem', () => {
+  const previous = [
+    { slug: 'a', forms: [{ key: 'prismana', img: 'x.webp' }], hasPrismana: true },
+    { slug: 'b', forms: [{ key: 'prismana', img: 'old.webp' }], hasPrismana: true },
+  ];
+  const current = [
+    { slug: 'a', forms: [], hasPrismana: false },
+    { slug: 'b', forms: [{ key: 'prismana', img: 'new.webp' }], hasPrismana: true },
+    { slug: 'c', forms: [], hasPrismana: false },
+  ];
+
+  const { creatures, kept } = keepDroppedPrismana(previous, current, () => false);
+
+  assert.deepEqual(kept, []);
+  assert.equal(creatures[0].hasPrismana, false);
+  assert.equal(creatures[1].forms[0].img, 'new.webp');
+});
 
 /** Achata um objeto no formato devalue (cada valor vira um índice do array). */
 function flatten(value) {
