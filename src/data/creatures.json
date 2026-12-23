@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13T19:29:22.220Z",
+ "generated": "2026-12-23T20:22:08.149Z",
  "source": "wiki.aniimo.com (Wiki oficial de Aniimo)",
  "regions": {
   "1000": "Lembranças da Temporada 1",
@@ -231,14 +231,13 @@
    },
    "stage": 2,
    "elements": [
-    "fire",
-    "rock"
+    "fire"
    ],
    "roles": [
     "dps"
    ],
-   "description": "Chamaposas que vivem nas montanhas têm camuflagem perfeita e garras revestidas de lava para correr por áreas extremamente quentes.",
-   "descriptionEn": "Flameruffs living in the mountains have perfect camouflage and lava-coated claws for running in extremely hot areas.",
+   "description": "Criaturas que vivem em matilhas e valorizam a lealdade e a união, esses caçadores mantêm um olhar calmo e concentrado que oculta o coração ardente.",
+   "descriptionEn": "Pack creatures that prize loyalty and unity, these hunters have calm, focused eyes that conceal their fiery hearts.",
    "stats": {
     "hp": 85,
     "atk": 111,
@@ -257,8 +256,10 @@
     "female"
    ],
    "habitats": [
-    "Zephyrus Landbridge",
-    "Russet Highlands"
+    "Nimbus Fields",
+    "The Argent Strait",
+    "Echoback Landing",
+    "Beast Fang Ridge"
    ],
    "mobility": [
     {
@@ -338,12 +339,41 @@
         "stage": 3,
         "head": "img/aniimo/heads/scorchhowl.webp",
         "children": []
+       },
+       {
+        "name": "Inferlupa",
+        "slug": "inferlupa",
+        "stage": 3,
+        "head": "img/aniimo/heads/inferlupa.webp",
+        "children": []
        }
       ]
      }
     ]
    },
    "forms": [
+    {
+     "key": "basic",
+     "label": "Basic Form",
+     "img": "img/aniimo/flameruff/basic.webp",
+     "elements": [
+      "fire"
+     ],
+     "roles": [
+      "dps"
+     ],
+     "description": "Criaturas que vivem em matilhas e valorizam a lealdade e a união, esses caçadores mantêm um olhar calmo e concentrado que oculta o coração ardente.",
+     "descriptionEn": "Pack creatures that prize loyalty and unity, these hunters have calm, focused eyes that conceal their fiery hearts.",
+     "stats": {
+      "hp": 85,
+      "atk": 111,
+      "brk": 45,
+      "pdef": 72,
+      "mdef": 63,
+      "regen": 80,
+      "total": 456
+     }
+    },
     {
      "key": "highland",
      "label": "Highland Form",
@@ -391,7 +421,7 @@
     }
    ],
    "hasPrismana": false,
-   "wikiUrl": "https://wiki.aniimo.com/pt/item/002/highland-form"
+   "wikiUrl": "https://wiki.aniimo.com/pt/item/002/basic-form"
   },
   {
    "slug": "scorchhowl",
@@ -478,7 +508,7 @@
      "descEn": "After charging, unleashes a powerful blast forward, dealing damage. At max charge, consumes all remaining EP. For every extra 10 EP consumed, deals 30% extra damage.",
      "icon": "img/skills/1005300_Skill_10500102_Icon.webp",
      "kind": "combat",
-     "power": 84,
+     "power": null,
      "cost": 30
     },
     {
@@ -763,7 +793,7 @@
      "descEn": "Fires a Flameruff Spirit that ricochets between targets, increasing BREAK efficiency against them by 10% per stack, up to 3 stacks, for 20s. Ricochets 5 times by default. While in the [Full Energy] state, ricochets 7 times.",
      "icon": "img/skills/1005500_Skill_11200290_Icon.webp",
      "kind": "combat",
-     "power": 60,
+     "power": null,
      "cost": 20
     },
     {
@@ -938,7 +968,7 @@
      "descEn": "Flies overhead, dropping stars that damage targets. Hitting the same target 3 times increases this Aniimo’s EP recovery rate by 10% for 10s.",
      "icon": "img/skills/1001200_Skill_11100024_Icon.webp",
      "kind": "combat",
-     "power": 74,
+     "power": null,
      "cost": 20
     },
     {
@@ -1061,7 +1091,7 @@
      "descEn": "Flies while dropping Ice element stars to attack the target for damage. Every 1 hits on a target applies 1 stack of Ice Debuff. After maintaining the skill state for 4s, can attack while moving for 15s.",
      "icon": "img/skills/1001200_Skill_10200250_Icon.webp",
      "kind": "combat",
-     "power": 74,
+     "power": null,
      "cost": 20
     },
     {
@@ -1071,7 +1101,7 @@
      "descEn": "Flies while dropping stars to attack the target for damage. Hitting the same target 3 times increases the Aniimo’s Energy recovery speed by 10% for 10s. After maintaining the skill state for 4s, can attack while moving for 15s.",
      "icon": "img/skills/1001200_Skill_11100024_Icon.webp",
      "kind": "combat",
-     "power": 74,
+     "power": null,
      "cost": 20
     },
     {
@@ -1091,7 +1121,7 @@
      "descEn": "Flies while dropping Water element stars to attack the target for damage. Each hit reduces the target’s Energy by 3. After maintaining the skill state for 4s, can attack while moving for 15s.",
      "icon": "img/skills/1001200_Skill_10301020_Icon.webp",
      "kind": "combat",
-     "power": 74,
+     "power": null,
      "cost": 20
     },
     {
@@ -2186,8 +2216,8 @@
      "descEn": "Spins while moving and releases magical petals that track targets. The number of petals released increases by 1 over time, up to 3 at once. Press the skill again to stop casting.",
      "icon": "img/skills/1021100_Skill_10600913_Icon.webp",
      "kind": "combat",
-     "power": 30,
-     "cost": 13
+     "power": null,
+     "cost": 0
     },
     {
      "name": "Vortex of Petals",
@@ -2459,8 +2489,8 @@
      "descEn": "Spins while moving and releases magical petals that track targets. The number of petals released increases by 1 over time, up to 3 at once. Press the skill again to stop casting.",
      "icon": "img/skills/1021100_Skill_10600913_Icon.webp",
      "kind": "combat",
-     "power": 30,
-     "cost": 13
+     "power": null,
+     "cost": 0
     },
     {
      "name": "Vortex of Petals",
@@ -3143,8 +3173,8 @@
      "descEn": "Spits bubbles to attack a target. Press and hold the skill button to keep spitting, continuously consuming EP and dealing damage to all targets hit.",
      "icon": "img/skills/1062300_Skill_10301190_Icon.webp",
      "kind": "combat",
-     "power": 32,
-     "cost": 10
+     "power": null,
+     "cost": 0
     },
     {
      "name": "Water Orb",
@@ -4743,7 +4773,7 @@
      "descEn": "Fires an energy beam in the direction the camera is facing, continuously dealing damage to targets within range. Consecutive hits gradually increase its Might.",
      "icon": "img/skills/1016100_Skill_10600520_Icon.webp",
      "kind": "combat",
-     "power": 67,
+     "power": 80,
      "cost": 20
     },
     {
@@ -4959,7 +4989,7 @@
      "descEn": "Raises its pincers to charge. When fully charged or when the skill is cast again, performs 2 quick swings. Can move while charging.",
      "icon": "img/skills/1016200_Skill_10800051_Icon.webp",
      "kind": "combat",
-     "power": 75,
+     "power": null,
      "cost": 30
     },
     {
@@ -4979,7 +5009,7 @@
      "descEn": "Fires an energy beam in the direction the camera is facing, continuously dealing damage to targets within range. Consecutive hits gradually increase its Might.",
      "icon": "img/skills/1016100_Skill_10600520_Icon.webp",
      "kind": "combat",
-     "power": 67,
+     "power": 80,
      "cost": 20
     },
     {
@@ -7106,6 +7136,189 @@
    "wikiUrl": "https://wiki.aniimo.com/pt/item/034/basic-form"
   },
   {
+   "slug": "melloblum",
+   "speciesId": 10324,
+   "name": "Melloblum",
+   "namePt": "Florecanta",
+   "dex": {
+    "no": 35,
+    "region": 300001,
+    "regionName": "Planícies Ventosas"
+   },
+   "stage": 3,
+   "elements": [
+    "grass"
+   ],
+   "roles": [
+    "support"
+   ],
+   "description": "Para acalmar disputas, espalham pétalas perfumadas que despertam felicidade em quem as toca, enfraquecendo o espírito de luta.",
+   "descriptionEn": "To quell disputes, they scatter fragrant petals, causing those who touch them to feel happiness and crush their fighting spirit.",
+   "stats": {
+    "hp": 95,
+    "atk": 113,
+    "brk": 91,
+    "pdef": 70,
+    "mdef": 70,
+    "regen": 78,
+    "total": 517
+   },
+   "weight": {
+    "min": 23.4,
+    "max": 34.93
+   },
+   "genders": [
+    "male",
+    "female"
+   ],
+   "habitats": [
+    "Rosetower Woods"
+   ],
+   "mobility": [
+    {
+     "name": "Phantom Opening",
+     "namePt": "Abertura Fantasma",
+     "desc": "Quando um membro da formação causa dano de ataque básico, ganha 1 acúmulo de [Marca da Rosa], até 10 acúmulos. Cada acúmulo de [Marca da Rosa] reduz em 3 o custo de PE de Florecanta.",
+     "descEn": "When a party member deals basic attack damage, gains 1 stack of [Rose Mark], up to 10 stacks. Each stack of [Rose Mark] reduces Melloblum’s EP cost by 3.",
+     "icon": "img/skills/1032402_Feature_132402_Icon.webp"
+    }
+   ],
+   "traits": [],
+   "skills": [
+    {
+     "name": "Thorny Blessing",
+     "namePt": "Bênção Espinhosa",
+     "desc": "Concede Bênção Espinhosa a toda a equipe. Ao causar dano crít. de planta a um alvo, cria espinhos abaixo que causam dano. Aciona até 1 vez a cada 0.5 s por 15 s.",
+     "descEn": "Grants Thorny Blessing to the whole team. When dealing Grass Crit Damage to a target, creates thorns beneath it that deal damage. Triggers up to 1 time every 0.5s for 15s.",
+     "icon": "img/skills/1032400_Skill_10600560_Icon.webp",
+     "kind": "combat",
+     "power": null,
+     "cost": 30
+    },
+    {
+     "name": "Healing Rose",
+     "namePt": "Rosa Curativa",
+     "desc": "Invoca uma rosa que explode e aplica Marca da Rosa ao alvo. A Marca da Rosa floresce após o alvo receber 3 acertos críticos para conceder uma cura equivalente a 5% do PV de Florecanta a todos os aliados próximos.",
+     "descEn": "Summons a rose that explodes and applies Rose Mark to the target. Rose Mark blooms after the target takes 3 critical hits, healing all nearby allies for 5% of Melloblum's HP.",
+     "icon": "img/skills/1032400_Skill_10600580_Icon.webp",
+     "kind": "combat",
+     "power": 40,
+     "cost": 20
+    },
+    {
+     "name": "Sparkling Rose",
+     "namePt": "Rosa Cintilante",
+     "desc": "Remove efeitos negativos de toda a equipe e libera uma rosa do elemento Luz para rastrear e atacar o alvo. A habilidade tem 15% de Taxa de Crítico adicional.",
+     "descEn": "Removes negative effects on the whole team and releases a Light element rose to track and attack the target. The skill has an additional 15% Crit Rate.",
+     "icon": "img/skills/1032400_Skill_11300180_Icon.webp",
+     "kind": "combat",
+     "power": 40,
+     "cost": 20
+    },
+    {
+     "name": "Blasting Roses",
+     "namePt": "Rosas Explosivas",
+     "desc": "Libera pétalas que seguem e atacam o alvo. Esta habilidade ganha 35% a mais de Taxa de crít.",
+     "descEn": "Releases petals that track and attack the target. This skill gains 35% extra Crit Rate.",
+     "icon": "img/skills/1032400_Skill_10600570_Icon.webp",
+     "kind": "combat",
+     "power": 40,
+     "cost": 20
+    },
+    {
+     "name": "ATK",
+     "namePt": "ATQ",
+     "desc": "Usa o poder da planta para atacar alvos distantes.",
+     "descEn": "Wields the power of grass to attack targets from a distance.",
+     "icon": "img/skills/1032400_Skill_14200000_Icon.webp",
+     "kind": "innate",
+     "power": 6,
+     "cost": 0
+    },
+    {
+     "name": "Rose Garden",
+     "namePt": "Roseiral",
+     "desc": "Cria um círculo mágico sob si. Aliados ao alcance recebem um aumento de 70% no Dano Crít. de Planta por 30 s.",
+     "descEn": "Creates a magic circle beneath itself. Allies within range gain 70% increased Grass Crit Damage for 30s.",
+     "icon": "img/skills/1032400_Skill_10600590_Icon.webp",
+     "kind": "innate",
+     "power": null,
+     "cost": 0
+    }
+   ],
+   "evolution": {
+    "name": "Budsquire",
+    "slug": "budsquire",
+    "stage": 1,
+    "head": "img/aniimo/heads/budsquire.webp",
+    "children": [
+     {
+      "name": "Thornblade",
+      "slug": "thornblade",
+      "stage": 3,
+      "head": "img/aniimo/heads/thornblade.webp",
+      "children": []
+     },
+     {
+      "name": "Melloblum",
+      "slug": "melloblum",
+      "stage": 3,
+      "head": "img/aniimo/heads/melloblum.webp",
+      "children": []
+     }
+    ]
+   },
+   "forms": [
+    {
+     "key": "basic",
+     "label": "Basic Form",
+     "img": "img/aniimo/melloblum/basic.webp",
+     "elements": [
+      "grass"
+     ],
+     "roles": [
+      "support"
+     ],
+     "description": "Para acalmar disputas, espalham pétalas perfumadas que despertam felicidade em quem as toca, enfraquecendo o espírito de luta.",
+     "descriptionEn": "To quell disputes, they scatter fragrant petals, causing those who touch them to feel happiness and crush their fighting spirit.",
+     "stats": {
+      "hp": 95,
+      "atk": 113,
+      "brk": 91,
+      "pdef": 70,
+      "mdef": 70,
+      "regen": 78,
+      "total": 517
+     }
+    },
+    {
+     "key": "prismana",
+     "label": "Prismana Form",
+     "img": "img/aniimo/melloblum/prismana.webp",
+     "elements": [
+      "holy",
+      "grass"
+     ],
+     "roles": [
+      "support"
+     ],
+     "description": "A prismana transforma o vestido floral de um branco puro em uma saia que parece de cristal, brilhando com uma luz deslumbrante à medida que balança. Os espinhos que se entrelaçam às rosas formam uma coroa, cada ponta afiada suavizada para se tornar uma proteção gentil.",
+     "descriptionEn": "Prismana transforms the pure white floral gown into a crystal-like skirt, shimmering with dazzling light as it sways. The thorns entwining the roses form a crown, each sharp point softened into a gentle protection.",
+     "stats": {
+      "hp": 95,
+      "atk": 113,
+      "brk": 91,
+      "pdef": 70,
+      "mdef": 70,
+      "regen": 78,
+      "total": 517
+     }
+    }
+   ],
+   "hasPrismana": true,
+   "wikiUrl": "https://wiki.aniimo.com/pt/item/035/basic-form"
+  },
+  {
    "slug": "pomegg",
    "speciesId": 10471,
    "name": "Pomegg",
@@ -8317,8 +8530,8 @@
      "descEn": "Throws an ice blade forward, dealing damage to targets in range and applying stacks of [Ice Debuff]. The ice blade continuously consumes energy while spinning, and pressing the Skill button again recalls it.",
      "icon": "img/skills/1013100_Skill_10200061_Icon.webp",
      "kind": "combat",
-     "power": 39,
-     "cost": 20
+     "power": null,
+     "cost": 0
     },
     {
      "name": "ATK",
@@ -8490,8 +8703,8 @@
      "descEn": "Throws an ice blade forward, dealing damage to targets in range and applying stacks of [Ice Debuff]. The ice blade continuously consumes energy while spinning, and pressing the Skill button again recalls it.",
      "icon": "img/skills/1013100_Skill_10200061_Icon.webp",
      "kind": "combat",
-     "power": 39,
-     "cost": 20
+     "power": null,
+     "cost": 0
     },
     {
      "name": "ATK",
@@ -8576,6 +8789,231 @@
    ],
    "hasPrismana": false,
    "wikiUrl": "https://wiki.aniimo.com/pt/item/043/basic-form"
+  },
+  {
+   "slug": "glynsera",
+   "speciesId": 10133,
+   "name": "Glynsera",
+   "namePt": "Gelispada",
+   "dex": {
+    "no": 44,
+    "region": 300001,
+    "regionName": "Planícies Ventosas"
+   },
+   "stage": 3,
+   "elements": [
+    "ice"
+   ],
+   "roles": [
+    "dps"
+   ],
+   "description": "Guerreiros orgulhosos e confiantes, as lâminas gélidas na boca fazem os inimigos tremerem de medo.",
+   "descriptionEn": "Proud and confident warriors, they send shivers down their enemies’ spines with the chilling blades in their mouths.",
+   "stats": {
+    "hp": 95,
+    "atk": 118,
+    "brk": 53,
+    "pdef": 72,
+    "mdef": 76,
+    "regen": 98,
+    "total": 512
+   },
+   "weight": {
+    "min": 23.4,
+    "max": 34.93
+   },
+   "genders": [
+    "male",
+    "female"
+   ],
+   "habitats": [
+    "Beast Fang Ridge"
+   ],
+   "mobility": [
+    {
+     "name": "Hustle",
+     "namePt": "Pressa",
+     "desc": "Entra em estado de Pressa e consome vigor para aumentar a velocidade de movimento.",
+     "descEn": "Enters the Hustle state to move at high speed by continuously consuming stamina.",
+     "icon": "img/skills/1036100_Skill_9400107_Icon.webp"
+    }
+   ],
+   "traits": [
+    {
+     "name": "Biting Wind",
+     "namePt": "Vento Mordaz",
+     "desc": "Ao causar dano a alvos com mais de 5 acúmulos de [Penalidade de Gelo], aumenta em 15% a Taxa de Crít. desse dano.",
+     "descEn": "When dealing damage to targets with more than 5 stacks of [Ice Debuff], increases Crit Rate of that damage by 15%.",
+     "icon": "img/skills/1013102_Feature_11372_Icon.webp"
+    }
+   ],
+   "skills": [
+    {
+     "name": "Frost Tail Strike",
+     "namePt": "Golpe de Cauda Gélido",
+     "desc": "Dá uma cambalhota para a frente em direção ao alvo e golpeia o chão com a cauda para causar dano. Pode consumir 10 acúmulos de Penalidade de Gelo para causar 85% de dano adicional.",
+     "descEn": "Flips forward toward the target and slams the ground with a tail strike, dealing damage. Can consume 10 stacks of [Ice Debuff] to deal 85% extra damage.",
+     "icon": "img/skills/1013300_Skill_10200100_Icon.webp",
+     "kind": "combat",
+     "power": 60,
+     "cost": 15
+    },
+    {
+     "name": "Boomerang Blade",
+     "namePt": "Lâmina Bumerangue",
+     "desc": "Arremessa uma lâmina de gelo para a frente que causa dano aos alvos no alcance e aplica acúmulos de [Penalidade de Gelo]. Enquanto gira, a lâmina de gelo consome energia continuamente e, ao acionar o botão de habilidade de novo, você a traz de volta.",
+     "descEn": "Throws an ice blade forward, dealing damage to targets in range and applying stacks of [Ice Debuff]. The ice blade continuously consumes energy while spinning, and pressing the Skill button again recalls it.",
+     "icon": "img/skills/1013100_Skill_10200061_Icon.webp",
+     "kind": "combat",
+     "power": null,
+     "cost": 0
+    },
+    {
+     "name": "Prismana Slash",
+     "namePt": "Corte Prismana",
+     "desc": "Avança e gira para criar um campo mágico que dispara 3 lâminas de luz em 3 acertos, causando dano.",
+     "descEn": "Lunges forward and spins to create a magic field that fires 3 light blades for 3 hits, dealing damage.",
+     "icon": "img/skills/1013300_Skill_11300100_Icon.webp",
+     "kind": "combat",
+     "power": 55,
+     "cost": 20
+    },
+    {
+     "name": "Ice Strikes",
+     "namePt": "Ataques de Gelo",
+     "desc": "Avança e gira para criar um campo mágico que dispara 3 lâminas de gelo em 3 acertos que causam dano e aplicam 5 acúmulos de [Penalidade de Gelo].",
+     "descEn": "Lunges forward and spins to create a magic field that fires 3 ice blades for 3 hits, dealing damage and applying 5 stacks of [Ice Debuff].",
+     "icon": "img/skills/1013100_Skill_10200081_Icon.webp",
+     "kind": "combat",
+     "power": 55,
+     "cost": 20
+    },
+    {
+     "name": "Night Slash",
+     "namePt": "Corte Noturno",
+     "desc": "Dá um passo à frente e gira para liberar 3 lâminas de sombra, causando dano e [silenciando] o alvo por 4 s.",
+     "descEn": "Steps forward and spins to release 3 shadow blades, dealing damage and [silencing] the target for 4s.",
+     "icon": "img/skills/1013100_Skill_11200286_Icon.webp",
+     "kind": "combat",
+     "power": 55,
+     "cost": 20
+    },
+    {
+     "name": "Ice Tornado",
+     "namePt": "Tornado de Gelo",
+     "desc": "Transforma-se em um tornado de gelo que ataca os alvos continuamente.",
+     "descEn": "Turns into an icy tornado to continuously attack its targets.",
+     "icon": "img/skills/1013300_Skill_10200090_Icon.webp",
+     "kind": "innate",
+     "power": 155,
+     "cost": 0
+    },
+    {
+     "name": "ATK",
+     "namePt": "ATQ",
+     "desc": "Usa o poder do gelo para atacar alvos próximos.",
+     "descEn": "Wields the power of ice to attack targets at close range.",
+     "icon": "img/skills/1013100_Skill_10200000_Icon.webp",
+     "kind": "innate",
+     "power": 6,
+     "cost": 0
+    }
+   ],
+   "evolution": {
+    "name": "Bonesky",
+    "slug": "bonesky",
+    "stage": 1,
+    "head": "img/aniimo/heads/bonesky.webp",
+    "children": [
+     {
+      "name": "Fenrier",
+      "slug": "fenrier",
+      "stage": 2,
+      "head": "img/aniimo/heads/fenrier.webp",
+      "children": [
+       {
+        "name": "Glynsera",
+        "slug": "glynsera",
+        "stage": 3,
+        "head": "img/aniimo/heads/glynsera.webp",
+        "children": []
+       }
+      ]
+     }
+    ]
+   },
+   "forms": [
+    {
+     "key": "basic",
+     "label": "Basic Form",
+     "img": "img/aniimo/glynsera/basic.webp",
+     "elements": [
+      "ice"
+     ],
+     "roles": [
+      "dps"
+     ],
+     "description": "Guerreiros orgulhosos e confiantes, as lâminas gélidas na boca fazem os inimigos tremerem de medo.",
+     "descriptionEn": "Proud and confident warriors, they send shivers down their enemies’ spines with the chilling blades in their mouths.",
+     "stats": {
+      "hp": 95,
+      "atk": 118,
+      "brk": 53,
+      "pdef": 72,
+      "mdef": 76,
+      "regen": 98,
+      "total": 512
+     }
+    },
+    {
+     "key": "nighttime",
+     "label": "Nighttime Form",
+     "img": "img/aniimo/glynsera/nighttime.webp",
+     "elements": [
+      "dark",
+      "ice"
+     ],
+     "roles": [
+      "dps"
+     ],
+     "description": "Um caçador arrogante sob a lua. A lâmina de gelo entre os dentes brilha fria na noite, afiada como geada condensada.",
+     "descriptionEn": "Arrogant hunters beneath the moon. The ice blade between their teeth gleams coldly in the night, sharp as condensed frost.",
+     "stats": {
+      "hp": 95,
+      "atk": 118,
+      "brk": 53,
+      "pdef": 72,
+      "mdef": 76,
+      "regen": 98,
+      "total": 512
+     }
+    },
+    {
+     "key": "prismana",
+     "label": "Prismana Form",
+     "img": "img/aniimo/glynsera/prismana.webp",
+     "elements": [
+      "holy",
+      "ice"
+     ],
+     "roles": [
+      "dps"
+     ],
+     "description": "O prismana tinge de vermelho a ponta da pelagem e as lâminas em sua boca, como aviso a outras criaturas.",
+     "descriptionEn": "The prismana turns the tips of their fur and the blades in their mouth red as a warning to other creatures.",
+     "stats": {
+      "hp": 95,
+      "atk": 118,
+      "brk": 53,
+      "pdef": 72,
+      "mdef": 76,
+      "regen": 98,
+      "total": 512
+     }
+    }
+   ],
+   "hasPrismana": true,
+   "wikiUrl": "https://wiki.aniimo.com/pt/item/044/basic-form"
   },
   {
    "slug": "bolty",
@@ -9074,6 +9512,29 @@
      }
     },
     {
+     "key": "coastal",
+     "label": "Coastal Form",
+     "img": "img/aniimo/squarrel/coastal.webp",
+     "elements": [
+      "fire",
+      "wind"
+     ],
+     "roles": [
+      "break"
+     ],
+     "description": "Os Socaudas que vivem perto do mar adoram navegar com a frota. A brisa do mar encaracola seu pelo, formando algo parecido com bonés e lenços de marinheiro. Eles usam a cauda para ajudar a carregar cargas no porto, o que deixou suas caudas ainda mais fortes.",
+     "descriptionEn": "Squarrel that live by the sea love sailing with the fleet. The sea breeze curls their fur into sailor caps and neckerchiefs. They use their tails to help haul cargo at the docks. All that work has made their tails strong.",
+     "stats": {
+      "hp": 53,
+      "atk": 80,
+      "brk": 94,
+      "pdef": 79,
+      "mdef": 72,
+      "regen": 77,
+      "total": 455
+     }
+    },
+    {
      "key": "valley",
      "label": "Valley Form",
      "img": "img/aniimo/squarrel/valley.webp",
@@ -9207,8 +9668,8 @@
      "descEn": "Throws a two-hit punch forward. If the target hit carries the Fruit mark, consumes the mark and empowers the next basic attack into Punch Rush.Punch Rush: Continuously throws punches forward, dealing damage equal to 60 Might.",
      "icon": "img/skills/1051200_Skill_10500510_Icon.webp",
      "kind": "combat",
-     "power": 85,
-     "cost": 30
+     "power": null,
+     "cost": 0
     },
     {
      "name": "ATK",
@@ -9259,6 +9720,29 @@
      ],
      "description": "Com duas caudas em formato de punho, o Batecauda tem o dobro da potência no soco. Ele arremessa frutas com tanta força que o impacto parece uma bala de canhão.",
      "descriptionEn": "With two fist-shaped tails, Squashel packs twice the punch. It can throw fruit hard enough to hit like a cannonball.",
+     "stats": {
+      "hp": 110,
+      "atk": 82,
+      "brk": 108,
+      "pdef": 80,
+      "mdef": 80,
+      "regen": 88,
+      "total": 548
+     }
+    },
+    {
+     "key": "coastal",
+     "label": "Coastal Form",
+     "img": "img/aniimo/squashel/coastal.webp",
+     "elements": [
+      "fire",
+      "wind"
+     ],
+     "roles": [
+      "break"
+     ],
+     "description": "Os Batecaudas que crescem perto do mar passam anos navegando com a frota. O vento e as ondas fortalecem suas caudas, e seus golpes são tão rápidos quanto uma rajada e acertam como uma onda. Boa sorte tentando bloquear um.",
+     "descriptionEn": "Squashel that grow up by the sea spend years sailing with the fleet. Wind and waves toughen their tails, and their blows come as fast as a gust and hit like a wave. Good luck blocking one.",
      "stats": {
       "hp": 110,
       "atk": 82,
@@ -9904,7 +10388,7 @@
      "descEn": "Rolls continuously to ram targets while draining stamina. If cast near a water environment, absorbs water to increase BREAK Efficiency by 30% for 15s.",
      "icon": "img/skills/1017400_Skill_10300083_Icon.webp",
      "kind": "combat",
-     "power": 18,
+     "power": null,
      "cost": 30
     },
     {
@@ -9914,7 +10398,7 @@
      "descEn": "Gains a Water Shield equal to 11% of max HP for 15s. While active, each skill hit deals one additional instance of skill damage to the target. Trigger interval: 0.5s.",
      "icon": "img/skills/1017400_Skill_10301530_Icon.webp",
      "kind": "combat",
-     "power": 30,
+     "power": null,
      "cost": 20
     },
     {
@@ -10104,7 +10588,7 @@
      "descEn": "Continuously consumes stamina to roll forward and ram targets, dealing damage and restoring stamina over time. Creates a puddle when the roll ends. Stamina can be restored this way at most once every 3s.",
      "icon": "img/skills/1017400_Skill_10300083_Icon.webp",
      "kind": "combat",
-     "power": 83,
+     "power": null,
      "cost": 20
     },
     {
@@ -10232,7 +10716,7 @@
      "descEn": "Continuously consumes stamina to roll forward and ram targets, dealing damage and restoring stamina over time. Creates a puddle when the roll ends. Stamina can be restored this way at most once every 3s.",
      "icon": "img/skills/1017400_Skill_10300083_Icon.webp",
      "kind": "combat",
-     "power": 83,
+     "power": null,
      "cost": 20
     },
     {
@@ -10348,8 +10832,8 @@
      "descEn": "Gathers water and unleashes 3 consecutive slashes. Hitting the target with all slashes triggers an additional powerful slash. When near a water environment, absorbs water and empowers the slashes into water blade slashes, dealing additional damage equal to 30% Might.",
      "icon": "img/skills/1019400_Skill_10301330_Icon.webp",
      "kind": "combat",
-     "power": 70,
-     "cost": 20
+     "power": null,
+     "cost": 0
     },
     {
      "name": "Prismana Slam",
@@ -10388,7 +10872,7 @@
      "descEn": "Continuously consumes stamina to roll forward and ram targets, dealing damage and restoring stamina over time. Creates a puddle when the roll ends. Stamina can be restored this way at most once every 3s.",
      "icon": "img/skills/1017400_Skill_10300083_Icon.webp",
      "kind": "combat",
-     "power": 83,
+     "power": null,
      "cost": 20
     },
     {
@@ -10784,8 +11268,8 @@
      "descEn": "Spins around by continuously consuming EP, dealing damage. Deals 20% extra damage to BREAK targets. Spin speed gradually increases, raising damage frequency by up to 100% without increasing EP cost.",
      "icon": "img/skills/1045300_Skill_10800260_Icon.webp",
      "kind": "combat",
-     "power": 18,
-     "cost": 10
+     "power": null,
+     "cost": 0
     },
     {
      "name": "Mudwheel Ashburst",
@@ -10980,7 +11464,7 @@
      "descEn": "Transforms into a ball that moves forward automatically for 15s. Direction can be adjusted. Hitting an enemy deals damage, while bouncing off a wall deals AoE damage equal to 15 Might to nearby targets. Jump is available in the Rolling Ball state, dealing AoE damage equal to 20 Might on landing. Jump cooldown: 5s.",
      "icon": "img/skills/1045400_Skill_10200370_Icon.webp",
      "kind": "combat",
-     "power": 10,
+     "power": null,
      "cost": 40
     },
     {
@@ -10990,7 +11474,7 @@
      "descEn": "Transforms into a ball that moves forward automatically for 15s. Direction can be adjusted. Hitting an enemy deals damage, while bouncing off a wall deals AoE damage equal to 15 Might to nearby targets. Jump is available in the Rolling Ball state, dealing AoE damage equal to 20 Might on landing. Jump cooldown: 5s.",
      "icon": "img/skills/1045400_Skill_10800470_Icon.webp",
      "kind": "combat",
-     "power": 10,
+     "power": null,
      "cost": 40
     },
     {
@@ -11143,7 +11627,7 @@
      "descEn": "Generates a thunder field that follows the target. When a target within the thunder field is hit by a Lightning attack, it is hit by an additional Lightning attack and inflicted with Lightning Debuff. Lightning attacks can trigger this effect no more than once every 0.2s. The thunder field lasts for 8s.",
      "icon": "img/skills/1029100_Skill_10400360_Icon.webp",
      "kind": "combat",
-     "power": 1,
+     "power": null,
      "cost": 20
     },
     {
@@ -11266,7 +11750,7 @@
      "descEn": "Generates a thunder field that follows the target. When a target within the thunder field is hit by a Lightning attack, it is hit by an additional Lightning attack and inflicted with Lightning Debuff. Lightning attacks can trigger this effect no more than once every 0.2s. The thunder field lasts for 8s.",
      "icon": "img/skills/1029100_Skill_10400360_Icon.webp",
      "kind": "combat",
-     "power": 1,
+     "power": null,
      "cost": 20
     },
     {
@@ -11286,7 +11770,7 @@
      "descEn": "Gains [Thunder Imprint]. While active, each hit against a target stores the damage dealt on the target. When the effect ends, all stored damage is dealt at once. Recasting the skill during this period triggers the stored damage early. Lasts 8s. If the target has 10 stacks of [Lightning Debuff], consumes them to deal an additional 100% damage.",
      "icon": "img/skills/1029300_Skill_10400350_Icon.webp",
      "kind": "combat",
-     "power": 2,
+     "power": null,
      "cost": 30
     },
     {
@@ -11457,8 +11941,8 @@
      "descEn": "Jumps up and smashes down on the target to deal damage. Up to three consecutive smashes are allowed, and the third smash will stun the target for 1s.",
      "icon": "img/skills/1002100_Skill_11200260_Icon.webp",
      "kind": "combat",
-     "power": 45,
-     "cost": 15
+     "power": null,
+     "cost": 0
     },
     {
      "name": "Guardbreak Smash",
@@ -11467,8 +11951,8 @@
      "descEn": "Jumps up and smashes down on the target to deal damage. Up to three consecutive smashes are allowed, and the third smash will stun the target for 1s.",
      "icon": "img/skills/1059300_Skill_10301220_Icon.webp",
      "kind": "combat",
-     "power": 45,
-     "cost": 15
+     "power": null,
+     "cost": 0
     },
     {
      "name": "ATK",
@@ -11635,8 +12119,8 @@
      "descEn": "Jumps up and smashes down on the target to deal damage. Up to three consecutive smashes are allowed, and the third smash will stun the target for 1s.",
      "icon": "img/skills/1059300_Skill_10301220_Icon.webp",
      "kind": "combat",
-     "power": 45,
-     "cost": 15
+     "power": null,
+     "cost": 0
     },
     {
      "name": "Elastic Sword",
@@ -11665,8 +12149,8 @@
      "descEn": "Jumps up and smashes down on the target to deal damage. Up to three consecutive smashes are allowed, and the third smash will stun the target for 1s.",
      "icon": "img/skills/1002100_Skill_11200260_Icon.webp",
      "kind": "combat",
-     "power": 45,
-     "cost": 15
+     "power": null,
+     "cost": 0
     },
     {
      "name": "Ironclad Armament",
@@ -11867,8 +12351,8 @@
      "descEn": "Jumps up and smashes down on the target to deal damage. Up to three consecutive smashes are allowed, and the third smash will stun the target for 1s.",
      "icon": "img/skills/1002100_Skill_11200260_Icon.webp",
      "kind": "combat",
-     "power": 45,
-     "cost": 15
+     "power": null,
+     "cost": 0
     },
     {
      "name": "Bouncy Sling",
@@ -11877,7 +12361,7 @@
      "descEn": "Charges up in place and launches itself forward, dealing damage to the target hit and increasing its BREAK damage taken by 15% for 15s. If other targets are nearby after the hit, it ricochets to them up to 10 times. It can also ricochet to allies.",
      "icon": "img/skills/1002700_Skill_11200202_Icon.webp",
      "kind": "combat",
-     "power": 55,
+     "power": null,
      "cost": 20
     },
     {
@@ -11897,8 +12381,8 @@
      "descEn": "Jumps up and smashes down on the target to deal damage. Up to three consecutive smashes are allowed, and the third smash will stun the target for 1s.",
      "icon": "img/skills/1059300_Skill_10301220_Icon.webp",
      "kind": "combat",
-     "power": 45,
-     "cost": 15
+     "power": null,
+     "cost": 0
     },
     {
      "name": "ATK",
@@ -12465,6 +12949,28 @@
       "regen": 84,
       "total": 543
      }
+    },
+    {
+     "key": "mountain",
+     "label": "Mountain Form",
+     "img": "img/aniimo/helgon/mountain.webp",
+     "elements": [
+      "wind"
+     ],
+     "roles": [
+      "break"
+     ],
+     "description": "Evoluído do Elmelino que habita as montanhas, coleta incansavelmente objetos dourados, ansiando por revestir todo o corpo com um brilho dourado esplêndido.",
+     "descriptionEn": "Evolved from mountain-dwelling Helmwhelp, it relentlessly collects golden objects, longing to gild its entire body with splendid golden radiance.",
+     "stats": {
+      "hp": 104,
+      "atk": 87,
+      "brk": 102,
+      "pdef": 98,
+      "mdef": 68,
+      "regen": 84,
+      "total": 543
+     }
     }
    ],
    "hasPrismana": false,
@@ -12535,7 +13041,7 @@
      "descEn": "Casts Flaming Claws at the target. A powerful claw strike can be cast again within 5s. Both 2 claw strikes can consume 2 stacks of [Fire Debuff] from the target to deal additional damage equal to 30% Might.",
      "icon": "img/skills/1002500_Skill_10500420_Icon.webp",
      "kind": "combat",
-     "power": 45,
+     "power": null,
      "cost": 15
     },
     {
@@ -13188,7 +13694,7 @@
      "descEn": "Sprays flames at the target in front, dealing damage over time and applying [Fire Debuff] to the target hit.",
      "icon": "img/skills/1028300_Skill_10500440_Icon.webp",
      "kind": "combat",
-     "power": 35,
+     "power": null,
      "cost": 0
     },
     {
@@ -13364,7 +13870,7 @@
      "descEn": "Sprays flames at the target in front, dealing damage over time and applying [Fire Debuff] to the target hit.",
      "icon": "img/skills/1028300_Skill_10500440_Icon.webp",
      "kind": "combat",
-     "power": 35,
+     "power": null,
      "cost": 0
     },
     {
@@ -13991,7 +14497,7 @@
      "descEn": "Lowers its chassis and grips the ground. During this state, basic attacks are replaced with cannon fire that consumes EP and deals AoE damage.",
      "icon": "img/skills/1043300_Skill_10800370_Icon.webp",
      "kind": "combat",
-     "power": 35,
+     "power": null,
      "cost": 0
     },
     {
@@ -14001,7 +14507,7 @@
      "descEn": "Launches Cozite to hover around itself. When a party member uses a Skill or Ultimate, Cozite performs a coordinated attack. Lasts 15s.",
      "icon": "img/skills/1043300_Skill_10800380_Icon.webp",
      "kind": "combat",
-     "power": 10,
+     "power": null,
      "cost": 10
     },
     {
@@ -14142,8 +14648,8 @@
      "descEn": "Fires an energy beam. Hold the skill button to keep firing, damaging targets within range and healing Lightning-type teammates within range for 2% HP every second.",
      "icon": "img/skills/1014300_Skill_10400110_Icon.webp",
      "kind": "combat",
-     "power": 20,
-     "cost": 10
+     "power": null,
+     "cost": 0
     },
     {
      "name": "ATK",
@@ -14281,8 +14787,8 @@
      "descEn": "Fires an energy beam. Hold the skill button to keep firing, damaging targets within range and healing Lightning-type teammates within range for 2% HP every second.",
      "icon": "img/skills/1014300_Skill_10400110_Icon.webp",
      "kind": "combat",
-     "power": 20,
-     "cost": 10
+     "power": null,
+     "cost": 0
     },
     {
      "name": "ATK",
@@ -14357,14 +14863,13 @@
    },
    "stage": 3,
    "elements": [
-    "electric",
-    "water"
+    "electric"
    ],
    "roles": [
     "support"
    ],
-   "description": "A pele deles é extremamente fina e eles dependem muito da umidade. Como seus corpos retêm muita água, até mesmo o menor impacto faz com que ela escorra pelos olhos, dando a impressão de que estão sempre chorando.",
-   "descriptionEn": "Their skin is extremely thin, and they rely heavily on moisture. Since their bodies hold so much water, even the slightest bump makes it seep from their eyes, leaving them looking like they’re always crying.",
+   "description": "Muda o brilho para refletir o humor, usando tentáculos para criar padrões hipnotizantes e ataques elétricos.",
+   "descriptionEn": "Changes its glow to match its mood while its tentacles create mesmerizing patterns and deliver shocking attacks.",
    "stats": {
     "hp": 110,
     "atk": 115,
@@ -14411,8 +14916,8 @@
      "descEn": "Fires an energy beam. Hold the skill key to keep firing, dealing damage to enemies in range and restoring 2% HP per second to allies in range. After 3s of continuous casting, removes negative status effects on self.",
      "icon": "img/skills/1014300_Skill_11300120_Icon.webp",
      "kind": "combat",
-     "power": 15,
-     "cost": 10
+     "power": null,
+     "cost": 0
     },
     {
      "name": "Swift Retreat",
@@ -14431,8 +14936,8 @@
      "descEn": "Fires a water jet. Hold the skill key to continuously cast, dealing damage to enemies in range and stealing up to 2 Energy per second from targets. Also restores 2% HP per second to Water element allies in range.",
      "icon": "img/skills/1014300_Skill_10300021_Icon.webp",
      "kind": "combat",
-     "power": 15,
-     "cost": 10
+     "power": null,
+     "cost": 0
     },
     {
      "name": "Lightning Discharge",
@@ -14441,8 +14946,8 @@
      "descEn": "Fires an energy beam. Hold the skill button to keep firing, damaging targets within range and healing Lightning-type teammates within range for 2% HP every second.",
      "icon": "img/skills/1014300_Skill_10400110_Icon.webp",
      "kind": "combat",
-     "power": 20,
-     "cost": 10
+     "power": null,
+     "cost": 0
     },
     {
      "name": "Lightning Surge",
@@ -14475,8 +14980,52 @@
      "cost": 0
     }
    ],
-   "evolution": null,
+   "evolution": {
+    "name": "Bulbly",
+    "slug": "bulbly",
+    "stage": 1,
+    "head": "img/aniimo/heads/bulbly.webp",
+    "children": [
+     {
+      "name": "Veilfloat",
+      "slug": "veilfloat",
+      "stage": 2,
+      "head": "img/aniimo/heads/veilfloat.webp",
+      "children": [
+       {
+        "name": "Luminelle",
+        "slug": "luminelle",
+        "stage": 3,
+        "head": "img/aniimo/heads/luminelle.webp",
+        "children": []
+       }
+      ]
+     }
+    ]
+   },
    "forms": [
+    {
+     "key": "basic",
+     "label": "Basic Form",
+     "img": "img/aniimo/luminelle/basic.webp",
+     "elements": [
+      "electric"
+     ],
+     "roles": [
+      "support"
+     ],
+     "description": "Muda o brilho para refletir o humor, usando tentáculos para criar padrões hipnotizantes e ataques elétricos.",
+     "descriptionEn": "Changes its glow to match its mood while its tentacles create mesmerizing patterns and deliver shocking attacks.",
+     "stats": {
+      "hp": 110,
+      "atk": 115,
+      "brk": 50,
+      "pdef": 75,
+      "mdef": 75,
+      "regen": 90,
+      "total": 515
+     }
+    },
     {
      "key": "rainfall",
      "label": "Rainfall Form",
@@ -14525,7 +15074,7 @@
     }
    ],
    "hasPrismana": true,
-   "wikiUrl": "https://wiki.aniimo.com/pt/item/079/rainfall-form"
+   "wikiUrl": "https://wiki.aniimo.com/pt/item/079/basic-form"
   },
   {
    "slug": "fahloo",
@@ -15515,7 +16064,7 @@
      "descEn": "Unleashes wind blades to deal damage to the target. After charging, can fire four additional wind blades. Each hit reduces the target’s Energy recovery rate by 4.8%, stacking up to 5 times and lasting for 10s.",
      "icon": "img/skills/1018400_Skill_10900242_Icon.webp",
      "kind": "combat",
-     "power": 14,
+     "power": null,
      "cost": 20
     },
     {
@@ -15605,8 +16154,8 @@
    "roles": [
     "support"
    ],
-   "description": "Sob a influência do Elemento Água turbulento dentro da cachoeira, a água que flui pelo corpo do Gutáqua também fica agitada. Seu corpinho agitando-se com a força de uma correnteza violenta.",
-   "descriptionEn": "Under the influence of the surging Water element within the waterfall, the Water flowing through Dewlop turns turbulent too—its tiny body roiling with the power of a raging current.",
+   "description": "O Gutáqua é ativo nas áreas ao redor de cursos d'água. Seu corpo é quase inteiramente feito de água, o que permite que ele mude de forma com facilidade. Talvez seja da sua natureza, sempre quer se misturar a qualquer corpo d'água que encontrar.",
+   "descriptionEn": "Dewlop is active around waterways. Its body is almost entirely made of water, letting it shift shapes with ease. Maybe it’s just in its nature. It always wants to blend into any body of water it comes across.",
    "stats": {
     "hp": 76,
     "atk": 98,
@@ -15622,7 +16171,7 @@
    },
    "genders": [],
    "habitats": [
-    "Cloudreach Falls"
+    "Crescent Bay"
    ],
    "mobility": [],
    "traits": [
@@ -15642,8 +16191,8 @@
      "descEn": "Continuously deals damage in a straight line ahead. Each hit can consume 2 stacks of the caster's [Water Debuff] to deal additional damage equal to 50% Might.",
      "icon": "img/skills/1014300_Skill_10300021_Icon.webp",
      "kind": "combat",
-     "power": 25,
-     "cost": 10
+     "power": null,
+     "cost": 0
     },
     {
      "name": "Iceburst Droplet",
@@ -15712,6 +16261,28 @@
     ]
    },
    "forms": [
+    {
+     "key": "basic",
+     "label": "Basic Form",
+     "img": "img/aniimo/dewlop/basic.webp",
+     "elements": [
+      "water"
+     ],
+     "roles": [
+      "support"
+     ],
+     "description": "O Gutáqua é ativo nas áreas ao redor de cursos d'água. Seu corpo é quase inteiramente feito de água, o que permite que ele mude de forma com facilidade. Talvez seja da sua natureza, sempre quer se misturar a qualquer corpo d'água que encontrar.",
+     "descriptionEn": "Dewlop is active around waterways. Its body is almost entirely made of water, letting it shift shapes with ease. Maybe it’s just in its nature. It always wants to blend into any body of water it comes across.",
+     "stats": {
+      "hp": 76,
+      "atk": 98,
+      "brk": 42,
+      "pdef": 68,
+      "mdef": 64,
+      "regen": 89,
+      "total": 437
+     }
+    },
     {
      "key": "coastal",
      "label": "Coastal Form",
@@ -15782,7 +16353,7 @@
     }
    ],
    "hasPrismana": false,
-   "wikiUrl": "https://wiki.aniimo.com/pt/item/087/waterfall-form/300301"
+   "wikiUrl": "https://wiki.aniimo.com/pt/item/087/basic-form/300301"
   },
   {
    "slug": "dewple",
@@ -15838,8 +16409,8 @@
      "descEn": "Continuously deals damage in a straight line ahead. Each hit can consume 2 stacks of the caster's [Water Debuff] to deal additional damage equal to 50% Might.",
      "icon": "img/skills/1014300_Skill_10300021_Icon.webp",
      "kind": "combat",
-     "power": 25,
-     "cost": 10
+     "power": null,
+     "cost": 0
     },
     {
      "name": "Iceburst Droplet",
@@ -17417,7 +17988,7 @@
      "descEn": "Rapidly throws Sweet Blobs at the target with wild enthusiasm. Tap the skill button again to end early.",
      "icon": "img/skills/1059300_Skill_10301390_Icon.webp",
      "kind": "combat",
-     "power": 48,
+     "power": null,
      "cost": 0
     },
     {
@@ -17622,7 +18193,7 @@
      "descEn": "Applies an inheritable [Sugarfish Wave] to the caster for 30s. With [Sugarfish Wave], casting skills will summon a small Sugarfish to rush the target, dealing damage and applying 2 stacks of [Ice Debuff]. This can trigger once every 2s, up to 6 fish.",
      "icon": "img/skills/1059400_Skill_10301290_Icon.webp",
      "kind": "combat",
-     "power": 25,
+     "power": null,
      "cost": 0
     },
     {
@@ -18734,6 +19305,28 @@
       "regen": 73,
       "total": 542
      }
+    },
+    {
+     "key": "valley",
+     "label": "Valley Form",
+     "img": "img/aniimo/buffby/valley.webp",
+     "elements": [
+      "wind"
+     ],
+     "roles": [
+      "break"
+     ],
+     "description": "Os Bracibóins do vale comem tanto pólen doce que o açúcar acaba se acumulando em sua pelagem, deixando ela tão macia e fofinha quanto algodão-doce.",
+     "descriptionEn": "Buffby in the valley eat so much sweet pollen that sugar builds up in their fur, growing as soft and fluffy as cotton candy.",
+     "stats": {
+      "hp": 126,
+      "atk": 88,
+      "brk": 103,
+      "pdef": 75,
+      "mdef": 77,
+      "regen": 73,
+      "total": 542
+     }
     }
    ],
    "hasPrismana": false,
@@ -18805,7 +19398,7 @@
      "descEn": "Expands [Queen’s Domain]. When the Wind-type Aniimo switched in uses a skill, it triggers the domain, dealing damage to targets within range. The trigger interval is no less than 0.5s, and the domain lasts 20s.",
      "icon": "img/skills/1061400_Skill_10900590_Icon.webp",
      "kind": "combat",
-     "power": 5,
+     "power": null,
      "cost": 0
     },
     {
@@ -19279,7 +19872,7 @@
      "descEn": "Compresses the pincer-arm spring to charge up, then throws 3 punches. Each hit can trigger the trait effect. Charging increases the attack range and Might by 30%. On first hit, inflicts Stunned for 3s. The 1st and 2nd charged attacks knock the target back; after the 3rd charged attack hits, dashes forward.",
      "icon": "img/skills/1040300_Skill_10800870_Icon.webp",
      "kind": "combat",
-     "power": 30,
+     "power": null,
      "cost": 10
     },
     {
@@ -19289,7 +19882,7 @@
      "descEn": "Compresses the pincer-arm spring to charge up, then throws 3 punches. Each hit can trigger the trait effect. Charging increases the attack range and Might by 30%. The 1st and 2nd charged attacks knock the target back; after the 3rd charged attack hits, dashes forward.",
      "icon": "img/skills/1040300_Skill_10200510_Icon.webp",
      "kind": "combat",
-     "power": 62,
+     "power": null,
      "cost": 20
     },
     {
@@ -19299,7 +19892,7 @@
      "descEn": "Tenses up the pincer arms to charge, then throws a flurry of punches forward; can move while attacking. Deals extra damage equal to 20% Might to targets with more than 5 stacks of [Ice Debuff]. Charging increases the attack range, and the number of attacks by 30%.",
      "icon": "img/skills/1040300_Skill_10200520_Icon.webp",
      "kind": "combat",
-     "power": 66,
+     "power": null,
      "cost": 20
     },
     {
@@ -19436,7 +20029,7 @@
      "descEn": "Compresses the pincer-arm spring to charge up, then throws 3 punches. Each hit can trigger the trait effect. Charging increases the attack range and Might by 30%. On first hit, inflicts Stunned for 3s. The 1st and 2nd charged attacks knock the target back; after the 3rd charged attack hits, dashes forward.",
      "icon": "img/skills/1040300_Skill_10800870_Icon.webp",
      "kind": "combat",
-     "power": 30,
+     "power": null,
      "cost": 10
     },
     {
@@ -19446,7 +20039,7 @@
      "descEn": "Tenses up the pincer arms to charge, then throws a flurry of punches forward; can move while attacking. Deals extra damage equal to 20% Might to targets with more than 5 stacks of [Ice Debuff]. Charging increases the attack range, and the number of attacks by 30%.",
      "icon": "img/skills/1040300_Skill_10200520_Icon.webp",
      "kind": "combat",
-     "power": 66,
+     "power": null,
      "cost": 20
     },
     {
@@ -19456,7 +20049,7 @@
      "descEn": "Compresses the arm springs to charge up, and then throws 3 punches. Each hit triggers its trait effect. After charging, increases the caster’s attack range and Might by 30%, and each hit restores 3% of max HP. The first and second charged attacks knock targets back; if the third charged attack hits, the caster dashes forward.",
      "icon": "img/skills/1040300_Skill_10301690_Icon.webp",
      "kind": "combat",
-     "power": 40,
+     "power": null,
      "cost": 20
     },
     {
@@ -19476,7 +20069,7 @@
      "descEn": "Compresses the pincer-arm spring to charge up, then throws 3 punches. Each hit can trigger the trait effect. Charging increases the attack range and Might by 30%. The 1st and 2nd charged attacks knock the target back; after the 3rd charged attack hits, dashes forward.",
      "icon": "img/skills/1040300_Skill_10200510_Icon.webp",
      "kind": "combat",
-     "power": 62,
+     "power": null,
      "cost": 20
     },
     {
@@ -19486,7 +20079,7 @@
      "descEn": "Swings the pincer arm to charge, then slams the ground to attack enemies in front. On hit, [slows] the target by 30% for 5s. Consumes 5 stacks of [Ice Debuff] on the target to additionally inflict [Freeze] for 3s. Charging increases the attack range and Might by 30%.",
      "icon": "img/skills/1040300_Skill_10200530_Icon.webp",
      "kind": "combat",
-     "power": 40,
+     "power": null,
      "cost": 20
     },
     {
@@ -19895,7 +20488,7 @@
      "descEn": "Enters the [Jet Flight] state for 10s. During this time, basic attacks are enhanced, each dealing damage equal to 30 Might. Exits [Jet Flight] when time runs out or after being hit 15 times.",
      "icon": "img/skills/1069300_Skill_10301480_Icon.webp",
      "kind": "innate",
-     "power": 30,
+     "power": null,
      "cost": 0
     }
    ],
@@ -20054,7 +20647,7 @@
      "descEn": "Blinks to the target and deals damage once. Cast the second stage to slam the ground. If the second-stage damage lands a Crit, immediately gains max stacks of [Shadow] (8 stacks). The second-stage skill grants additional Crit Rate ranging from 0% to 30%; the farther the target, the higher the bonus.",
      "icon": "img/skills/1044400_Skill_11200420_Icon.webp",
      "kind": "combat",
-     "power": 104,
+     "power": null,
      "cost": 30
     },
     {
@@ -20735,14 +21328,13 @@
    },
    "stage": 3,
    "elements": [
-    "rock",
     "ice"
    ],
    "roles": [
     "regen"
    ],
-   "description": "A pelagem grossa e áspera do Morsal barra até o frio mais pesado. Gigante feito um pedregulho, o Morsal segue firme e forte mesmo no meio de uma tempestade uivante.",
-   "descriptionEn": "A Wavwal’s thick, rough coat keeps out the worst of the cold. Massive as a boulder, Wavwal stands firm even in a howling storm.",
+   "description": "Um pouco desajeitado ao se mover em terra com as quatro patas, mas é especialista em deslizar de barriga. Tem forte instinto territorial entre indivíduos do mesmo sexo, e quando se irrita, exala uma pressão digna de um tsunami.",
+   "descriptionEn": "A little clumsy on all four limbs ashore, but put it on its belly and it glides. It is fiercely territorial toward others of the same sex, and once angered it radiates the pressure of an oncoming tsunami.",
    "stats": {
     "hp": 110,
     "atk": 88,
@@ -20857,10 +21449,39 @@
       "stage": 3,
       "head": "img/aniimo/heads/wavwal.webp",
       "children": []
+     },
+     {
+      "name": "Conchkid",
+      "slug": "conchkid",
+      "stage": 3,
+      "head": "img/aniimo/heads/conchkid.webp",
+      "children": []
      }
     ]
    },
    "forms": [
+    {
+     "key": "basic",
+     "label": "Basic Form",
+     "img": "img/aniimo/wavwal/basic.webp",
+     "elements": [
+      "ice"
+     ],
+     "roles": [
+      "regen"
+     ],
+     "description": "Um pouco desajeitado ao se mover em terra com as quatro patas, mas é especialista em deslizar de barriga. Tem forte instinto territorial entre indivíduos do mesmo sexo, e quando se irrita, exala uma pressão digna de um tsunami.",
+     "descriptionEn": "A little clumsy on all four limbs ashore, but put it on its belly and it glides. It is fiercely territorial toward others of the same sex, and once angered it radiates the pressure of an oncoming tsunami.",
+     "stats": {
+      "hp": 110,
+      "atk": 88,
+      "brk": 50,
+      "pdef": 100,
+      "mdef": 89,
+      "regen": 105,
+      "total": 542
+     }
+    },
     {
      "key": "tempest",
      "label": "Tempest Form",
@@ -20908,7 +21529,7 @@
     }
    ],
    "hasPrismana": true,
-   "wikiUrl": "https://wiki.aniimo.com/pt/item/115/tempest-form/300301"
+   "wikiUrl": "https://wiki.aniimo.com/pt/item/115/basic-form/300301"
   },
   {
    "slug": "tempecho",
@@ -20927,8 +21548,8 @@
    "roles": [
     "regen"
    ],
-   "description": "Os Caraecos ancestrais retornaram aos Baixios do Entardecer. As espirais em suas conchas lembram correntes marítimas. Suas antenas balançam com a maré, e cada pontinha desenvolveu um padrão que parece um pequeno redemoinho.",
-   "descriptionEn": "Ancient Tempecho have returned to Sunset Shoals. The spirals on their shells look like ocean currents. Their antennae sway with the tide, and each tip has developed a pattern like a tiny whirlpool.",
+   "description": "O Caraeco gosta de cantarolar e tocar melodias suaves através da sua concha. Suas músicas parecem tão antigas quanto o próprio mar.",
+   "descriptionEn": "Tempecho plays soft tunes through its shell and likes to hum along. The melodies sound as old as the sea itself.",
    "stats": {
     "hp": 85,
     "atk": 86,
@@ -20987,7 +21608,7 @@
      "descEn": "Summons a musical note that bounces between the caster and the target. It deals damage when it hits the target and restores HP equal to 2% of the caster's Max HP when it bounces back. The note can make up to 3 round trips.",
      "icon": "img/skills/1064300_Skill_10301370_Icon.webp",
      "kind": "combat",
-     "power": 20,
+     "power": null,
      "cost": 0
     },
     {
@@ -21018,6 +21639,28 @@
    },
    "forms": [
     {
+     "key": "basic",
+     "label": "Basic Form",
+     "img": "img/aniimo/tempecho/basic.webp",
+     "elements": [
+      "water"
+     ],
+     "roles": [
+      "regen"
+     ],
+     "description": "O Caraeco gosta de cantarolar e tocar melodias suaves através da sua concha. Suas músicas parecem tão antigas quanto o próprio mar.",
+     "descriptionEn": "Tempecho plays soft tunes through its shell and likes to hum along. The melodies sound as old as the sea itself.",
+     "stats": {
+      "hp": 85,
+      "atk": 86,
+      "brk": 40,
+      "pdef": 75,
+      "mdef": 77,
+      "regen": 86,
+      "total": 449
+     }
+    },
+    {
      "key": "coraldune",
      "label": "Coraldune Form",
      "img": "img/aniimo/tempecho/coraldune.webp",
@@ -21041,7 +21684,7 @@
     }
    ],
    "hasPrismana": false,
-   "wikiUrl": "https://wiki.aniimo.com/pt/item/116/coraldune-form/300301"
+   "wikiUrl": "https://wiki.aniimo.com/pt/item/116/basic-form/300301"
   },
   {
    "slug": "tempelody",
@@ -21118,7 +21761,7 @@
      "descEn": "Summons a musical note that bounces between the caster and the target. It deals damage when it hits the target and restores HP equal to 2% of the caster's Max HP when it bounces back. The note can make up to 3 round trips.",
      "icon": "img/skills/1064300_Skill_10301370_Icon.webp",
      "kind": "combat",
-     "power": 20,
+     "power": null,
      "cost": 0
     },
     {
@@ -22587,7 +23230,7 @@
      "descEn": "Summon 3 Tressix Goons to attack the target. For the next 15s, the minions periodically release Coin Swipe, dealing damage to targets hit and causing them to drop Gold Coins. Each minion automatically picks up the nearest Gold Coin and turns it in, granting the Stashix a Break Efficiency bonus through Gold Rush.",
      "icon": "img/skills/1068300_Skill_10800750_Icon.webp",
      "kind": "innate",
-     "power": 12,
+     "power": 150,
      "cost": 0
     }
    ],
@@ -22701,325 +23344,6 @@
    ],
    "hasPrismana": true,
    "wikiUrl": "https://wiki.aniimo.com/pt/item/125/basic-form/300301"
-  },
-  {
-   "slug": "melloblum",
-   "speciesId": 10324,
-   "name": "Melloblum",
-   "namePt": "Florecanta",
-   "dex": {
-    "no": 35,
-    "region": 1000,
-    "regionName": "Lembranças da Temporada 1"
-   },
-   "stage": 3,
-   "elements": [
-    "holy",
-    "grass"
-   ],
-   "roles": [
-    "support"
-   ],
-   "description": "A prismana transforma o vestido floral de um branco puro em uma saia que parece de cristal, brilhando com uma luz deslumbrante à medida que balança. Os espinhos que se entrelaçam às rosas formam uma coroa, cada ponta afiada suavizada para se tornar uma proteção gentil.",
-   "descriptionEn": "Prismana transforms the pure white floral gown into a crystal-like skirt, shimmering with dazzling light as it sways. The thorns entwining the roses form a crown, each sharp point softened into a gentle protection.",
-   "stats": {
-    "hp": 95,
-    "atk": 113,
-    "brk": 91,
-    "pdef": 70,
-    "mdef": 70,
-    "regen": 78,
-    "total": 517
-   },
-   "weight": {
-    "min": 23.4,
-    "max": 34.93
-   },
-   "genders": [
-    "male",
-    "female"
-   ],
-   "habitats": [],
-   "mobility": [
-    {
-     "name": "Phantom Opening",
-     "namePt": "Abertura Fantasma",
-     "desc": "Quando um membro da formação causa dano de ataque básico, ganha 1 acúmulo de [Marca da Rosa], até 10 acúmulos. Cada acúmulo de [Marca da Rosa] reduz em 3 o custo de PE de Florecanta.",
-     "descEn": "When a party member deals basic attack damage, gains 1 stack of [Rose Mark], up to 10 stacks. Each stack of [Rose Mark] reduces Melloblum’s EP cost by 3.",
-     "icon": "img/skills/1032402_Feature_132402_Icon.webp"
-    }
-   ],
-   "traits": [],
-   "skills": [
-    {
-     "name": "Thorny Blessing",
-     "namePt": "Bênção Espinhosa",
-     "desc": "Concede Bênção Espinhosa a toda a equipe. Ao causar dano crít. de planta a um alvo, cria espinhos abaixo que causam dano. Aciona até 1 vez a cada 0.5 s por 15 s.",
-     "descEn": "Grants Thorny Blessing to the whole team. When dealing Grass Crit Damage to a target, creates thorns beneath it that deal damage. Triggers up to 1 time every 0.5s for 15s.",
-     "icon": "img/skills/1032400_Skill_10600560_Icon.webp",
-     "kind": "combat",
-     "power": 25,
-     "cost": 30
-    },
-    {
-     "name": "Healing Rose",
-     "namePt": "Rosa Curativa",
-     "desc": "Invoca uma rosa que explode e aplica Marca da Rosa ao alvo. A Marca da Rosa floresce após o alvo receber 3 acertos críticos para conceder uma cura equivalente a 5% do PV de Florecanta a todos os aliados próximos.",
-     "descEn": "Summons a rose that explodes and applies Rose Mark to the target. Rose Mark blooms after the target takes 3 critical hits, healing all nearby allies for 5% of Melloblum's HP.",
-     "icon": "img/skills/1032400_Skill_10600580_Icon.webp",
-     "kind": "combat",
-     "power": 40,
-     "cost": 20
-    },
-    {
-     "name": "Sparkling Rose",
-     "namePt": "Rosa Cintilante",
-     "desc": "Remove efeitos negativos de toda a equipe e libera uma rosa do elemento Luz para rastrear e atacar o alvo. A habilidade tem 15% de Taxa de Crítico adicional.",
-     "descEn": "Removes negative effects on the whole team and releases a Light element rose to track and attack the target. The skill has an additional 15% Crit Rate.",
-     "icon": "img/skills/1032400_Skill_11300180_Icon.webp",
-     "kind": "combat",
-     "power": 40,
-     "cost": 20
-    },
-    {
-     "name": "Blasting Roses",
-     "namePt": "Rosas Explosivas",
-     "desc": "Libera pétalas que seguem e atacam o alvo. Esta habilidade ganha 35% a mais de Taxa de crít.",
-     "descEn": "Releases petals that track and attack the target. This skill gains 35% extra Crit Rate.",
-     "icon": "img/skills/1032400_Skill_10600570_Icon.webp",
-     "kind": "combat",
-     "power": 40,
-     "cost": 20
-    },
-    {
-     "name": "ATK",
-     "namePt": "ATQ",
-     "desc": "Usa o poder da planta para atacar alvos distantes.",
-     "descEn": "Wields the power of grass to attack targets from a distance.",
-     "icon": "img/skills/1032400_Skill_14200000_Icon.webp",
-     "kind": "innate",
-     "power": 6,
-     "cost": 0
-    },
-    {
-     "name": "Rose Garden",
-     "namePt": "Roseiral",
-     "desc": "Cria um círculo mágico sob si. Aliados ao alcance recebem um aumento de 70% no Dano Crít. de Planta por 30 s.",
-     "descEn": "Creates a magic circle beneath itself. Allies within range gain 70% increased Grass Crit Damage for 30s.",
-     "icon": "img/skills/1032400_Skill_10600590_Icon.webp",
-     "kind": "innate",
-     "power": null,
-     "cost": 0
-    }
-   ],
-   "evolution": null,
-   "forms": [
-    {
-     "key": "prismana",
-     "label": "Prismana Form",
-     "img": "img/aniimo/melloblum/prismana.webp",
-     "elements": [
-      "holy",
-      "grass"
-     ],
-     "roles": [
-      "support"
-     ],
-     "description": "A prismana transforma o vestido floral de um branco puro em uma saia que parece de cristal, brilhando com uma luz deslumbrante à medida que balança. Os espinhos que se entrelaçam às rosas formam uma coroa, cada ponta afiada suavizada para se tornar uma proteção gentil.",
-     "descriptionEn": "Prismana transforms the pure white floral gown into a crystal-like skirt, shimmering with dazzling light as it sways. The thorns entwining the roses form a crown, each sharp point softened into a gentle protection.",
-     "stats": {
-      "hp": 95,
-      "atk": 113,
-      "brk": 91,
-      "pdef": 70,
-      "mdef": 70,
-      "regen": 78,
-      "total": 517
-     }
-    }
-   ],
-   "hasPrismana": true,
-   "wikiUrl": "https://wiki.aniimo.com/pt/item/035/prismana-form/1000"
-  },
-  {
-   "slug": "glynsera",
-   "speciesId": 10133,
-   "name": "Glynsera",
-   "namePt": "Gelispada",
-   "dex": {
-    "no": 44,
-    "region": 1000,
-    "regionName": "Lembranças da Temporada 1"
-   },
-   "stage": 3,
-   "elements": [
-    "holy",
-    "ice"
-   ],
-   "roles": [
-    "dps"
-   ],
-   "description": "O prismana tinge de vermelho a ponta da pelagem e as lâminas em sua boca, como aviso a outras criaturas.",
-   "descriptionEn": "The prismana turns the tips of their fur and the blades in their mouth red as a warning to other creatures.",
-   "stats": {
-    "hp": 95,
-    "atk": 118,
-    "brk": 53,
-    "pdef": 72,
-    "mdef": 76,
-    "regen": 98,
-    "total": 512
-   },
-   "weight": {
-    "min": 23.4,
-    "max": 34.93
-   },
-   "genders": [
-    "male",
-    "female"
-   ],
-   "habitats": [],
-   "mobility": [
-    {
-     "name": "Hustle",
-     "namePt": "Pressa",
-     "desc": "Entra em estado de Pressa e consome vigor para aumentar a velocidade de movimento.",
-     "descEn": "Enters the Hustle state to move at high speed by continuously consuming stamina.",
-     "icon": "img/skills/1036100_Skill_9400107_Icon.webp"
-    }
-   ],
-   "traits": [
-    {
-     "name": "Biting Wind",
-     "namePt": "Vento Mordaz",
-     "desc": "Ao causar dano a alvos com mais de 5 acúmulos de [Penalidade de Gelo], aumenta em 15% a Taxa de Crít. desse dano.",
-     "descEn": "When dealing damage to targets with more than 5 stacks of [Ice Debuff], increases Crit Rate of that damage by 15%.",
-     "icon": "img/skills/1013102_Feature_11372_Icon.webp"
-    }
-   ],
-   "skills": [
-    {
-     "name": "Frost Tail Strike",
-     "namePt": "Golpe de Cauda Gélido",
-     "desc": "Dá uma cambalhota para a frente em direção ao alvo e golpeia o chão com a cauda para causar dano. Pode consumir 10 acúmulos de Penalidade de Gelo para causar 85% de dano adicional.",
-     "descEn": "Flips forward toward the target and slams the ground with a tail strike, dealing damage. Can consume 10 stacks of [Ice Debuff] to deal 85% extra damage.",
-     "icon": "img/skills/1013300_Skill_10200100_Icon.webp",
-     "kind": "combat",
-     "power": 60,
-     "cost": 15
-    },
-    {
-     "name": "Boomerang Blade",
-     "namePt": "Lâmina Bumerangue",
-     "desc": "Arremessa uma lâmina de gelo para a frente que causa dano aos alvos no alcance e aplica acúmulos de [Penalidade de Gelo]. Enquanto gira, a lâmina de gelo consome energia continuamente e, ao acionar o botão de habilidade de novo, você a traz de volta.",
-     "descEn": "Throws an ice blade forward, dealing damage to targets in range and applying stacks of [Ice Debuff]. The ice blade continuously consumes energy while spinning, and pressing the Skill button again recalls it.",
-     "icon": "img/skills/1013100_Skill_10200061_Icon.webp",
-     "kind": "combat",
-     "power": 39,
-     "cost": 20
-    },
-    {
-     "name": "Prismana Slash",
-     "namePt": "Corte Prismana",
-     "desc": "Avança e gira para criar um campo mágico que dispara 3 lâminas de luz em 3 acertos, causando dano.",
-     "descEn": "Lunges forward and spins to create a magic field that fires 3 light blades for 3 hits, dealing damage.",
-     "icon": "img/skills/1013300_Skill_11300100_Icon.webp",
-     "kind": "combat",
-     "power": 55,
-     "cost": 20
-    },
-    {
-     "name": "Ice Strikes",
-     "namePt": "Ataques de Gelo",
-     "desc": "Avança e gira para criar um campo mágico que dispara 3 lâminas de gelo em 3 acertos que causam dano e aplicam 5 acúmulos de [Penalidade de Gelo].",
-     "descEn": "Lunges forward and spins to create a magic field that fires 3 ice blades for 3 hits, dealing damage and applying 5 stacks of [Ice Debuff].",
-     "icon": "img/skills/1013100_Skill_10200081_Icon.webp",
-     "kind": "combat",
-     "power": 55,
-     "cost": 20
-    },
-    {
-     "name": "Night Slash",
-     "namePt": "Corte Noturno",
-     "desc": "Dá um passo à frente e gira para liberar 3 lâminas de sombra, causando dano e [silenciando] o alvo por 4 s.",
-     "descEn": "Steps forward and spins to release 3 shadow blades, dealing damage and [silencing] the target for 4s.",
-     "icon": "img/skills/1013100_Skill_11200286_Icon.webp",
-     "kind": "combat",
-     "power": 55,
-     "cost": 20
-    },
-    {
-     "name": "Ice Tornado",
-     "namePt": "Tornado de Gelo",
-     "desc": "Transforma-se em um tornado de gelo que ataca os alvos continuamente.",
-     "descEn": "Turns into an icy tornado to continuously attack its targets.",
-     "icon": "img/skills/1013300_Skill_10200090_Icon.webp",
-     "kind": "innate",
-     "power": 155,
-     "cost": 0
-    },
-    {
-     "name": "ATK",
-     "namePt": "ATQ",
-     "desc": "Usa o poder do gelo para atacar alvos próximos.",
-     "descEn": "Wields the power of ice to attack targets at close range.",
-     "icon": "img/skills/1013100_Skill_10200000_Icon.webp",
-     "kind": "innate",
-     "power": 6,
-     "cost": 0
-    }
-   ],
-   "evolution": null,
-   "forms": [
-    {
-     "key": "nighttime",
-     "label": "Nighttime Form",
-     "img": "img/aniimo/glynsera/nighttime.webp",
-     "elements": [
-      "dark",
-      "ice"
-     ],
-     "roles": [
-      "dps"
-     ],
-     "description": "Um caçador arrogante sob a lua. A lâmina de gelo entre os dentes brilha fria na noite, afiada como geada condensada.",
-     "descriptionEn": "Arrogant hunters beneath the moon. The ice blade between their teeth gleams coldly in the night, sharp as condensed frost.",
-     "stats": {
-      "hp": 95,
-      "atk": 118,
-      "brk": 53,
-      "pdef": 72,
-      "mdef": 76,
-      "regen": 98,
-      "total": 512
-     }
-    },
-    {
-     "key": "prismana",
-     "label": "Prismana Form",
-     "img": "img/aniimo/glynsera/prismana.webp",
-     "elements": [
-      "holy",
-      "ice"
-     ],
-     "roles": [
-      "dps"
-     ],
-     "description": "O prismana tinge de vermelho a ponta da pelagem e as lâminas em sua boca, como aviso a outras criaturas.",
-     "descriptionEn": "The prismana turns the tips of their fur and the blades in their mouth red as a warning to other creatures.",
-     "stats": {
-      "hp": 95,
-      "atk": 118,
-      "brk": 53,
-      "pdef": 72,
-      "mdef": 76,
-      "regen": 98,
-      "total": 512
-     }
-    }
-   ],
-   "hasPrismana": true,
-   "wikiUrl": "https://wiki.aniimo.com/pt/item/044/prismana-form/1000"
   },
   {
    "slug": "dazmand",
@@ -23224,8 +23548,8 @@
      "descEn": "After dashing to close in on the target, it continuously consumes Energy to perform consecutive slashes. When Energy is depleted or clicked again, it unleashes a Spinning Slash that deals 26 Might damage. For every 3 consecutive slashes accumulated by this skill, the final Spinning Slash deals 100% increased damage.",
      "icon": "img/skills/1003300_Skill_10400330_Icon.webp",
      "kind": "combat",
-     "power": 35,
-     "cost": 10
+     "power": null,
+     "cost": 0
     },
     {
      "name": "Lightning Blade Impact",
@@ -23406,7 +23730,7 @@
      "descEn": "Gathers lightning power and dashes toward the target. Hold to charge and release; at full charge, the attack range increases and damage is increased by 50%, and also inflicts [Paralysis] for 6s. In the [Elastic Burst] state, releasing without charging will also inflict [Paralysis].",
      "icon": "img/skills/1022300_Skill_10400460_Icon.webp",
      "kind": "combat",
-     "power": 58,
+     "power": null,
      "cost": 20
     },
     {
@@ -23426,7 +23750,7 @@
      "descEn": "Leaps into the air and slams the ground with its spring tail, dealing damage to the target. Can be used 3 times in a row. The third attack can consume [Elastic Burst] to enhance the skill, dealing additional damage equal to 80% Might.",
      "icon": "img/skills/1022300_Skill_10900440_Icon.webp",
      "kind": "combat",
-     "power": 35,
+     "power": null,
      "cost": 10
     },
     {
@@ -23866,8 +24190,8 @@
      "descEn": "Channels lightning energy into the caster’s foreclaws to deal damage to enemies in a large area ahead; can be cast twice in a row. Hitting a target grants 8 stacks of [Thunderstorm]. While in the [Overcharge] state, this skill is treated as Basic Attack Damage.",
      "icon": "img/skills/1071300_Skill_10400500_Icon.webp",
      "kind": "combat",
-     "power": 70,
-     "cost": 20
+     "power": null,
+     "cost": 0
     },
     {
      "name": "Thundercloud Surge",
@@ -24781,8 +25105,8 @@
      "descEn": "Deals Water damage, immediately gains 2Note, and empowers the next 2 basic attack(s). Each hit from an empowered basic attack grants 1 Note. After accumulating 4 Note, this skill is enhanced into Slow the Tempo, dealing damage to all targets in range that is guaranteed to crit.",
      "icon": "img/skills/1064400_Skill_10301600_Icon.webp",
      "kind": "combat",
-     "power": 70,
-     "cost": 30
+     "power": null,
+     "cost": 0
     },
     {
      "name": "Hold the Note",

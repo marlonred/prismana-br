@@ -1,6 +1,6 @@
 {
   "_sobre": "Times e dicas resumidos em PT-BR (texto nosso) a partir de guias públicos, com fonte e data. Nomes de Aniimo em inglês. '@prismana' = forma Prismana. 'novo': time com Aniimo das atualizações recentes (Ilhas Sussurrantes e Lembranças da Temporada 1).",
-  "updated": "2026-12-13",
+  "updated": "2026-12-23",
   "sources": {
     "critpick": {
       "name": "Crit Pick",
@@ -79,9 +79,44 @@
       "name": "AniimoVerse",
       "url": "https://www.aniimoverse.com/guides/builds/gachapus",
       "updated": "2026-10-01"
+    },
+    "aniimoguide-tempestra": {
+      "name": "Aniimo Guide (a partir do vídeo do Augiesaint)",
+      "nameEn": "Aniimo Guide (based on Augiesaint's video)",
+      "url": "https://aniimoguide.com/news/aniimo-tempestra-build",
+      "updated": "2026-12-19"
     }
   },
   "teams": [
+    {
+      "slug": "agua-tempestra",
+      "name": "Água da Tempestra",
+      "nameEn": "Tempestra Water",
+      "level": "fim de jogo",
+      "element": "water",
+      "members": [
+        [
+          "Tempestra",
+          "dps"
+        ],
+        [
+          "Tromber",
+          "support"
+        ],
+        [
+          "Tempelody",
+          "regen"
+        ],
+        [
+          "Piopiota",
+          "support"
+        ]
+      ],
+      "why": "A Tempestra tem Taxa Crítica travada em 20%, então o time aposta em acertos críticos garantidos e em Dano Crítico. A Waltz do Tromber aumenta o Dano Crítico, a Tempelody devolve energia sempre que um aliado de Água acerta crítico, e o Radiant Charm da Piopiota dá bônus de dano de Água o tempo todo. Na Tempestra vai o Ocean's Call; fuja de personalidades de Taxa Crítica.",
+      "whyEn": "Tempestra's Crit Rate is locked at 20%, so the team relies on guaranteed crits and Crit Damage. Tromber's Waltz raises Crit Damage, Tempelody gives back energy whenever a Water ally crits, and Piopiota's Radiant Charm grants a permanent Water damage bonus. Tempestra holds Ocean's Call; skip Crit Rate personalities.",
+      "source": "aniimoguide-tempestra",
+      "novo": true
+    },
     {
       "slug": "ekrim-quebra-e-dano",
       "name": "Ekrim, quebra e dano",

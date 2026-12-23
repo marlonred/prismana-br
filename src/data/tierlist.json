@@ -1,6 +1,6 @@
 {
   "_sobre": "Posições como cada fonte publicou (nomes em inglês; '@prismana' = forma Prismana). A nota de consenso é calculada em src/lib/tierlist.ts. Não colete do aniidex nem do aniimotools.",
-  "updated": "2026-12-08",
+  "updated": "2026-12-23",
   "sources": [
     {
       "id": "gamesgg",
@@ -54,16 +54,16 @@
       "id": "aniimoguide",
       "name": "aniimoguide.com (PK Doomy, Glowbugs TV, Lex, AniimoSync)",
       "url": "https://aniimoguide.com/tier-list",
-      "updated": "2026-10-29",
-      "patch": "1.1 parte 1",
-      "patchEn": "1.1 part 1",
+      "updated": "2026-12-23",
+      "patch": "Temporada 2",
+      "patchEn": "Season 2",
       "method": "Junta as tier lists de quatro criadores de conteúdo do YouTube, no modo PvE padrão.",
       "methodEn": "Combines the tier lists of four YouTube content creators, for the standard PvE mode.",
       "scale": { "T0": 100, "T0.5": 88, "T1": 76, "T1.5": 66, "T2": 52, "T2.5": 38, "T3": 24 },
       "tiers": {
-        "T0": ["Irisalis", "Fulmintis", "Helion", "Lunara", "Inferlupa", "Rookey", "Besauce", "Somniwing"],
-        "T0.5": ["Scorchhowl", "Thornblade", "Pawney", "Stellarys", "Minespine", "Tromber", "Dazmand", "Fragrancier", "Melloblum", "Hexxin", "Glacy", "Gracewing"],
-        "T1": ["Waleetle", "Cornet", "Fenmane", "Ignitis", "Infergon", "Geoclaw", "Tubster", "Blazen", "Helgon", "Piopiota", "Turbo", "Luminelle", "Bailite", "Eklue", "Erlath", "Leafy"],
+        "T0": ["Irisalis", "Tempestra", "Fulmintis", "Helion", "Lunara", "Inferlupa", "Rookey", "Besauce", "Somniwing"],
+        "T0.5": ["Frostwingel", "Scorchhowl", "Thornblade", "Pawney", "Stellarys", "Minespine", "Tromber", "Conchkid", "Dazmand", "Fragrancier", "Melloblum", "Hexxin", "Glacy", "Gracewing"],
+        "T1": ["Waleetle", "Cornet", "Jartillary", "Fenmane", "Ignitis", "Infergon", "Geoclaw", "Tubster", "Blazen", "Helgon", "Piopiota", "Turbo", "Luminelle", "Bailite", "Eklue", "Erlath", "Leafy", "Tempelody"],
         "T1.5": ["Grizbo"],
         "T2": ["Glynsera", "Sherro", "Irisal", "Sheldon", "Flameruff", "Fenrier", "Baleetle", "Cubbo", "Tuckin", "Panpanta", "Pomawk", "Magmarex", "Dreaple", "Bouldus", "Helmwhelp", "Geodeback", "Lavazar", "Veilfloat", "Popota", "Hummin", "Flamerion", "Fahloo"],
         "T2.5": ["Celestis", "Fentuft", "Budsquire", "Wisptis", "Shrubclaw", "Pomegg", "Budclaw", "Chirpi", "Nimbi", "Bolty", "Cozite", "Dewy", "Pranky", "Flutternym", "Sparki"],

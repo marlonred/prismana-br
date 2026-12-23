@@ -1,9 +1,16 @@
 {
-  "updated": "2026-12-13",
+  "updated": "2026-12-23",
   "server": "Americas (UTC-4). O site mostra tudo no horário de Brasília.",
   "serverEn": "Americas (UTC-4). The site shows every time in Brasília time (UTC-3).",
   "season": {
-    "current": { "name": "Echoes of the Singing Sea", "namePt": "Ecos do Mar que Canta", "number": 2, "part": 1, "start": "2026-12-10T03:00:00-04:00", "end": "2027-01-20T19:59:00-04:00" }
+    "current": {
+      "name": "Echoes of the Singing Sea",
+      "namePt": "Ecos do Mar que Canta",
+      "number": 2,
+      "part": 1,
+      "start": "2026-12-10T03:00:00-04:00",
+      "end": "2027-01-20T19:59:00-04:00"
+    }
   },
   "items": [
     {
@@ -35,7 +42,11 @@
         "Homeland: the Magical Wonder Night event ends with the season. Wonder Sugar Crystals become exchange items for Mutated Crops; leftover seeds and Weird Jelly Beans become Home Coin.",
         "Undelivered season orders in Homeland are removed. Exchange any season furniture you want before the end."
       ],
-      "source": { "name": "Anúncio oficial na Steam (03/12)", "nameEn": "Official announcement on Steam (Dec 3)", "url": "https://store.steampowered.com/news/app/4126040" }
+      "source": {
+        "name": "Anúncio oficial na Steam (03/12)",
+        "nameEn": "Official announcement on Steam (Dec 3)",
+        "url": "https://store.steampowered.com/news/app/4126040"
+      }
     },
     {
       "slug": "operation-egg-heist-fechamento-do-ranking",
@@ -56,7 +67,11 @@
         "If you finish between Rookie Egg Hunter and Pro Egg Snatcher, you start Season 2 at Rookie Egg Hunter III.",
         "If you finish at Elite Egg Seeker or Expert Egg Raider, you start at Rising Egg Scout III."
       ],
-      "source": { "name": "Anúncio oficial na Steam (03/12)", "nameEn": "Official announcement on Steam (Dec 3)", "url": "https://store.steampowered.com/news/app/4126040" }
+      "source": {
+        "name": "Anúncio oficial na Steam (03/12)",
+        "nameEn": "Official announcement on Steam (Dec 3)",
+        "url": "https://store.steampowered.com/news/app/4126040"
+      }
     },
     {
       "slug": "manutencao-temporada-2",
@@ -77,7 +92,12 @@
         "Americas: Dec 9, 19:00 to Dec 10, 03:00 (UTC-4). Europe: Dec 9, 23:00 to Dec 10, 07:00 (UTC+0). Asia-Pacific: Dec 10, 07:00 to 15:00 (UTC+8).",
         "Compensation: 500 Glimmer for players who register before the Season 3 update."
       ],
-      "source": { "name": "Aviso oficial de atualização (aniimo.com, 08/12)", "nameEn": "Official update notice (aniimo.com, Dec 8)", "url": "https://www.aniimo.com/pt/newslist/detail/100390", "urlEn": "https://www.aniimo.com/newslist/detail/100386" }
+      "source": {
+        "name": "Aviso oficial de atualização (aniimo.com, 08/12)",
+        "nameEn": "Official update notice (aniimo.com, Dec 8)",
+        "url": "https://www.aniimo.com/pt/newslist/detail/100390",
+        "urlEn": "https://www.aniimo.com/newslist/detail/100386"
+      }
     },
     {
       "slug": "temporada-2-ecos-do-mar-que-canta",
@@ -108,7 +128,12 @@
         "Overture of Singing Sea login event, until the end of Part I: Sparkling Cubes, Sparkling Crystals, Sparkling Eggs and Aniipod Ultras.",
         "At Home, the Starfrost Ode season runs until the end of Part I, with Starfrost Nights furniture, the Starfrost Journey vehicle and two new crops (Frostpine and Baby Ginger). Requires RV level 10."
       ],
-      "source": { "name": "Aviso oficial de atualização (aniimo.com, 08/12)", "nameEn": "Official update notice (aniimo.com, Dec 8)", "url": "https://www.aniimo.com/pt/newslist/detail/100390", "urlEn": "https://www.aniimo.com/newslist/detail/100386" }
+      "source": {
+        "name": "Aviso oficial de atualização (aniimo.com, 08/12)",
+        "nameEn": "Official update notice (aniimo.com, Dec 8)",
+        "url": "https://www.aniimo.com/pt/newslist/detail/100390",
+        "urlEn": "https://www.aniimo.com/newslist/detail/100386"
+      }
     },
     {
       "slug": "abundancia-arterial",
@@ -118,8 +143,14 @@
       "start": "2026-12-11T04:00:00-04:00",
       "end": "2027-01-18T03:59:00-04:00",
       "servers": {
-        "eu": { "start": "2026-12-11T04:00:00+00:00", "end": "2027-01-18T03:59:00+00:00" },
-        "asia": { "start": "2026-12-11T04:00:00+08:00", "end": "2027-01-18T03:59:00+08:00" }
+        "eu": {
+          "start": "2026-12-11T04:00:00+00:00",
+          "end": "2027-01-18T03:59:00+00:00"
+        },
+        "asia": {
+          "start": "2026-12-11T04:00:00+08:00",
+          "end": "2027-01-18T03:59:00+08:00"
+        }
       },
       "summary": "Uma área por fase recebe mais Aniimo Nova e mais Energia Prismática, e quatro Prismana sazonais (Scrubbit, Jartillary, Stashix e Stromp) aparecem um por semana a partir de 14/12. Datas abaixo pelo servidor das Américas, em Brasília.",
       "summaryEn": "One area per phase gets more Nova Aniimo and more Prismatic Energy, and four seasonal Prismana (Scrubbit, Jartillary, Stashix and Stromp) show up one per week starting Dec 14. Dates below are for the Americas server, in Brasília time (UTC-3).",
@@ -143,7 +174,12 @@
         "Each phase switches on Monday at 05:00 Brasília time on the Americas server (04:00 server time). In Europe it switches at 01:00 Brasília time; in Asia-Pacific, at 17:00 on Sunday.",
         "Requirement: Student II."
       ],
-      "source": { "name": "Aviso oficial de atualização (aniimo.com, 08/12)", "nameEn": "Official update notice (aniimo.com, Dec 8)", "url": "https://www.aniimo.com/pt/newslist/detail/100390", "urlEn": "https://www.aniimo.com/newslist/detail/100386" }
+      "source": {
+        "name": "Aviso oficial de atualização (aniimo.com, 08/12)",
+        "nameEn": "Official update notice (aniimo.com, Dec 8)",
+        "url": "https://www.aniimo.com/pt/newslist/detail/100390",
+        "urlEn": "https://www.aniimo.com/newslist/detail/100386"
+      }
     },
     {
       "slug": "tempestra-lendaria",
@@ -153,8 +189,14 @@
       "start": "2026-12-18T10:00:00-04:00",
       "end": "2027-03-04T07:59:00-04:00",
       "servers": {
-        "eu": { "start": "2026-12-18T10:00:00+00:00", "end": "2027-03-04T07:59:00+00:00" },
-        "asia": { "start": "2026-12-18T10:00:00+08:00", "end": "2027-03-04T07:59:00+08:00" }
+        "eu": {
+          "start": "2026-12-18T10:00:00+00:00",
+          "end": "2027-03-04T07:59:00+00:00"
+        },
+        "asia": {
+          "start": "2026-12-18T10:00:00+08:00",
+          "end": "2027-03-04T07:59:00+08:00"
+        }
       },
       "summary": "A Jornada Lendária da temporada começa em 18/12 às 11:00 de Brasília (servidor das Américas). Junte Ecos do Mar, com limite semanal, para fabricar a Aniicápsula Lendária de Tempestra e abrir a Fenda dela.",
       "summaryEn": "The season's Legendary Journey starts on Dec 18 at 11:00 Brasília time (Americas server). Collect Echoes of the Sea, which have a weekly cap, to craft Tempestra's Legendary Aniipod and open her Rift.",
@@ -170,7 +212,12 @@
         "Start on other servers: Europe at 07:00 on Dec 18 and Asia-Pacific at 23:00 on Dec 17, Brasília time. End: Mar 4 at 08:59 (Americas), 04:59 (Europe) and Mar 3 at 20:59 (Asia-Pacific), Brasília time.",
         "Requirement: Student I."
       ],
-      "source": { "name": "Aviso oficial de atualização (aniimo.com, 08/12)", "nameEn": "Official update notice (aniimo.com, Dec 8)", "url": "https://www.aniimo.com/pt/newslist/detail/100390", "urlEn": "https://www.aniimo.com/newslist/detail/100386" }
+      "source": {
+        "name": "Aviso oficial de atualização (aniimo.com, 08/12)",
+        "nameEn": "Official update notice (aniimo.com, Dec 8)",
+        "url": "https://www.aniimo.com/pt/newslist/detail/100390",
+        "urlEn": "https://www.aniimo.com/newslist/detail/100386"
+      }
     },
     {
       "slug": "desejos-estrelagelidos",
@@ -180,8 +227,14 @@
       "start": "2026-12-18T10:00:00-04:00",
       "end": "2027-01-20T19:59:00-04:00",
       "servers": {
-        "eu": { "start": "2026-12-18T10:00:00+00:00", "end": "2027-01-20T23:59:00+00:00" },
-        "asia": { "start": "2026-12-18T10:00:00+08:00", "end": "2027-01-21T07:59:00+08:00" }
+        "eu": {
+          "start": "2026-12-18T10:00:00+00:00",
+          "end": "2027-01-20T23:59:00+00:00"
+        },
+        "asia": {
+          "start": "2026-12-18T10:00:00+08:00",
+          "end": "2027-01-21T07:59:00+08:00"
+        }
       },
       "summary": "Evento de fim de ano de 18/12 a 20/01. Todo dia abre um local diferente com um tipo de Aniimo em traje festivo para capturar e trocar por Flores Estrelagélidas.",
       "summaryEn": "Year-end event from Dec 18 to Jan 20. Every day a different spot opens with one kind of festively dressed Aniimo to catch and turn into Starfrost Flowers.",
@@ -199,7 +252,113 @@
         "It ends at the same moment on all three servers: Jan 20 at 20:59 Brasília time. It starts at 11:00 on Dec 18 on Americas, 07:00 on Europe and 23:00 on Dec 17 on Asia-Pacific (Brasília time).",
         "Requirement: Student I."
       ],
-      "source": { "name": "Aviso oficial de atualização (aniimo.com, 08/12)", "nameEn": "Official update notice (aniimo.com, Dec 8)", "url": "https://www.aniimo.com/pt/newslist/detail/100390", "urlEn": "https://www.aniimo.com/newslist/detail/100386" }
+      "source": {
+        "name": "Aviso oficial de atualização (aniimo.com, 08/12)",
+        "nameEn": "Official update notice (aniimo.com, Dec 8)",
+        "url": "https://www.aniimo.com/pt/newslist/detail/100390",
+        "urlEn": "https://www.aniimo.com/newslist/detail/100386"
+      }
+    },
+    {
+      "slug": "manutencao-24-12",
+      "title": "Manutenção da atualização de 24/12",
+      "titleEn": "December 24 update maintenance",
+      "kind": "manutencao",
+      "start": "2026-12-24T02:00:00-04:00",
+      "end": "2026-12-24T07:00:00-04:00",
+      "timeNote": "a duração real pode mudar conforme o andamento",
+      "timeNoteEn": "the actual duration may change depending on progress",
+      "summary": "O jogo sai do ar em 24/12 das 03:00 às 08:00 de Brasília, no mesmo instante nos três servidores. A atualização traz dois eventos de fim de ano, novidades no Roubo dos Ovos e o conserto dos multiplicadores de Quebra da Malevsera.",
+      "summaryEn": "The game goes offline on Dec 24 from 03:00 to 08:00 Brasília time (UTC-3), at the same moment on all three servers. The update brings two year-end events, Egg Heist additions and a fix for Malevsera's BREAK multipliers.",
+      "details": [
+        "Américas: 02:00 às 07:00 (UTC-4). Europa: 06:00 às 11:00 (UTC+0). Ásia-Pacífico: 14:00 às 19:00 (UTC+8). Compensação: 500 de Cintilância para quem se registrar antes da Temporada 3. Reinicie o cliente depois.",
+        "Operação: Roubo dos Ovos ganha o Snowfield Bouldus Alpha no santuário, com desafio por tempo limitado que dá Conchas Douradas, Caixas de Ovo Misteriosas e um colecionável limitado.",
+        "Também no Roubo dos Ovos: o Lucky Pouchwisp troca Relíquias Antigas Lendárias por uma bênção que rende mais nos baús, um desafio cooperativo a partir do Pesadelo e muito mais baús Lendários no santuário da Caverna de Cristal.",
+        "Combate: multiplicadores de Quebra das habilidades e do Supremo da Malevsera corrigidos, cálculo de REGEN do \"Bubbles\" do Erlath consertado, bônus \"Thermal Pressure\" do Streap não some mais ao trocar de Aniimo e a Paralisia do Stromp Prismana passa a durar o que a descrição diz.",
+        "Ligações de NPC não chegam mais durante batalhas; as perdidas ficam guardadas no app MiMo da tela principal.",
+        "Treinamento de Elite: a missão de capturar e registrar 30 Aniimo agora só pede as 30 capturas. O Estúdio de Fotos passa a aceitar Aniimo do Lar."
+      ],
+      "detailsEn": [
+        "Americas: 02:00 to 07:00 (UTC-4). Europe: 06:00 to 11:00 (UTC+0). Asia-Pacific: 14:00 to 19:00 (UTC+8). Compensation: 500 Glimmer for players who register before Season 3. Restart the client afterwards.",
+        "Operation: Egg Heist adds Snowfield Bouldus Alpha to the Sanctum, with a limited-time challenge that gives Gold-Plated Conches, Mystery Egg Boxes and a limited collectible.",
+        "Also in Egg Heist: Lucky Pouchwisp trades Legendary Ancient Relics for a blessing that boosts chest rewards, a co-op challenge from Nightmare difficulty up, and many more Legendary chests in the Crystal Cavern Sanctum.",
+        "Combat: BREAK multipliers on Malevsera's skills and Ultimate fixed, REGEN calculation for Erlath's \"Bubbles\" fixed, Streap's \"Thermal Pressure\" buff no longer vanishes when switching Aniimo, and Prismana Stromp's Paralysis now lasts as long as its description says.",
+        "NPC calls no longer arrive during battles; missed ones are kept in the MiMo app on the main screen.",
+        "Elite Training: the quest to catch and report 30 Aniimo now only asks for the 30 catches. The Photo Studio now accepts Aniimo from Home."
+      ],
+      "source": {
+        "name": "Notas da atualização de 24/12 (Steam, 22/12)",
+        "nameEn": "December 24 update notes (Steam, Dec 22)",
+        "url": "https://store.steampowered.com/news/app/4126040"
+      }
+    },
+    {
+      "slug": "adivinhe-o-aniimo",
+      "title": "Guess That Aniimo: quiz no telão de Astra",
+      "titleEn": "Guess That Aniimo: quiz on the Astra big screen",
+      "kind": "evento",
+      "start": "2026-12-24T07:00:00-04:00",
+      "end": "2027-01-02T23:59:00-04:00",
+      "timeNote": "começa no fim da manutenção de 24/12",
+      "timeNoteEn": "starts when the Dec 24 maintenance ends",
+      "servers": {
+        "eu": {
+          "start": "2026-12-24T11:00:00+00:00",
+          "end": "2027-01-02T23:59:00+00:00"
+        },
+        "asia": {
+          "start": "2026-12-24T19:00:00+08:00",
+          "end": "2027-01-02T23:59:00+08:00"
+        }
+      },
+      "summary": "Programa de perguntas que passa todo dia das 18:00 às 23:59 no telão da Praça Central de Astra. Veja a imagem, descubra qual é o Aniimo e entre no círculo da resposta certa: quanto mais rápido, melhor o prêmio.",
+      "summaryEn": "A quiz show that runs every day from 18:00 to 23:59 on the Central Plaza big screen in Astra. Look at the picture, figure out which Aniimo it is and step into the circle with the right answer: the faster you are, the better the reward.",
+      "details": [
+        "Fique em frente ao telão da Praça Central para participar. Cada rodada tem várias perguntas, de tipos diferentes, e algumas são pegadinhas.",
+        "O anúncio dá o horário diário (18:00 às 23:59) sem dizer o fuso; pelo padrão dos avisos, é o relógio do servidor (nas Américas, 19:00 às 00:59 de Brasília).",
+        "Fim pelo horário de Brasília: 3/1 à 00:59 (Américas), 2/1 às 20:59 (Europa) e 2/1 às 12:59 (Ásia-Pacífico).",
+        "Requisito: Estudante I."
+      ],
+      "detailsEn": [
+        "Stand in front of the Central Plaza big screen to join. Each round has several questions of different types, and some are tricky.",
+        "The notice gives the daily window (18:00 to 23:59) without a time zone; following the usual pattern, it is server time (on Americas, 19:00 to 00:59 Brasília time).",
+        "End in Brasília time (UTC-3): Jan 3 at 00:59 (Americas), Jan 2 at 20:59 (Europe) and Jan 2 at 12:59 (Asia-Pacific).",
+        "Requirement: Student I."
+      ],
+      "source": {
+        "name": "Notas da atualização de 24/12 (Steam, 22/12)",
+        "nameEn": "December 24 update notes (Steam, Dec 22)",
+        "url": "https://store.steampowered.com/news/app/4126040"
+      }
+    },
+    {
+      "slug": "convite-estrelagelido",
+      "title": "Starfrost Invitation: nove duelos de festa",
+      "titleEn": "Starfrost Invitation: nine festive duels",
+      "kind": "evento",
+      "start": "2026-12-24T07:00:00-04:00",
+      "end": "2027-01-20T19:59:00-04:00",
+      "timeNote": "começa no fim da manutenção de 24/12",
+      "timeNoteEn": "starts when the Dec 24 maintenance ends",
+      "summary": "Nove Desbravadores com Aniimo em traje festivo desafiam você em Astra, até 20/01 às 20:59 de Brasília (mesmo instante nos três servidores). As fases abrem aos poucos e ficam disponíveis até o fim.",
+      "summaryEn": "Nine Pathfinders with festively dressed Aniimo challenge you in Astra, until Jan 20 at 20:59 Brasília time (same moment on all three servers). Stages open gradually and stay available until the end.",
+      "details": [
+        "Vencer uma fase no Comum pela primeira vez dá a recompensa de primeira vitória (uma vez por fase).",
+        "Depois do Comum, a mesma fase libera o Avançado, com requisitos próprios e prêmios melhores.",
+        "Vencer as nove fases no Avançado dá um perfil exclusivo do Festival Estrelagélido.",
+        "A data de abertura de cada fase aparece na página do evento. Requisito: Estudante I."
+      ],
+      "detailsEn": [
+        "Beating a stage on Common for the first time gives its first-clear reward (once per stage).",
+        "After Common, the same stage unlocks Advanced, with its own requirements and better rewards.",
+        "Beating all nine stages on Advanced gives an exclusive Starfrost Festival profile.",
+        "Each stage's opening date is shown on the event page. Requirement: Student I."
+      ],
+      "source": {
+        "name": "Notas da atualização de 24/12 (Steam, 22/12)",
+        "nameEn": "December 24 update notes (Steam, Dec 22)",
+        "url": "https://store.steampowered.com/news/app/4126040"
+      }
     }
   ],
   "patch": {
@@ -234,48 +393,78 @@
   },
   "news": [
     {
-      "date": "2026-12-12",
-      "title": "Patch v1.2.4168523: correções da Temporada 2",
-      "titleEn": "Patch v1.2.4168523: Season 2 fixes",
+      "date": "2026-12-23",
+      "title": "Aniimo agora é Verificado no Steam Deck e roda nativo no Mac",
+      "titleEn": "Aniimo is now Steam Deck Verified and runs natively on Mac",
       "points": [
-        "Imunidade a dano da Malevsera volta a funcionar como deveria, e o limite de tentativas contra o Stromp Ômega passa a ser respeitado.",
-        "A Holobatalha da nova temporada agora libera as dificuldades certas conforme o seu melhor resultado anterior.",
-        "Missões travadas corrigidas: conversa com os três Jarley em \"Slumbering Treasure\", resgate do Stroop e progresso dos pilares de gelo no evento do Dewlop.",
-        "Habilidades de Fogo voltam a queimar as trepadeiras do labirinto do chefe Tuckin.",
-        "Caminhos de montanha mais leves nos Confins Gélidos e marcadores novos para cinco Aniimo a resgatar na missão principal do portão de gelo.",
-        "Colecionáveis da série \"Ocean Resonance\" valem bem mais."
+        "O jogo ganhou o selo Verificado no Steam Deck, com desempenho melhorado para jogar fora de casa.",
+        "A versão da Steam roda de forma nativa no macOS. Mínimo: Apple M1, 16 GB de RAM e macOS 14.2. Recomendado: M2 Pro, 24 GB de RAM e macOS 15.1.",
+        "São necessários 60 GB livres de armazenamento.",
+        "O progresso acompanha você entre os aparelhos compatíveis. Problemas vão por ticket de suporte dentro do jogo."
       ],
       "pointsEn": [
-        "Malevsera's damage immunity works as intended again, and the attempt limit against Omega Stromp is now enforced.",
-        "The new season's Holo-Battle Sim now unlocks the right difficulties based on your best previous clear.",
-        "Stuck quests fixed: talking to the three Jarleys in \"Slumbering Treasure\", the Stroop rescue, and ice pillar progress in the Dewlop event.",
-        "Fire skills burn the vines in the Tuckin boss maze again.",
-        "Smoother mountain paths in Frostbound Reaches and new markers for five Aniimo to rescue in the main ice gate quest.",
-        "\"Ocean Resonance\" collectibles are worth much more."
+        "The game earned the Verified badge on Steam Deck, with better performance for playing on the go.",
+        "The Steam version runs natively on macOS. Minimum: Apple M1, 16 GB RAM and macOS 14.2. Recommended: M2 Pro, 24 GB RAM and macOS 15.1.",
+        "You need 60 GB of free storage.",
+        "Your progress follows you across supported devices. Report issues through an in-game support ticket."
       ],
-      "source": { "name": "Patch notes oficiais (Steam, 12/12)", "nameEn": "Official patch notes (Steam, Dec 12)", "url": "https://store.steampowered.com/news/app/4126040" }
+      "source": {
+        "name": "Anúncio oficial (Steam, 23/12)",
+        "nameEn": "Official announcement (Steam, Dec 23)",
+        "url": "https://store.steampowered.com/news/app/4126040"
+      }
     },
     {
-      "date": "2026-12-04",
-      "title": "Respostas dos devs: captura com potencial garantido e reset mais barato",
-      "titleEn": "Dev answers: captures with guaranteed potential and a cheaper reset",
+      "date": "2026-12-18",
+      "title": "Respostas dos devs (17/12): Malevsera vai melhorar e Coroa de Ouro fica mais barata",
+      "titleEn": "Dev answers (Dec 17): Malevsera buff coming and a cheaper Gold Crown",
       "points": [
-        "Aniipod Ultra: o mínimo garantido nos dois atributos recomendados sobe de dois 6 para dois 7. Depois de um certo número de capturas e chocagens com ela, vem um Aniimo com Potencial Inato Perfeito garantido.",
-        "Cubo Cintilante: depois de um certo número de usos, garante um Aniimo com 9 nos dois atributos recomendados.",
-        "Prismana repetido vai render um item novo que melhora o Potencial Inato (nova tarefa no Registro Anii).",
-        "Versão 1.2: resetar um Aniimo passa a custar 200 mil Créditos (hoje são 500 mil) e haverá mais espaços para salvar equipes.",
-        "Aniimo Dash volta na versão 1.3, com recompensas por pontos em vez de só para o 1º lugar.",
-        "Jaguaraun vai ganhar a mobilidade Hustle no mundo aberto numa versão futura."
+        "Malevsera: os devs admitem que a Eficiência de Quebra de 100% ficou abaixo do planejado e prometem ajuste em breve; o escudo segue em observação.",
+        "Coroa de Ouro: o despertar na Estrela 6 vai custar 1 Cristal de Fenômeno em vez de 3. Quem já está no nível 6 poderá voltar para 6 estrelas, e virão mais formas de ganhar os cristais.",
+        "Prismana exclusivos da Temporada 1 vão ganhar tarefas de pesquisa de Prismana repetido (exceto Lendários) e uma reprise para quem chegou depois.",
+        "Festa do Chá (Star-Crossed Tea Party): cada interação tem 2% de chance de subir em 1 o menor Potencial Inato do Aniimo. São 5 tentativas por dia, com teto de 1 ponto por dia e 4 no total por Aniimo.",
+        "A prova da instrutora Lita ficou mais fácil desde 10/12 e não trava história, promoção nem mapas novos.",
+        "Celular: opção de 60 FPS em todos os aparelhos e menos travadas no primeiro uso de habilidades. Para tela preta, limpe o cache; para não abrir, deixe pelo menos 25 GB livres."
       ],
       "pointsEn": [
-        "Ultra Aniipod: the guaranteed minimum on the two recommended stats goes up from two 6s to two 7s. After a certain number of captures and hatches with it, you get an Aniimo with guaranteed Perfect Innate Potential.",
-        "Sparkling Cube: after a certain number of uses, it guarantees an Aniimo with 9 in both recommended stats.",
-        "Duplicate Prismana will give a new item that improves Innate Potential (a new task in the Anii Registry).",
-        "Version 1.2: resetting an Aniimo will cost 200,000 Credits (500,000 today), and there will be more slots for saving teams.",
-        "Aniimo Dash returns in version 1.3, with rewards based on points instead of only for 1st place.",
-        "Jaguaraun will get the Hustle movement ability in the open world in a future version."
+        "Malevsera: the devs admit its 100% Break Efficiency fell short of the plan and promise an adjustment soon; its shield is still being watched.",
+        "Gold Crown: awakening at Stellar Tier 6 will cost 1 Phenomena Crystal instead of 3. Aniimo already at Tier 6 can be rolled back to 6 stars, and more ways to earn the crystals are coming.",
+        "Season 1-exclusive Prismana will get duplicate Prismana research tasks (Legendaries excluded) and a rerun for newer players.",
+        "Star-Crossed Tea Party: each interaction has a 2% chance to raise the Aniimo's lowest Innate Potential by 1. You get 5 attempts per day, capped at 1 point per day and 4 in total per Aniimo.",
+        "Instructor Lita's assessment has been easier since Dec 10 and does not block the story, promotions or new maps.",
+        "Mobile: a 60 FPS option on every device and less stutter the first time skills are used. For black screens, clear the cache; if the game will not launch, keep at least 25 GB free."
       ],
-      "source": { "name": "Dev Feedback oficial (Steam, 04/12)", "nameEn": "Official Dev Feedback (Steam, Dec 4)", "url": "https://store.steampowered.com/news/app/4126040" }
+      "source": {
+        "name": "Dev Feedback oficial (Steam, 17/12)",
+        "nameEn": "Official Dev Feedback (Steam, Dec 17)",
+        "url": "https://store.steampowered.com/news/app/4126040"
+      }
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Patch v1.2.4192295: correções de 14 a 16/12",
+      "titleEn": "Patch v1.2.4192295: fixes from Dec 14 to 16",
+      "points": [
+        "Roubo dos Ovos: o projétil da Tempestra não flutua mais, os Ovos Prismana novos chocam com o modelo certo e baús e água do mapa novo aparecem direito.",
+        "A sequência \"To the Future\" em Sunset Shoals ficou mais fácil de avançar, com uma pista extra e um despertar do Coral de Veio mais simples.",
+        "Aniimo Anormais do evento voltam a receber os bônus certos.",
+        "Frostwingel, Malevsera e as formas Prismana deles ganharam área de colisão menor, para não se comportarem de forma estranha em alguns terrenos.",
+        "Corrigidas telas pretas em aparelhos HarmonyOS e quedas de desempenho da GPU em alguns celulares.",
+        "Problemas conhecidos: o Chapéu Prawn Punch pode não liberar (será enviado depois) e o ranque do resumo da temporada do Roubo dos Ovos aparece errado."
+      ],
+      "pointsEn": [
+        "Egg Heist: Tempestra's projectile no longer floats, the new Prismana Eggs hatch with the right model, and chests and water on the new map display properly.",
+        "The \"To the Future\" quest line in Sunset Shoals is easier to progress, with an extra clue and a simpler Vein Coral awakening.",
+        "Abnormal Aniimo in the event get the right buffs again.",
+        "Frostwingel, Malevsera and their Prismana forms got smaller collision volumes so they stop acting oddly on some terrain.",
+        "Fixed black screens on HarmonyOS devices and GPU performance drops on some phones.",
+        "Known issues: the Prawn Punch Hat may fail to unlock (it will be sent later) and the Egg Heist Season Recap shows the wrong rank."
+      ],
+      "source": {
+        "name": "Patch notes oficiais (Steam, 17/12)",
+        "nameEn": "Official patch notes (Steam, Dec 17)",
+        "url": "https://store.steampowered.com/news/app/4126040"
+      }
     }
   ]
 }
