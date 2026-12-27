@@ -1,6 +1,6 @@
 {
   "_sobre": "Posições como cada fonte publicou (nomes em inglês; '@prismana' = forma Prismana). A nota de consenso é calculada em src/lib/tierlist.ts. Não colete do aniidex nem do aniimotools.",
-  "updated": "2026-12-23",
+  "updated": "2026-12-27",
   "sources": [
     {
       "id": "gamesgg",
@@ -22,16 +22,16 @@
       "id": "metabot",
       "name": "MetaBot",
       "url": "https://metabot.gg/en/aniimo/tier-list",
-      "updated": "2026-11-04",
-      "patch": "1.0",
+      "updated": "2026-12-11",
+      "patch": "1.0.4168523",
       "method": "Ranking por função calculado a partir dos arquivos do jogo, sem teste em partida.",
       "methodEn": "Per-role ranking calculated from the game files, without in-match testing.",
       "scale": { "SS": 92, "AA": 72, "BB": 48, "CC": 24 },
       "tiers": {
-        "SS": ["Pawney", "Hypnyto", "Waleetle", "Gachapus", "Thornblade", "Scorchhowl", "Pomawk", "Jabster", "Magmarex", "Squashel", "Minespine", "Rookey", "Tromber", "Luminelle", "Piopiota", "Turbo", "Gracewing", "Glameep", "Erlath", "Somniwing", "Leafy"],
-        "AA": ["Hoptail", "Ignitis", "Irisalis", "Whirlbite", "Sherro", "Cornet", "Infergon", "Glynsera", "Irisal", "Fulmintis", "Scrubbit", "Panpanta", "Inferlupa", "Geoclaw", "Helgon", "Ekrim", "Blazen", "Shrubclaw", "Buffby", "Dreaple", "Dazmand", "Crocobask", "Eklue", "Sugartini", "Fragrancier", "Glacy", "Hexxin", "Royalby", "Mesmerowl", "Pouchwisp"],
-        "BB": ["Grizbo", "Stellarys", "Fenmane", "Soleon", "Fennelun", "Lunara", "Helion", "Sheldon", "Budsquire", "Wisptis", "Flameruff", "Tubster", "Tuckin", "Jaguaraun", "Jeburst", "Popota", "Pomegg", "Susuta", "Lavazar", "Geodeback", "Helmwhelp", "Squarrel", "Dewple", "Bailite", "Bouldus", "Melloblum", "Sparkelf", "Veilfloat", "Nimbi", "Bubbeep", "Pranky", "Sugarslime", "Flamerion", "Besauce", "Coraliz", "Fahloo"],
-        "CC": ["Baleetle", "Saws", "Popapus", "Fenrier", "Shelly", "Iris", "Emberpup", "Celestis", "Bonesky", "Fentuft", "Cubbo", "Bolty", "Jawling", "Budclaw", "Prawnch", "Pebbling", "Hummin", "Lilipole", "Jeglid", "Puffby", "Helmut", "Dewy", "Chirpi", "Bulbly", "Salabask", "Cozite", "Dewlop", "Eko", "Flutternym", "Skippy", "Sugarfish", "Hypnowl", "Sparki", "Reefish", "Coinwisp"]
+        "SS": ["Pawney", "Frostwingel", "Stellarys", "Hypnyto", "Gachapus", "Waleetle", "Thornblade", "Jabster", "Pomawk", "Inferlupa", "Magmarex", "Minespine", "Rookey", "Scrubbit", "Tromber", "Luminelle", "Piopiota", "Jargoyle", "Turbo", "Gracewing", "Glameep", "Erlath", "Somniwing", "Wavwal", "Leafy"],
+        "AA": ["Scorchhowl", "Hoptail", "Ignitis", "Whirlbite", "Sherro", "Cornet", "Infergon", "Irisalis", "Fulmintis", "Glynsera", "Squashel", "Panpanta", "Ekrim", "Geoclaw", "Helgon", "Blazen", "Buffby", "Malevsera", "Shrubclaw", "Stromp", "Conchkid", "Streap", "Dreaple", "Dazmand", "Crocobask", "Fragrancier", "Eklue", "Glacy", "Hexxin", "Tempelody", "Royalby", "Mesmerowl", "Sugarslime"],
+        "BB": ["Tempestra", "Irisal", "Jartillary", "Grizbo", "Fenmane", "Soleon", "Fennelun", "Lunara", "Helion", "Sheldon", "Wisptis", "Budsquire", "Tubster", "Stashix", "Tuckin", "Jaguaraun", "Jeburst", "Popota", "Prawnch", "Pomegg", "Lavazar", "Susuta", "Geodeback", "Helmwhelp", "Sugartini", "Sparkelf", "Dewple", "Bouldus", "Bailite", "Melloblum", "Veilfloat", "Nimbi", "Dewy", "Pranky", "Bubbeep", "Pouchwisp", "Flamerion", "Besauce", "Coraliz", "Fahloo", "Sugarfish"],
+        "CC": ["Celestis", "Flameruff", "Baleetle", "Saws", "Popapus", "Fenrier", "Shelly", "Iris", "Emberpup", "Bonesky", "Fentuft", "Cubbo", "Bolty", "Tressix", "Jawling", "Budclaw", "Squarrel", "Pebbling", "Hummin", "Puffby", "Lilipole", "Jeglid", "Malangel", "Helmut", "Stroop", "Chirpi", "Bulbly", "Salabask", "Cozite", "Jarley", "Dewlop", "Eko", "Flutternym", "Skippy", "Cheekie", "Hypnowl", "Tempecho", "Sparki", "Reefish", "Coinwisp"]
       }
     },
     {
