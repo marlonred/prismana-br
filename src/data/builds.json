@@ -1,6 +1,6 @@
 {
   "_sobre": "Times e dicas resumidos em PT-BR (texto nosso) a partir de guias públicos, com fonte e data. Nomes de Aniimo em inglês. '@prismana' = forma Prismana. 'novo': time com Aniimo das atualizações recentes (Ilhas Sussurrantes e Lembranças da Temporada 1).",
-  "updated": "2026-12-23",
+  "updated": "2026-12-28",
   "sources": {
     "critpick": {
       "name": "Crit Pick",
@@ -85,9 +85,44 @@
       "nameEn": "Aniimo Guide (based on Augiesaint's video)",
       "url": "https://aniimoguide.com/news/aniimo-tempestra-build",
       "updated": "2026-12-19"
+    },
+    "zolrain-jartillary": {
+      "name": "Zolrain (YouTube): vitrine de Jartillary e Stashix",
+      "nameEn": "Zolrain (YouTube): Jartillary and Stashix showcase",
+      "url": "https://www.youtube.com/watch?v=w8DdZjy_JnY",
+      "updated": "2026-12-12"
     }
   },
   "teams": [
+    {
+      "slug": "rocha-jartillary-stashix",
+      "name": "Rocha de Jartillary e Stashix",
+      "nameEn": "Jartillary and Stashix Rock",
+      "level": "intermediário",
+      "element": "rock",
+      "members": [
+        [
+          "Jartillary",
+          "dps"
+        ],
+        [
+          "Stashix",
+          "break"
+        ],
+        [
+          "Coraliz",
+          "regen"
+        ],
+        [
+          "Bailite",
+          "support"
+        ]
+      ],
+      "why": "Time todo de Rocha montado em volta dos dois novatos da Temporada 2. O Jartillary troca de forma no meio da luta e cada troca dá 25% de ampliador de dano; no modo de supressão, os cacos ainda cortam em 15% a resistência a Terra do alvo, o que ajuda o time inteiro. O Stashix chama os Capangas Tesouguejos, que juntam moedas e aceleram a quebra, e de quebra corta o dano do inimigo. Com quatro Aniimo de Rocha, o Coraliz devolve 16 PE ao entrar, e a Sentinela de Ninho Casita do Bailite ataca junto sempre que alguém usa habilidade ou especial. O Zolrain mostra o time no simulador de Holo Batalha.",
+      "whyEn": "An all-Rock team built around the two Season 2 newcomers. Jartillary switches forms mid-fight and each switch grants 25% Damage AMP; in Suppression Mode its shards also cut the target's Earth Resistance by 15%, which helps the whole team. Stashix calls in its Tressix Goons, who collect coins and speed up Break, and it also lowers enemy damage. With four Rock Aniimo, Coraliz gives back 16 EP on entry, and Bailite's Cozite Nest Sentry joins in whenever anyone uses a Skill or Ultimate. Zolrain shows the team in the Holo Battle sim.",
+      "source": "zolrain-jartillary",
+      "novo": true
+    },
     {
       "slug": "agua-tempestra",
       "name": "Água da Tempestra",
